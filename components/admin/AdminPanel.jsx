@@ -21,7 +21,7 @@ import FileUploadIcon from "@mui/icons-material/FileUpload";
 import SaveIcon from "@mui/icons-material/Save";
 
 const DRAWER_WIDTH = 240;
-const BLOCK_TYPES = ["heading", "paragraph", "image", "documents", "cards", "carousel", "feature"];
+const BLOCK_TYPES = ["heading", "paragraph", "image", "documents", "cards", "carousel", "feature", "stories"];
 const BLOCK_DEFAULTS = {
   heading: { text: "", level: 2, align: "left" },
   paragraph: { text: "" },
@@ -30,7 +30,9 @@ const BLOCK_DEFAULTS = {
   cards: { items: [] },
   carousel: { interval: 6000, slides: [] },
   feature: { image: "", imageAlt: "", imageWidth: 120, imageSide: "left", text: "", linkLabel: "Read More", linkHref: "" },
+  stories: { background: "", panelImage: "", panelImageAlt: "", panelLabel: "View All", panelHref: "", tabs: [{ label: "Customers", items: [] }] },
 };
+const EMPTY_STORY = { image: "", title: "", name: "", role: "", href: "" };
 const EMPTY_SLIDE = { image: "", title: "", subtitle: "", titleImage: "", buttonLabel: "Know More", buttonHref: "" };
 const MENU = [
   { key: "dashboard", label: "Dashboard", icon: <DashboardIcon /> },
@@ -182,6 +184,74 @@ function SlidesEditor({ block, onChange }) {
   );
 }
 
+function StoriesEditor({ block, onChange }) {
+  const tabs = block.tabs || [];
+  const setTabs = (next) => onChange({ ...block, tabs: next });
+  const setTab = (ti, patch) => setTabs(tabs.map((t, j) => (j === ti ? { ...t, ...patch } : t)));
+  const setItems = (ti, items) => setTab(ti, { items });
+
+  return (
+    <Stack spacing={2}>
+      <Typography variant="body2" color="text.secondary">Left panel</Typography>
+      <ImageField label="Panel image (tall, e.g. 800×1023)" value={block.panelImage} onChange={(panelImage) => onChange({ ...block, panelImage })} />
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+        <TextField size="small" fullWidth label="Panel image description" value={block.panelImageAlt || ""} onChange={(e) => onChange({ ...block, panelImageAlt: e.target.value })} />
+        <TextField size="small" fullWidth label="Button text" value={block.panelLabel || ""} onChange={(e) => onChange({ ...block, panelLabel: e.target.value })} />
+        <TextField size="small" fullWidth label="Button link" value={block.panelHref || ""} onChange={(e) => onChange({ ...block, panelHref: e.target.value })} />
+      </Stack>
+      <ImageField label="Section background (optional)" value={block.background} onChange={(background) => onChange({ ...block, background })} />
+
+      {tabs.map((t, ti) => (
+        <Card key={ti} variant="outlined" sx={{ bgcolor: "grey.50" }}>
+          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <TextField size="small" fullWidth label={`Tab ${ti + 1} name`} value={t.label || ""} onChange={(e) => setTab(ti, { label: e.target.value })} />
+              <Chip size="small" label={`${(t.items || []).length} stories`} />
+              <Button color="error" onClick={() => setTabs(tabs.filter((_, j) => j !== ti))}>Remove tab</Button>
+            </Stack>
+            {(t.items || []).map((it, i) => {
+              const items = t.items;
+              const setItem = (patch) => setItems(ti, items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+              const move = (d) => {
+                const next = [...items];
+                [next[i], next[i + d]] = [next[i + d], next[i]];
+                setItems(ti, next);
+              };
+              return (
+                <Card key={i} variant="outlined">
+                  <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+                    <Stack direction="row" alignItems="center" justifyContent="space-between">
+                      <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>Story {i + 1}{it.title ? ` · ${it.title}` : ""}</Typography>
+                      <Stack direction="row" flexShrink={0}>
+                        <IconButton aria-label="Move story up" disabled={i === 0} onClick={() => move(-1)}><ArrowUpwardIcon /></IconButton>
+                        <IconButton aria-label="Move story down" disabled={i === items.length - 1} onClick={() => move(1)}><ArrowDownwardIcon /></IconButton>
+                        <IconButton aria-label="Remove story" color="error" onClick={() => setItems(ti, items.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
+                      </Stack>
+                    </Stack>
+                    <ImageField label="Image (465×320)" value={it.image} onChange={(image) => setItem({ image })} />
+                    <TextField size="small" fullWidth label="Title" value={it.title || ""} onChange={(e) => setItem({ title: e.target.value })} />
+                    <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                      <TextField size="small" fullWidth label="Person name (optional)" value={it.name || ""} onChange={(e) => setItem({ name: e.target.value })} />
+                      <TextField size="small" fullWidth label="Department (optional)" value={it.role || ""} onChange={(e) => setItem({ role: e.target.value })} />
+                    </Stack>
+                    <TextField size="small" fullWidth label="Read More link" value={it.href || ""} onChange={(e) => setItem({ href: e.target.value })} />
+                  </CardContent>
+                </Card>
+              );
+            })}
+            <Box>
+              <Button size="small" startIcon={<AddIcon />} onClick={() => setItems(ti, [...(t.items || []), { ...EMPTY_STORY }])}>Add story</Button>
+            </Box>
+          </CardContent>
+        </Card>
+      ))}
+      <Box>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => setTabs([...tabs, { label: "New tab", items: [] }])}>Add tab</Button>
+      </Box>
+    </Stack>
+  );
+}
+
 function BlockEditor({ block, index, total, onChange, onMove, onRemove }) {
   return (
     <Card variant="outlined">
@@ -250,6 +320,8 @@ function BlockEditor({ block, index, total, onChange, onMove, onRemove }) {
         )}
 
         {block.type === "carousel" && <SlidesEditor block={block} onChange={onChange} />}
+
+        {block.type === "stories" && <StoriesEditor block={block} onChange={onChange} />}
 
         {block.type === "feature" && (
           <>

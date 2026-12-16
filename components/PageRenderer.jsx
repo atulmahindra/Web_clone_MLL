@@ -2,9 +2,10 @@
 
 import { Fragment } from "react";
 import HeroCarousel from "./HeroCarousel";
+import StoriesSection from "./StoriesSection";
 
 // Blocks that span the full page width instead of sitting in the content column.
-const FULL_WIDTH = new Set(["carousel"]);
+const FULL_WIDTH = new Set(["carousel", "stories"]);
 
 // Renders text with **double asterisks** around words as bold.
 function withBold(text = "") {
@@ -88,6 +89,8 @@ export default function PageRenderer({ page }) {
         );
       case "carousel":
         return <HeroCarousel slides={block.slides} interval={block.interval} />;
+      case "stories":
+        return <StoriesSection block={block} />;
       case "feature": {
         const external = /^https?:\/\//i.test(block.linkHref || "");
         return (

@@ -397,6 +397,187 @@
           "text": "We seamlessly integrate various tech-enabled logistics solutions for complex requirements. Our ‘Customer First’ approach helps us weave the strands of trust, transparency, safety, customisation and optimisation that ensures efficiency in all our operations. Our reach and scalability enable our customers to stay ahead of the competition. With these integrated offerings, we ensure that our customers achieve what they truly deserve – **Success**.",
           "linkLabel": "Read More",
           "linkHref": "/our-brand-story"
+        },
+        {
+          "type": "stories",
+          "background": "https://mahindralogistics.com/wp-content/uploads/2023/02/bg-3-1.png",
+          "panelImage": "https://mahindralogistics.com/wp-content/uploads/2023/02/stories-img1.jpg",
+          "panelImageAlt": "Stories of Igniting Success",
+          "panelLabel": "View All",
+          "panelHref": "https://mahindralogistics.com/stories/#all",
+          "tabs": [
+            {
+              "label": "Customers",
+              "items": [
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2026/10/Tile-2-465-%C3%97-320.jpg",
+                  "title": "Driving 20%+ Operational Efficiency and 15%+ Cost Savings with LOGIONE",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/driving-20-operational-efficiency-and-15-cost-savings-with-logione/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2026/08/Tile-2-465-%C3%97-320.jpg",
+                  "title": "Driving 99.61% Delivery Performance with LOGIONE's AI-Powered Technology Ecosystem",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/driving-99-61-delivery-performance-with-logiones-ai-powered-technology-ecosystem/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2026/05/MLL042426_ExpressBiotiqueimageadapts_465x320-Tile-2-1.jpg",
+                  "title": "Engineering Efficiency with 98% On-Time Delivery Rate for a Ayurvedic Brand",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/engineering-efficiency-with-98-on-time-delivery-rate-for-a-ayurvedic-brand/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2026/05/Hettich_465x320.jpg",
+                  "title": "Driving Predictability in Furniture Fittings & Hardware Distribution",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/driving-predictability-in-furniture-fittings-hardware-distribution/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2026/04/Tile-2-465-%C3%97-320.jpg",
+                  "title": "Driving 100% Fulfilment from Warehouse Shelves to Everyday Homes",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/driving-100-fulfilment-from-warehouse-shelves-to-everyday-homes/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2026/03/MLL021126_autoandautoboschcasestudy-post-size_Tile-2-465-%C3%97-320.jpg",
+                  "title": "Transforming Warehousing into a Strategic Enabler for a German Automotive & Engineering Company",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/transforming-warehousing-into-a-strategic-enabler-for-a-german-automotive-engineering-company/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2026/03/Main-banner_Case-Study_Surface-Express_Image-1.jpg",
+                  "title": "Unlocked 12% Inventory Holding Cost for a Leading Steel Manufacturer",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/driving-an-83-increase-in-monthly-volumes-for-a-leading-steel-manufacturer/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2026/03/Main-banner_Surface-Express_SKF-India-1.jpg",
+                  "title": "Unlocked 200% Monthly Volume Growth for a Global Manufacturer Through B2B Express Services",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/unlocked-12-working-capital-for-a-global-manufacturer-through-b2b-express-services/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2025/11/Pfizer-Case-Study_Tile-2.jpg",
+                  "title": "Driving 97% Efficiency in Pharma Distribution with Our B2B Express Solution",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/97-kpi-achievement-b2b-express-solutions-for-global-pharma-leader/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2025/05/Tile-2_Warehousing-Transportation.jpg",
+                  "title": "Scalable Warehousing & Transportation Solutions",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/scalable-warehousing-transportation-solutions/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2025/04/Case_Study_Banner_464x320.jpg",
+                  "title": "Airfreighted 57 Tonnes of Critical ODC in 4 Days",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/airfreighted-57-tonnes-of-critical-odc-in-4-days/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2025/02/Tile-2_465-%C3%97-320-2.jpg",
+                  "title": "Warehousing Solutions Behind 3X Growth for an Oil Giant",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/warehousing-solutions-behind-3x-growth-for-an-oil-giant"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2024/12/MLL062524BN_Case-Study-Banner-1-1.jpg",
+                  "title": "Enabled 30% broader reach into deep rural areas through...",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/enabling-success-with-direct-to-kirana-solutions-for-fmcg-leader/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2024/06/0-Inventory-Shrinkage-3.jpg",
+                  "title": "0 Inventory Shrinkage in Grocery Fulfilment: Igniting Success for India’s Major...",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/0-inventory-shrinkage-in-grocery-fulfilment-igniting-success-for-indias-major-e-commerce-player/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2024/06/igniting-success-3.jpg",
+                  "title": "Igniting Success with 99.9% Inventory Fill Rate For A Leading French...",
+                  "name": "",
+                  "role": "",
+                  "href": "https://mahindralogistics.com/igniting-success-with-99-9-inventory-fill-rate-for-a-leading-french-cosmetic-company/"
+                }
+              ]
+            },
+            {
+              "label": "Employees",
+              "items": [
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2025/11/Madhumita_Mukherjee.jpg",
+                  "title": "Leadership built on empathy.",
+                  "name": "Madhumita Mukherjee",
+                  "role": "Business Human Resources",
+                  "href": "https://mahindralogistics.com/madhumita-mukherjee"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2025/09/Dibya.jpg",
+                  "title": "Driven by Passion & Purpose.",
+                  "name": "Dibya Chakraborty",
+                  "role": "Ecommerce",
+                  "href": "https://mahindralogistics.com/dibya-chakraborty"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Amit-Inamdar_600-x-500.jpg",
+                  "title": "Turning Challenges Into Opportunities.",
+                  "name": "Amit Inamdar",
+                  "role": "Administration",
+                  "href": "https://mahindralogistics.com/amit-inamdar/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Navdeep-Momi_600-x-500.jpg",
+                  "title": "Leading With Growth Mindset.",
+                  "name": "Navdeep Momi",
+                  "role": "E-commerce",
+                  "href": "https://mahindralogistics.com/navdeep-momi/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Muna-Das_600-x-500.jpg",
+                  "title": "Taking Bold Actions.",
+                  "name": "Muna Das",
+                  "role": "E-commerce",
+                  "href": "https://mahindralogistics.com/muna-das/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Dhanshree-Pagare_600-x-500.jpg",
+                  "title": "Believe In Yourself.",
+                  "name": "Dhanshree Pagare",
+                  "role": "Auto",
+                  "href": "https://mahindralogistics.com/dhanshree-pagare/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Saurav-Rakshit.jpg",
+                  "title": "Progressing Towards a Better Future",
+                  "name": "Saurav Rakshit",
+                  "role": "Centre of Excellence",
+                  "href": "https://mahindralogistics.com/progressing-towards-a-better-future/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Satheesh-Revula.jpg",
+                  "title": "Determined to Achieve. Determined to Lead.",
+                  "name": "Satheesh Revula",
+                  "role": "Consumer & Pharma",
+                  "href": "https://mahindralogistics.com/determined-to-achieve-determined-to-lead/"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
