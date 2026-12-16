@@ -6,9 +6,12 @@ import StoriesSection from "./StoriesSection";
 import SolutionsSection from "./SolutionsSection";
 import InsightsSection from "./InsightsSection";
 import PeopleSection from "./PeopleSection";
+import InvestorSection from "./InvestorSection";
+import JoinSection from "./JoinSection";
+import ConnectSection from "./ConnectSection";
 
 // Blocks that span the full page width (or manage their own container) instead of sitting in the content column.
-const FULL_WIDTH = new Set(["carousel", "stories", "solutions", "insights", "people"]);
+const FULL_WIDTH = new Set(["carousel", "stories", "solutions", "insights", "people", "investor", "join", "connect"]);
 
 // Renders text with **double asterisks** around words as bold.
 function withBold(text = "") {
@@ -100,6 +103,12 @@ export default function PageRenderer({ page }) {
         return <InsightsSection block={block} />;
       case "people":
         return <PeopleSection block={block} />;
+      case "investor":
+        return <InvestorSection block={block} />;
+      case "join":
+        return <JoinSection block={block} />;
+      case "connect":
+        return <ConnectSection block={block} />;
       case "intro":
         return (
           <div className="intro">

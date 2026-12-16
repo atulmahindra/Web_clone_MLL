@@ -1079,6 +1079,75 @@
               "href": "https://mahindralogistics.com/create-aspirations-inspire-possibilities/"
             }
           ]
+        },
+        {
+          "type": "investor",
+          "headingAccent": "Investor",
+          "heading": "Relations",
+          "image": "https://mahindralogistics.com/wp-content/uploads/2023/02/investor-img1.jpg",
+          "imageAlt": "Investor banner",
+          "stats": [
+            {
+              "label": "Consolidated Revenue",
+              "value": "₹ 6,999",
+              "unit": "Crores",
+              "note": "YoY Growth 15%"
+            },
+            {
+              "label": "Profit After Tax",
+              "value": "₹ 8.2",
+              "unit": "Crores",
+              "note": ""
+            }
+          ],
+          "linkLabel": "Know More",
+          "linkHref": "https://mahindralogistics.com/investor-relations/"
+        },
+        {
+          "type": "join",
+          "headingAccent": "Join Our",
+          "heading": "Ignited Minds",
+          "text": "Be a part of the workforce that redefines logistics.",
+          "image": "https://mahindralogistics.com/wp-content/uploads/2023/02/joinus-img1.jpg",
+          "imageAlt": "Mahindra Logistics team members in uniform",
+          "linkLabel": "Join Us",
+          "linkHref": "https://mahindralogistics.com/work-with-us/"
+        },
+        {
+          "type": "connect",
+          "headingAccent": "Connect",
+          "heading": "With Us",
+          "background": "https://mahindralogistics.com/wp-content/uploads/2023/02/bg5.png",
+          "items": [
+            {
+              "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/contact-icon1-q3zd4ouhqo8qxjahgjea3t4v92d3m890i1l6ndemic.png",
+              "title": "For Institutional\nInvestors Query",
+              "email": "cfo.mll@mahindralogistics.com",
+              "buttonLabel": "",
+              "buttonHref": ""
+            },
+            {
+              "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/contact-icon2-q3zd4qq64cbbkr7r5k7j8snsfu3u1mgh6aw5lxbu5w.png",
+              "title": "For Retail\nInvestors Query",
+              "email": "cs.mll@mahindralogistics.com",
+              "buttonLabel": "",
+              "buttonHref": ""
+            },
+            {
+              "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/contact-icon3-q3zd4slui0dw7z50ul0sds6pmlukh0nxuk74kh91tg.png",
+              "title": "For Online Dispute\nResolution Portal",
+              "email": "",
+              "buttonLabel": "Click Here",
+              "buttonHref": "https://smartodr.in/login"
+            },
+            {
+              "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/contact-icon3-q3zd4slui0dw7z50ul0sds6pmlukh0nxuk74kh91tg.png",
+              "title": "For More\nQuery",
+              "email": "",
+              "buttonLabel": "Click Here",
+              "buttonHref": "https://mahindralogistics.com/contact-us/"
+            }
+          ]
         }
       ]
     },

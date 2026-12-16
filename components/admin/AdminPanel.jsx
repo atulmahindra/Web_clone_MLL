@@ -21,7 +21,7 @@ import FileUploadIcon from "@mui/icons-material/FileUpload";
 import SaveIcon from "@mui/icons-material/Save";
 
 const DRAWER_WIDTH = 240;
-const BLOCK_TYPES = ["heading", "paragraph", "image", "documents", "cards", "carousel", "feature", "stories", "solutions", "intro", "logoCards", "insights", "people"];
+const BLOCK_TYPES = ["heading", "paragraph", "image", "documents", "cards", "carousel", "feature", "stories", "solutions", "intro", "logoCards", "insights", "people", "investor", "join", "connect"];
 const BLOCK_DEFAULTS = {
   heading: { text: "", level: 2, align: "left" },
   paragraph: { text: "" },
@@ -36,8 +36,13 @@ const BLOCK_DEFAULTS = {
   logoCards: { background: "", items: [] },
   insights: { headingAccent: "", heading: "", tabs: [] },
   people: { headingAccent: "", heading: "", text: "", linkLabel: "Read More", linkHref: "", interval: 6000, items: [] },
+  investor: { headingAccent: "", heading: "", image: "", imageAlt: "", stats: [], linkLabel: "Know More", linkHref: "" },
+  join: { headingAccent: "", heading: "", text: "", image: "", imageAlt: "", linkLabel: "Join Us", linkHref: "" },
+  connect: { headingAccent: "", heading: "", background: "", items: [] },
 };
+const EMPTY_CONTACT = { icon: "", title: "", email: "", buttonLabel: "", buttonHref: "" };
 const EMPTY_PERSON = { image: "", quote: "", name: "", role: "", href: "" };
+const EMPTY_STAT = { label: "", value: "", unit: "", note: "" };
 const EMPTY_INSIGHT_TAB = { label: "New tab", featured: { image: "", title: "", href: "" }, moreLabel: "View More", moreHref: "", items: [] };
 const EMPTY_INSIGHT = { image: "", title: "", href: "" };
 const EMPTY_LOGO_CARD = { logo: "", logoAlt: "", text: "", linkLabel: "Read More", linkHref: "" };
@@ -373,6 +378,100 @@ function PeopleEditor({ block, onChange }) {
   );
 }
 
+function InvestorEditor({ block, onChange }) {
+  const stats = block.stats || [];
+  const setStats = (next) => onChange({ ...block, stats: next });
+  const setStat = (i, patch) => setStats(stats.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const move = (i, d) => {
+    const next = [...stats];
+    [next[i], next[i + d]] = [next[i + d], next[i]];
+    setStats(next);
+  };
+
+  return (
+    <Stack spacing={2}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+        <TextField size="small" fullWidth label="Heading, red part" value={block.headingAccent || ""} onChange={(e) => onChange({ ...block, headingAccent: e.target.value })} />
+        <TextField size="small" fullWidth label="Heading, dark part" value={block.heading || ""} onChange={(e) => onChange({ ...block, heading: e.target.value })} />
+      </Stack>
+      <ImageField label="Photo (800×498)" value={block.image} onChange={(image) => onChange({ ...block, image })} />
+      <TextField size="small" fullWidth label="Photo description (for screen readers)" value={block.imageAlt || ""} onChange={(e) => onChange({ ...block, imageAlt: e.target.value })} />
+      {stats.map((s, i) => (
+        <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
+          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+            <Stack direction="row" alignItems="center" justifyContent="space-between">
+              <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>Figure {i + 1}{s.label ? ` · ${s.label}` : ""}</Typography>
+              <Stack direction="row" flexShrink={0}>
+                <IconButton aria-label="Move figure up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpwardIcon /></IconButton>
+                <IconButton aria-label="Move figure down" disabled={i === stats.length - 1} onClick={() => move(i, 1)}><ArrowDownwardIcon /></IconButton>
+                <IconButton aria-label="Remove figure" color="error" onClick={() => setStats(stats.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
+              </Stack>
+            </Stack>
+            <TextField size="small" fullWidth label="Label (e.g. Consolidated Revenue)" value={s.label || ""} onChange={(e) => setStat(i, { label: e.target.value })} />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" fullWidth label="Value, red (e.g. ₹ 6,999)" value={s.value || ""} onChange={(e) => setStat(i, { value: e.target.value })} />
+              <TextField size="small" fullWidth label="Unit, dark (e.g. Crores)" value={s.unit || ""} onChange={(e) => setStat(i, { unit: e.target.value })} />
+            </Stack>
+            <TextField size="small" fullWidth label="Small note (optional, e.g. YoY Growth 15%)" value={s.note || ""} onChange={(e) => setStat(i, { note: e.target.value })} />
+          </CardContent>
+        </Card>
+      ))}
+      <Box>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => setStats([...stats, { ...EMPTY_STAT }])}>Add figure</Button>
+      </Box>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+        <TextField size="small" fullWidth label="Link text" value={block.linkLabel || ""} onChange={(e) => onChange({ ...block, linkLabel: e.target.value })} />
+        <TextField size="small" fullWidth label="Link" value={block.linkHref || ""} onChange={(e) => onChange({ ...block, linkHref: e.target.value })} />
+      </Stack>
+    </Stack>
+  );
+}
+
+function ConnectEditor({ block, onChange }) {
+  const items = block.items || [];
+  const setItems = (next) => onChange({ ...block, items: next });
+  const setItem = (i, patch) => setItems(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const move = (i, d) => {
+    const next = [...items];
+    [next[i], next[i + d]] = [next[i + d], next[i]];
+    setItems(next);
+  };
+
+  return (
+    <Stack spacing={2}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+        <TextField size="small" fullWidth label="Heading, red part" value={block.headingAccent || ""} onChange={(e) => onChange({ ...block, headingAccent: e.target.value })} />
+        <TextField size="small" fullWidth label="Heading, dark part" value={block.heading || ""} onChange={(e) => onChange({ ...block, heading: e.target.value })} />
+      </Stack>
+      <ImageField label="Section background (optional)" value={block.background} onChange={(background) => onChange({ ...block, background })} />
+      {items.map((it, i) => (
+        <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
+          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+            <Stack direction="row" alignItems="center" justifyContent="space-between">
+              <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>Card {i + 1}{it.title ? ` · ${it.title.replace(/\n/g, " ")}` : ""}</Typography>
+              <Stack direction="row" flexShrink={0}>
+                <IconButton aria-label="Move card up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpwardIcon /></IconButton>
+                <IconButton aria-label="Move card down" disabled={i === items.length - 1} onClick={() => move(i, 1)}><ArrowDownwardIcon /></IconButton>
+                <IconButton aria-label="Remove card" color="error" onClick={() => setItems(items.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
+              </Stack>
+            </Stack>
+            <ImageField label="Icon (50×50)" value={it.icon} onChange={(icon) => setItem(i, { icon })} />
+            <TextField multiline minRows={2} fullWidth label="Title" value={it.title || ""} onChange={(e) => setItem(i, { title: e.target.value })} helperText="Press Enter to start a new line." />
+            <TextField size="small" fullWidth label="E-mail (shown as a link, optional)" value={it.email || ""} onChange={(e) => setItem(i, { email: e.target.value })} />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" fullWidth label="Button text (optional)" value={it.buttonLabel || ""} onChange={(e) => setItem(i, { buttonLabel: e.target.value })} />
+              <TextField size="small" fullWidth label="Button link" value={it.buttonHref || ""} onChange={(e) => setItem(i, { buttonHref: e.target.value })} />
+            </Stack>
+          </CardContent>
+        </Card>
+      ))}
+      <Box>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => setItems([...items, { ...EMPTY_CONTACT }])}>Add card</Button>
+      </Box>
+    </Stack>
+  );
+}
+
 function LogoCardsEditor({ block, onChange }) {
   const items = block.items || [];
   const setItems = (next) => onChange({ ...block, items: next });
@@ -581,6 +680,26 @@ function BlockEditor({ block, index, total, onChange, onMove, onRemove }) {
         {block.type === "insights" && <InsightsEditor block={block} onChange={onChange} />}
 
         {block.type === "people" && <PeopleEditor block={block} onChange={onChange} />}
+
+        {block.type === "investor" && <InvestorEditor block={block} onChange={onChange} />}
+
+        {block.type === "join" && (
+          <>
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" fullWidth label="Heading, red part" value={block.headingAccent || ""} onChange={(e) => onChange({ ...block, headingAccent: e.target.value })} />
+              <TextField size="small" fullWidth label="Heading, dark part" value={block.heading || ""} onChange={(e) => onChange({ ...block, heading: e.target.value })} />
+            </Stack>
+            <TextField multiline minRows={2} fullWidth label="Text" value={block.text || ""} onChange={(e) => onChange({ ...block, text: e.target.value })} />
+            <ImageField label="Photo (1000×560)" value={block.image} onChange={(image) => onChange({ ...block, image })} />
+            <TextField size="small" fullWidth label="Photo description (for screen readers)" value={block.imageAlt || ""} onChange={(e) => onChange({ ...block, imageAlt: e.target.value })} />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" fullWidth label="Link text" value={block.linkLabel || ""} onChange={(e) => onChange({ ...block, linkLabel: e.target.value })} />
+              <TextField size="small" fullWidth label="Link" value={block.linkHref || ""} onChange={(e) => onChange({ ...block, linkHref: e.target.value })} />
+            </Stack>
+          </>
+        )}
+
+        {block.type === "connect" && <ConnectEditor block={block} onChange={onChange} />}
 
         {block.type === "feature" && (
           <>
