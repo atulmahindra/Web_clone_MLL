@@ -1,10 +1,32 @@
 "use client";
 
 import { Fragment } from "react";
+import HeroCarousel from "./HeroCarousel";
+
+// Blocks that span the full page width instead of sitting in the content column.
+const FULL_WIDTH = new Set(["carousel"]);
+
+// Renders text with **double asterisks** around words as bold.
+function withBold(text = "") {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+}
 
 export default function PageRenderer({ page }) {
   const { banner, blocks = [] } = page;
-  const crumbs = banner.crumbs || [];
+  const crumbs = banner?.crumbs || [];
+  const showBanner = Boolean(banner && (banner.image || banner.title));
+
+  // Group consecutive regular blocks into one content column; full-width blocks stand alone.
+  const sections = [];
+  for (const b of blocks) {
+    if (FULL_WIDTH.has(b.type)) {
+      sections.push({ full: true, block: b });
+    } else if (sections.length && !sections[sections.length - 1].full) {
+      sections[sections.length - 1].blocks.push(b);
+    } else {
+      sections.push({ full: false, blocks: [b] });
+    }
+  }
 
   function DocIcon() {
     return (
@@ -64,6 +86,28 @@ export default function PageRenderer({ page }) {
             ))}
           </div>
         );
+      case "carousel":
+        return <HeroCarousel slides={block.slides} interval={block.interval} />;
+      case "feature": {
+        const external = /^https?:\/\//i.test(block.linkHref || "");
+        return (
+          <div className={`feature${block.imageSide === "right" ? " image-right" : ""}`}>
+            <div className="feature-media">
+              {block.image ? (
+                <img src={block.image} alt={block.imageAlt || ""} style={{ width: block.imageWidth || 120 }} />
+              ) : null}
+            </div>
+            <div className="feature-body">
+              <p>{withBold(block.text)}</p>
+              {block.linkLabel && block.linkHref ? (
+                <a className="feature-link" href={block.linkHref} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  {block.linkLabel}
+                </a>
+              ) : null}
+            </div>
+          </div>
+        );
+      }
       default:
         return null;
     }
@@ -71,30 +115,38 @@ export default function PageRenderer({ page }) {
 
   return (
     <div className="page">
-      <section
-        className="banner"
-        style={{
-          backgroundImage: `linear-gradient(rgba(20, 20, 20, 0.45), rgba(20, 20, 20, 0.45)), url("${banner.image}")`,
-        }}
-      >
-        <div className="banner-inner">
-          <h1>{banner.title}</h1>
-          <p className="crumbs">
-            {crumbs.map((c, i) => (
-              <span key={i}>
-                {i > 0 && <span className="chev">›</span>}
-                {i < crumbs.length - 1 && c.href ? <a href={c.href}>{c.label}</a> : c.label}
-              </span>
-            ))}
-          </p>
-        </div>
-      </section>
+      {showBanner && (
+        <section
+          className="banner"
+          style={{
+            backgroundImage: `linear-gradient(rgba(20, 20, 20, 0.45), rgba(20, 20, 20, 0.45)), url("${banner.image}")`,
+          }}
+        >
+          <div className="banner-inner">
+            <h1>{banner.title}</h1>
+            <p className="crumbs">
+              {crumbs.map((c, i) => (
+                <span key={i}>
+                  {i > 0 && <span className="chev">›</span>}
+                  {i < crumbs.length - 1 && c.href ? <a href={c.href}>{c.label}</a> : c.label}
+                </span>
+              ))}
+            </p>
+          </div>
+        </section>
+      )}
 
-      <div className="content">
-        {blocks.map((b, i) => (
-          <Fragment key={i}>{renderBlock(b)}</Fragment>
-        ))}
-      </div>
+      {sections.map((s, i) =>
+        s.full ? (
+          <Fragment key={i}>{renderBlock(s.block)}</Fragment>
+        ) : (
+          <div key={i} className="content">
+            {s.blocks.map((b, j) => (
+              <Fragment key={j}>{renderBlock(b)}</Fragment>
+            ))}
+          </div>
+        )
+      )}
 
       <style jsx global>{`
         .page {
@@ -189,8 +241,51 @@ export default function PageRenderer({ page }) {
         .page .card h4 { font-size: 1.125rem; font-weight: 600; color: #111; margin: 0; }
         .page .card p { margin: 0; font-size: 0.9375rem; line-height: 1.55; }
 
+        .page .feature {
+          display: grid;
+          grid-template-columns: 3fr 7fr;
+          align-items: center;
+          margin: 0 0 4rem;
+        }
+        .page .feature:last-child { margin-bottom: 0; }
+        .page .feature.image-right { grid-template-columns: 7fr 3fr; }
+        .page .feature-media { display: flex; justify-content: center; padding: 0 1.5rem; }
+        .page .feature-media img { max-width: 100%; height: auto; }
+        .page .feature-body {
+          padding: 0.25rem 0 0.25rem 2.75rem;
+          border-left: 2px solid #808080;
+        }
+        .page .feature.image-right .feature-media { order: 2; }
+        .page .feature.image-right .feature-body {
+          padding: 0.25rem 2.75rem 0.25rem 0;
+          border-left: 0;
+          border-right: 2px solid #808080;
+        }
+        .page .feature-body p {
+          margin: 0;
+          font-size: 0.875rem;
+          line-height: 1.6;
+          color: #555;
+          text-align: justify;
+        }
+        .page .feature-body strong { font-weight: 600; color: #333; }
+        .page .feature-link {
+          display: inline-block;
+          margin-top: 1rem;
+          font-size: 0.9375rem;
+          color: #d7262e;
+        }
+
         @media (max-width: 900px) {
           .page .cards { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 700px) {
+          .page .feature,
+          .page .feature.image-right { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+          .page .feature.image-right .feature-media { order: 0; }
+          .page .feature-body,
+          .page .feature.image-right .feature-body { padding: 1.5rem 0 0; border: 0; border-top: 2px solid #808080; }
+          .page .feature-body p { text-align: left; }
         }
         @media (max-width: 800px) {
           .page .banner h1 { font-size: 1.5rem; }

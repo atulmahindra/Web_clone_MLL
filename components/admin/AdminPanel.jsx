@@ -21,14 +21,17 @@ import FileUploadIcon from "@mui/icons-material/FileUpload";
 import SaveIcon from "@mui/icons-material/Save";
 
 const DRAWER_WIDTH = 240;
-const BLOCK_TYPES = ["heading", "paragraph", "image", "documents", "cards"];
+const BLOCK_TYPES = ["heading", "paragraph", "image", "documents", "cards", "carousel", "feature"];
 const BLOCK_DEFAULTS = {
   heading: { text: "", level: 2, align: "left" },
   paragraph: { text: "" },
   image: { src: "", height: 80 },
   documents: { items: [] },
   cards: { items: [] },
+  carousel: { interval: 6000, slides: [] },
+  feature: { image: "", imageAlt: "", imageWidth: 120, imageSide: "left", text: "", linkLabel: "Read More", linkHref: "" },
 };
+const EMPTY_SLIDE = { image: "", title: "", subtitle: "", titleImage: "", buttonLabel: "Know More", buttonHref: "" };
 const MENU = [
   { key: "dashboard", label: "Dashboard", icon: <DashboardIcon /> },
   { key: "pages", label: "Pages", icon: <ArticleIcon /> },
@@ -127,6 +130,58 @@ function ListEditor({ items, onChange, fields, addLabel }) {
   );
 }
 
+function SlidesEditor({ block, onChange }) {
+  const slides = block.slides || [];
+  const setSlides = (next) => onChange({ ...block, slides: next });
+  const setSlide = (i, patch) => setSlides(slides.map((s, j) => (j === i ? { ...s, ...patch } : s)));
+  const move = (i, d) => {
+    const next = [...slides];
+    [next[i], next[i + d]] = [next[i + d], next[i]];
+    setSlides(next);
+  };
+
+  return (
+    <Stack spacing={2}>
+      <TextField
+        size="small"
+        type="number"
+        label="Seconds per slide"
+        value={(block.interval || 6000) / 1000}
+        onChange={(e) => onChange({ ...block, interval: Math.max(2, Number(e.target.value) || 6) * 1000 })}
+        inputProps={{ min: 2, step: 1 }}
+        sx={{ maxWidth: 180 }}
+      />
+      {slides.map((s, i) => (
+        <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
+          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <Stack direction="row" alignItems="center" justifyContent="space-between">
+              <Typography variant="subtitle2" fontWeight={600}>Slide {i + 1}{s.title ? ` · ${s.title}` : ""}</Typography>
+              <Stack direction="row">
+                <IconButton aria-label="Move slide up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpwardIcon /></IconButton>
+                <IconButton aria-label="Move slide down" disabled={i === slides.length - 1} onClick={() => move(i, 1)}><ArrowDownwardIcon /></IconButton>
+                <IconButton aria-label="Remove slide" color="error" onClick={() => setSlides(slides.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
+              </Stack>
+            </Stack>
+            <ImageField label="Background image (wide, e.g. 2560×765)" value={s.image} onChange={(image) => setSlide(i, { image })} />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" fullWidth label="Title" value={s.title || ""} onChange={(e) => setSlide(i, { title: e.target.value })} />
+              <TextField size="small" fullWidth label="Subtitle (optional)" value={s.subtitle || ""} onChange={(e) => setSlide(i, { subtitle: e.target.value })} />
+            </Stack>
+            <ImageField label="Title image (optional, shown instead of the title text)" value={s.titleImage} onChange={(titleImage) => setSlide(i, { titleImage })} />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" fullWidth label="Button text" value={s.buttonLabel || ""} onChange={(e) => setSlide(i, { buttonLabel: e.target.value })} />
+              <TextField size="small" fullWidth label="Button link" value={s.buttonHref || ""} onChange={(e) => setSlide(i, { buttonHref: e.target.value })} helperText="Leave empty to hide the button" />
+            </Stack>
+          </CardContent>
+        </Card>
+      ))}
+      <Box>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => setSlides([...slides, { ...EMPTY_SLIDE }])}>Add slide</Button>
+      </Box>
+    </Stack>
+  );
+}
+
 function BlockEditor({ block, index, total, onChange, onMove, onRemove }) {
   return (
     <Card variant="outlined">
@@ -192,6 +247,27 @@ function BlockEditor({ block, index, total, onChange, onMove, onRemove }) {
             fields={[{ key: "title", label: "Card title" }, { key: "text", label: "Card text" }]}
             addLabel="card"
           />
+        )}
+
+        {block.type === "carousel" && <SlidesEditor block={block} onChange={onChange} />}
+
+        {block.type === "feature" && (
+          <>
+            <ImageField label="Image" value={block.image} onChange={(image) => onChange({ ...block, image })} />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" fullWidth label="Image description (for screen readers)" value={block.imageAlt || ""} onChange={(e) => onChange({ ...block, imageAlt: e.target.value })} />
+              <TextField size="small" type="number" label="Image width (px)" value={block.imageWidth || 120} onChange={(e) => onChange({ ...block, imageWidth: Number(e.target.value) })} sx={{ minWidth: 150 }} />
+              <TextField select size="small" label="Image side" value={block.imageSide || "left"} onChange={(e) => onChange({ ...block, imageSide: e.target.value })} sx={{ minWidth: 140 }}>
+                <MenuItem value="left">Left</MenuItem>
+                <MenuItem value="right">Right</MenuItem>
+              </TextField>
+            </Stack>
+            <TextField multiline minRows={4} fullWidth label="Text" value={block.text || ""} onChange={(e) => onChange({ ...block, text: e.target.value })} helperText="Wrap words in **double asterisks** to make them bold." />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" fullWidth label="Link text" value={block.linkLabel || ""} onChange={(e) => onChange({ ...block, linkLabel: e.target.value })} />
+              <TextField size="small" fullWidth label="Link" value={block.linkHref || ""} onChange={(e) => onChange({ ...block, linkHref: e.target.value })} helperText="Leave empty to hide the link" />
+            </Stack>
+          </>
         )}
       </CardContent>
     </Card>
@@ -268,6 +344,9 @@ function PagesTab({ data, setData }) {
 
             <Box>
               <Typography variant="subtitle1" fontWeight={600} gutterBottom>Banner</Typography>
+              <Typography variant="body2" color="text.secondary" gutterBottom>
+                Leave the banner image and title empty to hide the banner (e.g. on a page that starts with a carousel).
+              </Typography>
               <Stack spacing={2}>
                 <ImageField label="Banner image" value={page.banner.image} onChange={(image) => setPage({ banner: { ...page.banner, image } })} />
                 <TextField size="small" label="Banner title" value={page.banner.title} onChange={(e) => setPage({ banner: { ...page.banner, title: e.target.value } })} />

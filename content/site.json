@@ -300,6 +300,107 @@
   },
   "pages": [
     {
+      "slug": "",
+      "title": "Home",
+      "banner": {
+        "image": "",
+        "title": "",
+        "crumbs": []
+      },
+      "blocks": [
+        {
+          "type": "carousel",
+          "interval": 6000,
+          "slides": [
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2026/07/Mobile-Banner-1-scaled.jpg",
+              "title": "LOGIONE",
+              "subtitle": "",
+              "titleImage": "",
+              "buttonLabel": "Know More",
+              "buttonHref": "https://mahindralogistics.com/logione/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2025/11/Alyte-Banner-01-scaled.jpg",
+              "title": "Meru is now Alyte",
+              "subtitle": "",
+              "titleImage": "",
+              "buttonLabel": "Book Alyte Now",
+              "buttonHref": "https://mahindralogistics.com/applink.php"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Homepage-Banner-1.jpg",
+              "title": "Igniting Success",
+              "subtitle": "",
+              "titleImage": "https://mahindralogistics.com/wp-content/uploads/2024/10/Igniting-Success-Homepage-Banner-1.png",
+              "buttonLabel": "Track Your Order",
+              "buttonHref": "https://tracking.mahindralogistics.com/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/08/Warehouse-Solution.jpg",
+              "title": "Contract Logistics",
+              "subtitle": "",
+              "titleImage": "",
+              "buttonLabel": "Track Your Order",
+              "buttonHref": "https://tracking.mahindralogistics.com/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/08/Charter-Solutions.jpg",
+              "title": "Freight Forwarding",
+              "subtitle": "",
+              "titleImage": "",
+              "buttonLabel": "Track Your Order",
+              "buttonHref": "https://tracking.mahindralogistics.com/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2024/02/new-banner.jpg",
+              "title": "B2B Express",
+              "subtitle": "",
+              "titleImage": "",
+              "buttonLabel": "Track Your Order",
+              "buttonHref": "https://tracking.mahindralogistics.com/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2025/01/Edel-banner-1.jpg",
+              "title": "Green Last Mile Delivery",
+              "subtitle": "",
+              "titleImage": "",
+              "buttonLabel": "Track Your Order",
+              "buttonHref": "https://tracking.mahindralogistics.com/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2026/07/PTL-Banner-without-text.jpg",
+              "title": "Just-In-Time PTL Solutions:",
+              "subtitle": "Unlocking 12% Inventory Holding Cost",
+              "titleImage": "",
+              "buttonLabel": "Read More",
+              "buttonHref": "https://mahindralogistics.com/driving-an-83-increase-in-monthly-volumes-for-a-leading-steel-manufacturer/"
+            }
+          ]
+        },
+        {
+          "type": "feature",
+          "image": "https://mahindralogistics.com/wp-content/uploads/2024/10/120X120.png",
+          "imageAlt": "Mahindra Logistics icon",
+          "imageWidth": 130,
+          "imageSide": "left",
+          "text": "Our new icon modernizes our visual identity, reflecting the dynamic and innovative spirit of being driven forward. Inspired by our ‘Igniting Success’ philosophy, the new brand identity reflects our dedication to accelerating progress for customers and the broader ecosystem, with a promise to exceed expectations and make a lasting impact. It is a visual story of our values, ambitions and a purposeful narrative that constantly reminds us of our purpose and drives us towards the impact we are here to make.",
+          "linkLabel": "Read More",
+          "linkHref": "/our-brand-story"
+        },
+        {
+          "type": "feature",
+          "image": "https://mahindralogistics.com/wp-content/uploads/2024/10/Igniting-Success-1.png",
+          "imageAlt": "Igniting Success",
+          "imageWidth": 200,
+          "imageSide": "right",
+          "text": "We seamlessly integrate various tech-enabled logistics solutions for complex requirements. Our ‘Customer First’ approach helps us weave the strands of trust, transparency, safety, customisation and optimisation that ensures efficiency in all our operations. Our reach and scalability enable our customers to stay ahead of the competition. With these integrated offerings, we ensure that our customers achieve what they truly deserve – **Success**.",
+          "linkLabel": "Read More",
+          "linkHref": "/our-brand-story"
+        }
+      ]
+    },
+    {
       "slug": "rights-issue-2025",
       "title": "Rights Issue 2025",
       "banner": {
