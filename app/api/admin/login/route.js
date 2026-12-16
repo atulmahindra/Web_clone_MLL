@@ -2,9 +2,6 @@ import { NextResponse } from "next/server";
 import { COOKIE, checkPassword, sessionToken } from "../../../../lib/auth";
 
 export async function POST(request) {
-  if (!process.env.ADMIN_PASSWORD) {
-    return NextResponse.json({ error: "ADMIN_PASSWORD is not set in .env.local" }, { status: 500 });
-  }
   const { password } = await request.json().catch(() => ({}));
   if (!checkPassword(password)) {
     return NextResponse.json({ error: "Wrong password" }, { status: 401 });
