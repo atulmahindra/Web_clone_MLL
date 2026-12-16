@@ -578,6 +578,507 @@
               ]
             }
           ]
+        },
+        {
+          "type": "solutions",
+          "headingAccent": "Solutions That",
+          "heading": "Drive Progress",
+          "items": [
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/05/home-lastmile.jpg",
+              "icon": "https://mahindralogistics.com/wp-content/uploads/2023/02/offerings-icon4.png",
+              "title": "Last Mile Delivery",
+              "text": "Our comprehensive last mile delivery network enables us to deliver our customers’ products to even the most remote locations, providing a seamless and convenient shopping experience for their customers.",
+              "href": "https://mahindralogistics.com/last-mile-delivery/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/05/Alyte-Banner_324-x-515.jpg",
+              "icon": "https://mahindralogistics.com/wp-content/uploads/2023/02/offerings-icon5.png",
+              "title": "Mobility Solutions",
+              "text": "We offer comprehensive mobility services for individuals and enterprises across major cities in India. Our primary focus is on providing safe and cost-effective transportation solutions while ensuring a delightful experience",
+              "href": "https://mahindralogistics.com/mobility-solutions/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/02/offering-img1-2.jpg",
+              "icon": "https://mahindralogistics.com/wp-content/uploads/2023/02/offerings-icon1-1.png",
+              "title": "Contract Logistics",
+              "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers",
+              "href": "https://mahindralogistics.com/contract-logistics/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/05/home-crossborder.jpg",
+              "icon": "https://mahindralogistics.com/wp-content/uploads/2023/02/offerings-icon2.png",
+              "title": "Freight Forwarding",
+              "text": "We offer air and ocean freight forwarding services for imports and exports through a strong network of global partnerships. Our proficiency in designing a wide range of technology-led freight solutions in customs and cross-border compliance",
+              "href": "https://mahindralogistics.com/freight-forwarding-solutions/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/05/B2B-Express.jpg",
+              "icon": "https://mahindralogistics.com/wp-content/uploads/2023/02/offerings-icon3.png",
+              "title": "B2B Express",
+              "text": "Over the years, we have been transforming the express logistics space through innovation, problem-solving, and continuous collaboration with our partners and customers, making logistics faster, safer and more human.",
+              "href": "https://mahindralogistics.com/b2b-express/"
+            }
+          ]
+        },
+        {
+          "type": "intro",
+          "headingAccent": "Igniting Excellence",
+          "heading": "With Technology",
+          "text": "We believe that technology will lead and revolutionise logistics. With this belief, we integrate technology as a part of our holistic supply chain solutions. We also have an incubator program where we co-create future-ready tech-powered solutions with the Indian start-up ecosystem."
+        },
+        {
+          "type": "logoCards",
+          "background": "https://mahindralogistics.com/wp-content/uploads/2023/02/logo-box-bg.png",
+          "items": [
+            {
+              "logo": "https://mahindralogistics.com/wp-content/uploads/2023/02/LogiOne-Logo.jpg",
+              "logoAlt": "LogiOne",
+              "text": "Technology, when applied to logistics, has been shaping and optimising the supply chain process. With reduced response time, efficient solutions, end-to-end & real-time visibility, efficiency, flexibility and insights, the businesses are able to make informed decisions and gain complete control over their supply chains.",
+              "linkLabel": "Read More",
+              "linkHref": "https://mahindralogistics.com/logione/"
+            },
+            {
+              "logo": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/Catapult-Logo-og-1-1-1-qoa9qe2jcjrqbjfopvyjiwxynvmsrwck1hu57wub5s.png",
+              "logoAlt": "Catapult by Mahindra Logistics",
+              "text": "A platform for next-generation innovative ideas in logistics that fosters future-ready tech-powered solutions within the Indian start-up ecosystem in the Supply Chain and Mobility space.",
+              "linkLabel": "Read More",
+              "linkHref": "https://mahindralogistics.com/catapult/"
+            }
+          ]
+        },
+        {
+          "type": "insights",
+          "headingAccent": "Insights",
+          "heading": "That Ignite Success",
+          "tabs": [
+            {
+              "label": "Stories",
+              "featured": {
+                "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Tile-1-650-%C3%97-321-4.jpg",
+                "title": "Driving 20%+ Operational Efficiency and 15%+ Cost Savings with LOGIONE",
+                "href": "https://mahindralogistics.com/driving-20-operational-efficiency-and-15-cost-savings-with-logione/"
+              },
+              "moreLabel": "View More",
+              "moreHref": "https://mahindralogistics.com/stories/#all",
+              "items": [
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Tile-1-650-%C3%97-321-3.jpg",
+                  "title": "Driving 99.61% Delivery Performance with LOGIONE's AI-Powered Technology Ecosystem",
+                  "href": "https://mahindralogistics.com/driving-99-61-delivery-performance-with-logiones-ai-powered-technology-ecosystem/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/MLL042426_ExpressBiotiqueimageadapts_650x321-Tile-1.jpg",
+                  "title": "Engineering Efficiency with 98% On-Time Delivery Rate for a Ayurvedic Brand",
+                  "href": "https://mahindralogistics.com/engineering-efficiency-with-98-on-time-delivery-rate-for-a-ayurvedic-brand/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Hettich_650x321.jpg",
+                  "title": "Driving Predictability in Furniture Fittings & Hardware Distribution",
+                  "href": "https://mahindralogistics.com/driving-predictability-in-furniture-fittings-hardware-distribution/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Tile-1-650-%C3%97-321-1.jpg",
+                  "title": "Driving 100% Fulfilment from Warehouse Shelves to Everyday Homes",
+                  "href": "https://mahindralogistics.com/driving-100-fulfilment-from-warehouse-shelves-to-everyday-homes"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/MLL021126_autoandautoboschcasestudy-post-size_Tile-2-465-%C3%97-320-1-1.jpg",
+                  "title": "Transforming Warehousing into a Strategic Enabler for a German Automotive & Engineering Company",
+                  "href": "https://mahindralogistics.com/transforming-warehousing-into-a-strategic-enabler-for-a-german-automotive-engineering-company/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Tile-1_Case-Study_Surface-Express_Image.jpg",
+                  "title": "Unlocked 12% Inventory Holding Cost for a Leading Steel Manufacturer",
+                  "href": "https://mahindralogistics.com/driving-an-83-increase-in-monthly-volumes-for-a-leading-steel-manufacturer/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Tile-1_Surface-Express_SKF-India.jpg",
+                  "title": "Unlocked 200% Monthly Volume Growth for a Global Manufacturer Through B2B Express Services",
+                  "href": "https://mahindralogistics.com/unlocked-12-working-capital-for-a-global-manufacturer-through-b2b-express-services/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Pfizer-Case-Study_Tile-1.jpg",
+                  "title": "Driving 97% Efficiency in Pharma Distribution with Our B2B Express Solution",
+                  "href": "https://mahindralogistics.com/97-kpi-achievement-b2b-express-solutions-for-global-pharma-leader/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Tile-1_Warehousing-Transportation.jpg",
+                  "title": "Scalable Warehousing & Transportation Solutions",
+                  "href": "https://mahindralogistics.com/scalable-warehousing-transportation-solutions/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Resized_Case_Study_Banner.jpg",
+                  "title": "Airfreighted 57 Tonnes of Critical ODC in 4 Days",
+                  "href": "https://mahindralogistics.com/airfreighted-57-tonnes-of-critical-odc-in-4-days/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Tile-1_650-%C3%97-321-2.jpg",
+                  "title": "Warehousing Solutions Behind 3X Growth for an Oil Giant",
+                  "href": "https://mahindralogistics.com/warehousing-solutions-behind-3x-growth-for-an-oil-giant"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/MLL062524BN_Case-Study-Banner-1.jpg",
+                  "title": "Enabled 30% broader reach into deep rural areas through...",
+                  "href": "https://mahindralogistics.com/enabling-success-with-direct-to-kirana-solutions-for-fmcg-leader/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/0-Inventory-Shrinkage-2.jpg",
+                  "title": "0 Inventory Shrinkage in Grocery Fulfilment: Igniting Success for...",
+                  "href": "https://mahindralogistics.com/0-inventory-shrinkage-in-grocery-fulfilment-igniting-success-for-indias-major-e-commerce-player/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Tile-1-650-%C3%97-321.jpg",
+                  "title": "Igniting Success with 99.9% Inventory...",
+                  "href": "https://mahindralogistics.com/igniting-success-with-99-9-inventory-fill-rate-for-a-leading-french-cosmetic-company/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Lakme-banner-650-%C3%97-321.jpg",
+                  "title": "Delivered the Glow of Success: Achieved 100% Inventory Accuracy and 50% Reduction...",
+                  "href": "https://mahindralogistics.com/delivered-the-glow-of-success-achieved-100-inventory-accuracy-and-50-reduction-in-vehicle-detention-for-a-leading-indian-cosmetic-brand/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/DICV-case-study-650x321-1.jpg",
+                  "title": "Steering Success with 100% Line Feeding TAT Adherence for a leading...",
+                  "href": "https://mahindralogistics.com/steering-success-with-100-line-feeding-tat-adherence-for-a-leading-commercial-vehicle-manufacturer/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/1.5-IWD-Case-study-650-x-321.jpg",
+                  "title": "How Mahindra Logistics optimised supply chain of an FMCG Giant",
+                  "href": "https://mahindralogistics.com/how-mahindra-logistics-optimised-supply-chain-of-an-fmcg-giant/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/banner-FDDS-2.jpg",
+                  "title": "Driving Success with 92% FDDS: Leading Last Mile Grocery Delivery in India",
+                  "href": "https://mahindralogistics.com/driving-success-with-92-fdds-leading-last-mile-grocery-delivery-in-india/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2024/02/DRL-banner3.jpg",
+                  "title": "The Tonic for Pharma Supply Chain Success: Achieving 100%...",
+                  "href": "https://mahindralogistics.com/the-tonic-for-pharma-supply-chain-success-achieving-100-on-time-delivery-with-integrated-warehousing-solutions/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2024/02/650-x-321-Resized.jpg",
+                  "title": "The Engineers of Engineering Supply Chain: 99.85% Inventory...",
+                  "href": "https://mahindralogistics.com/the-engineers-of-engineering-supply-chain-99-85-inventory-accuracy-and-90-defects-reduction/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Fulfilment-Solutions-Case-Study-Tile2.jpg",
+                  "title": "Reduced 80% Monthly Damage Cost with our Fulfilment Solutions for...",
+                  "href": "https://mahindralogistics.com/revealing-the-strategy-behind-an-unbelievable-81-drop-in-monthly-damage-costs-for-a-leading-online-grocery-business/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/transitioning-to-evs_03.jpg",
+                  "title": "Transitioning to Electric Vehicles",
+                  "href": "https://mahindralogistics.com/transitioning-to-electric-vehicles/"
+                }
+              ]
+            },
+            {
+              "label": "Blogs",
+              "featured": {
+                "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1_Specialised-Logistics-Solutions.jpg",
+                "title": "Managing High-Value Semiconductor Shipments with Specialised Logistics Solutions",
+                "href": "https://mahindralogistics.com/blogs/managing-high-value-semiconductor-shipments-with-specialised-logistics-solutions/"
+              },
+              "moreLabel": "Read More",
+              "moreHref": "https://mahindralogistics.com/blogs/#wgl-tab_2101",
+              "items": [
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1-650-%C3%97-321-4.jpg",
+                  "title": "Improving Material Movement and Inventory Visibility for Renewable Energy Supply Chains",
+                  "href": "https://mahindralogistics.com/blogs/improving-material-movement-and-inventory-visibility-for-renewable-energy-supply-chains/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/4-Ways-LogiFreight-Helps-Optimize-Transportation-Costs-Tile-1-650-%C3%97-321.jpg",
+                  "title": "LOGIONE: An AI-powered Integrated Tech Ecosystem for Real-Time Insights and Data-Driven Decisions",
+                  "href": "https://mahindralogistics.com/blogs/logione-an-ai-powered-integrated-tech-ecosystem-for-real-time-insights-and-data-driven-decisions/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/4-Ways-LogiFreight-Helps-Optimize-Transportation-Costs-Tile-1-650-%C3%97-321.jpg",
+                  "title": "4 Ways LOGIFREIGHT Helps Optimize Transportation Costs",
+                  "href": "https://mahindralogistics.com/blogs/4-ways-logifreight-helps-optimize-transportation-costs/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/LOGIPICK-Tile-1-650-%C3%97-321.jpg",
+                  "title": "3 Ways WMS Optimises Cost Without Compromising Service Levels",
+                  "href": "https://mahindralogistics.com/blogs/3-ways-wms-optimises-cost-without-compromising-service-levels/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1-1-1.jpg",
+                  "title": "Balancing Cost, Speed & Reliability: How Businesses Are Optimizing Air and Ocean Freight Strategies",
+                  "href": "https://mahindralogistics.com/blogs/balancing-cost-speed-reliability-how-businesses-are-optimizing-air-and-ocean-freight-strategies/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1_Suppliers-Guide-to-Selling-on-Quick-Commerce.jpg",
+                  "title": "A Supplier's Guide to Selling on Quick Commerce Platforms (Without Losing Control of Your Logistics)",
+                  "href": "https://mahindralogistics.com/blogs/a-suppliers-guide-to-selling-on-quick-commerce-platforms-without-losing-control-of-your-logistics/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/Tile-1_Supply-Chain-Trends-in-2026.jpg",
+                  "title": "Future of Integrated Logistics: Trends Shaping Supply Chains in 2026",
+                  "href": "https://mahindralogistics.com/blogs/future-of-integrated-logistics-trends-shaping-supply-chains-in-2026/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1_Why-Predictability-Matters-1.jpg",
+                  "title": "Why Predictability Matters More Than Just Fast Delivery in B2B Logistics?",
+                  "href": "https://mahindralogistics.com/blogs/why-predictability-matters-more-than-just-fast-delivery-in-b2b-logistics/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1_Digital-Twin-Blog.jpg",
+                  "title": "How Digital Twin Helps You Control Your Supply Chains?",
+                  "href": "https://mahindralogistics.com/blogs/how-digital-twin-helps-you-control-your-supply-chains"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1_Network-for-India-Blog.jpg",
+                  "title": "How to Build an Agile Spare Parts Network for India’s Growing Auto Market",
+                  "href": "https://mahindralogistics.com/blogs/how-to-build-an-agile-spare-parts-network-for-indias-growing-auto-market"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1__How-Automotive-OEMs-Can-Build.jpg",
+                  "title": "How Automotive OEMs Can Build Resilient Aftermarket Supply Chains Beyond Metros?",
+                  "href": "https://mahindralogistics.com/blogs/how-automotive-oems-can-build-resilient-aftermarket-supply-chains-beyond-metros/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Main-Banner-1426-%C3%97-490-1-1.jpg",
+                  "title": "Unlocking Unified Supply Chain Visibility through Integrated Warehousing and Distribution",
+                  "href": "https://mahindralogistics.com/blogs/unlocking-unified-supply-chain-visibility-through-integrated-warehousing-and-distribution/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1_Automotive-Manufacturing.jpg",
+                  "title": "Driving Efficiency In Automotive & Manufacturing Supply Chain With Just-In-Time (JIT) & Just-In-Sequence (JIS)",
+                  "href": "https://mahindralogistics.com/blogs/driving-efficiency-in-automotive-manufacturing-supply-chain-with-just-in-time-jit-just-in-sequence-jis/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1_-650-%C3%97-321-2.jpg",
+                  "title": "Struggling With Seasonal Demand Peaks? How Flexible PTL Networks Support Business Agility",
+                  "href": "https://mahindralogistics.com/blogs/struggling-with-seasonal-demand-peaks-how-flexible-ptl-networks-support-business-agility/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Warehousing-and-Distribution_Tile-1.jpg",
+                  "title": "Why Warehousing and Distribution Must Be Designed Together—Not in Isolation",
+                  "href": "https://mahindralogistics.com/blogs/why-warehousing-and-distribution-must-be-designed-together-not-in-isolation/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1-650-%C3%97-321-2.jpg",
+                  "title": "Growing Businesses Need Predictable Deliveries — Here’s How Tech Makes It Possible",
+                  "href": "https://mahindralogistics.com/blogs/growing-businesses-need-predictable-deliveries-heres-how-tech-makes-it-possible/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Warehouse-Digitization-Trends_Tile-1.jpg",
+                  "title": "Warehouse Digitization Trends That Are Transforming Traditional Warehousing",
+                  "href": "https://mahindralogistics.com/blogs/warehouse-digitization-trends-that-are-transforming-traditional-warehousing"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Part-Truck-Load_1_Rivigo_Tile-1.jpg",
+                  "title": "From Apparel to Auto Components – PTL Solutions that Match Industry-Specific Needs",
+                  "href": "https://mahindralogistics.com/blogs/from-apparel-to-auto-components-ptl-solutions-that-match-industry-specific-needs"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1.jpg",
+                  "title": "Why Choose Alyte? India’s Most Comfortable & Trusted Cab Services",
+                  "href": "https://mahindralogistics.com/blogs/why-choose-alyte-indias-most-comfortable-trusted-cab-services"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1_-650-%C3%97-321.jpg",
+                  "title": "Future Trends and Predictions in Contract Logistics for 2025",
+                  "href": "https://mahindralogistics.com/blogs/how-to-manage-emergency-shipments-with-air-charter-services"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/Tile-1-650-%C3%97-321-1-1.jpg",
+                  "title": "Future Trends and Predictions in Contract Logistics for 2025",
+                  "href": "https://mahindralogistics.com/blogs/future-trends-and-predictions-in-contract-logistics/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Tile-1_Bhiwandi-Warehouse-1.jpg",
+                  "title": "Building a Green Logistics Ecosystem in India with Sustainable Warehousing Solutions",
+                  "href": "https://mahindralogistics.com/blogs/building-a-green-logistics-ecosystem-in-india-with-sustainable-warehousing-solutions/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/banner-1426-%C3%97-490.jpg",
+                  "title": "Breaking Down Ocean Freight Incoterms: What Businesses Need to Know",
+                  "href": "https://mahindralogistics.com/blogs/breaking-down-ocean-freight-incoterms-what-businesses-need-to-know/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/755-blog.jpg",
+                  "title": "Why the Last Mile Has Become a Crucial Link in Sustainable Supply Chains",
+                  "href": "https://mahindralogistics.com/blogs/why-the-last-mile-has-become-a-crucial-link-in-sustainable-supply-chains"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Resized_Image_Blog.jpg",
+                  "title": "From Data to Action: Turning Emissions Insights into Measurable Impact",
+                  "href": "https://mahindralogistics.com/blogs/from-data-to-action-turning-emissions-insights-into-measurable-impact/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/Resized_Blog_Banner_Image.jpg",
+                  "title": "Scaling Your Business with a Robust EV Fleet and Nationwide Infrastructure",
+                  "href": "https://mahindralogistics.com/blogs/scaling-your-business-with-a-robust-ev-fleet-and-nationwide-infrastructure/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/greener.jpg",
+                  "title": "Green Logistics in 2025: Essential Technology Trends Shaping the Future of Supply Chain",
+                  "href": "https://mahindralogistics.com/blogs/the-future-of-green-logistics-essential-trends-to-watch/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/650x321-1.jpg",
+                  "title": "Building a Greener Supply Chain: Key Practices in Green Logistics You Need to Know",
+                  "href": "https://mahindralogistics.com/blogs/key-drivers-of-sustainability-for-a-greener-supply-chain/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/Tile-1-650-%C3%97-321-1.jpg",
+                  "title": "Unlocking the Power of Circular Logistics: A Path to Sustainable Supply Chains",
+                  "href": "https://mahindralogistics.com/blogs/the-evolution-of-sustainable-logistics-with-circular-economy/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2024/06/Data-Driven-2.jpg",
+                  "title": "Data-Driven Decision-Making in Last Mile Delivery: Leveraging Analytics for Success",
+                  "href": "https://mahindralogistics.com/blogs/data-driven-decision-making-in-last-mile-delivery-leveraging-analytics-for-success/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/Tile-1_Luhari-Warehouse-1.jpg",
+                  "title": "Multi-Client Warehousing: The Efficient Way to Scale Your Business",
+                  "href": "https://mahindralogistics.com/blogs/multi-client-warehousing-cost-effective-way-to-scale-business/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/1426-x-490-shutterstock-1.jpg",
+                  "title": "The Tech-tonic Shift In FMCG/ FMCD Supply Chain Management",
+                  "href": "https://mahindralogistics.com/blogs/leveraging-technology-for-efficiency-and-optimisation-in-the-supply-chains-of-fmcg-and-fmcd-industry/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/Next-Generation-supply-chains-sm.jpg",
+                  "title": "Next-Generation supply chains are doing well thanks to technology and automation",
+                  "href": "https://mahindralogistics.com/blogs/next-generation-supply-chains-are-doing-well-thanks-to-technology-and-automation/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/blog-thumbnail-img1.jpg",
+                  "title": "After COVID, automobile companies are set to redesign their suppl...",
+                  "href": "https://mahindralogistics.com/blogs/after-covid-automobile-companies-are-set-to-redesign-their-supply-chains/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/blog-thumbnail-img2.jpg",
+                  "title": "Covid Impact: Logistics sector witnesses an upsurge in hiring of ...",
+                  "href": "https://mahindralogistics.com/blogs/covid-impact-logistics-sector-witnesses-an-upsurge-in-hiring-of-the-frontline-workers/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/blog-thumbnail-img3.jpg",
+                  "title": "Be open to new challenges - Understanding the logistics industry",
+                  "href": "https://mahindralogistics.com/blogs/be-open-to-new-challenges-understanding-the-logistics-industry/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/blog-thumbnail-img5.jpg",
+                  "title": "Connected Logistics",
+                  "href": "https://mahindralogistics.com/blogs/connected-logistics/"
+                },
+                {
+                  "image": "https://mahindralogistics.com/wp-content/uploads/2023/06/blog-thumbnail-img4.jpg",
+                  "title": "Reimagining the supply chain",
+                  "href": "https://mahindralogistics.com/blogs/reimagining-the-supply-chain/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "people",
+          "headingAccent": "Our Ignited",
+          "heading": "Minds At Work",
+          "text": "We are a people-driven company with over 30,000+ workforce who come to work every day to ensure that our deliveries and services meet the highest standards in efficiency and speed.",
+          "linkLabel": "Read More",
+          "linkHref": "https://mahindralogistics.com/life-at-mll/",
+          "interval": 6000,
+          "items": [
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2025/11/Madhumita_Mukherjee.jpg",
+              "quote": "“Be a good human being and try to understand people — only then can you lead better.”",
+              "name": "Madhumita Mukherjee",
+              "role": "Ecommerce",
+              "href": "https://mahindralogistics.com/madhumita-mukherjee"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2025/09/Dibya.jpg",
+              "quote": "\"Born and raised on the outskirts of Kolkata, Dibya is a Kendriya Vidyalaya alumna and was a leader from school, leading the famous Shivaji House and was also the school’s Vice-Captain.\"",
+              "name": "Dibya Chakraborty",
+              "role": "Ecommerce",
+              "href": "https://mahindralogistics.com/dibya-chakraborty"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Amit-Inamdar_600-x-500.jpg",
+              "quote": "\"For Amit, the key to success is simple: stay positive, work hard, and never give up. As he puts it, ‘Resilience turns challenges into opportunities.’ His journey, from getting in the Navy to driving impact at MLL and serving the nation during the pandemic – is a true testament to that.\"",
+              "name": "Amit Inamdar",
+              "role": "Centre Of Excellence",
+              "href": "https://mahindralogistics.com/amit-inamdar/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Dhanshree-Pagare_600-x-500.jpg",
+              "quote": "\"Growing up on the outskirts of Pune, Dhanshree Pagare was always a bright and curious student—one of the toppers in her school. To support her family and fund her higher education, she took up a job as a security guard and receptionist at Mahindra Logistics’ Chakan warehouse.\"",
+              "name": "Dhanshree Pagare",
+              "role": "Auto",
+              "href": "https://mahindralogistics.com/dhanshree-pagare/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Muna-Das_600-x-500.jpg",
+              "quote": "\"Some people find opportunities. Others create them. Muna Das belongs to the latter. Growing up in rural Odisha, challenges were constant, but so was his determination. In his village, many spent their days consumed by alcohol and gutka, making little to no progress in life. \"",
+              "name": "Muna Das",
+              "role": "E-commerce",
+              "href": "https://mahindralogistics.com/muna-das/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Navdeep-Momi_600-x-500.jpg",
+              "quote": "\"Most stories from rural Uttar Pradesh don’t end up shaping corporate India. But Navdeep Momi’s did, all because his parents believed there was a world beyond their village, and they wanted their son to live it.\"",
+              "name": "Navdeep Momi",
+              "role": "E-commerce",
+              "href": "https://mahindralogistics.com/navdeep-momi/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Saurav-Rakshit.jpg",
+              "quote": "\"What drives me most is doing meaningful tasks and taking projects to their completion stage. I, along with my team, had the privilege of working towards meeting our company's sustainability goals and setting up eco-friendly warehouses in India. I am thankful to my seniors from whom I learned different areas related to green ecosystem, ie, risk analysis, audit, solar power and rain water harvesting.\"",
+              "name": "Saurav Rakshit",
+              "role": "Centre Of Excellence",
+              "href": "https://mahindralogistics.com/progressing-towards-a-better-future/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Satheesh-Revula.jpg",
+              "quote": "\"This is my second innings after 20 years of long journey with the armed forces. I joined MLL as part of V.E.E.R – MLL’s program for employment, engagement and retention of the veterans. I am glad to state that I always received a lot of guidance from my seniors, which helped me understand logistics operations better. I also got a lot of opportunities to hone my skills and learn and grow in my corporate career.”",
+              "name": "Satheesh Revula",
+              "role": "Consumer & Pharma",
+              "href": "https://mahindralogistics.com/determined-to-achieve-determined-to-lead/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Shama-Parvin-Khan.jpg",
+              "quote": "“This was one of the most enriching experiences I have had. Working on driving a massive turnaround in the service levels of one of the largest luxury automobile manufacturing companies presented an opportunity for me to expand my horizons and deliver excellence to the table.”",
+              "name": "Shama Parvin Khan",
+              "role": "Express Service",
+              "href": "https://mahindralogistics.com/with-responsibilities-we-rise/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Sayantika-Bag.jpg",
+              "quote": "“We need to be respected and treated equally. As a society, people need to change their old mindset and replace it with learning and understanding the transgender community better. We need more Allys to come forward and support us. We also need inclusive organizations like MLL to provide work opportunities to the trans community enabling them to become financially independent and live a life of dignity”.",
+              "name": "Sayantika Bag",
+              "role": "E-Commerce",
+              "href": "https://mahindralogistics.com/journey-from-acceptance-to-independence/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Vikrant-Panchawatkar.jpg",
+              "quote": "“Driving Automation & our incubator program Catapult is indeed a fascinating experience, understanding the operational pain points during Gemba visits was insightful and I’m happy that I could support driving improvements for shop floor operators by productivity improvement, fatigue elimination, ergonomic improvements. Now we can proudly say that Automation is an integral part of MLL’s DNA which is adding more value to create a differentiated experience and ignite success for all our customers.”",
+              "name": "Vikrant Panchawatkar",
+              "role": "Operations Excellence",
+              "href": "https://mahindralogistics.com/creating-innovation-creating-experience/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Justin-Joseph.jpg",
+              "quote": "“I feel humbled and honoured to be a small part of this contribution in overcoming this dreadful situation the world has seen in the form of COVID-19. I would like to thank my boss, colleagues and the senior management who have been very supportive in guiding me throughout this vaccine movement!”",
+              "name": "Justin Joseph",
+              "role": "Freight Forwarding",
+              "href": "https://mahindralogistics.com/delivering-a-healthier-tomorrow/"
+            },
+            {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Ramkrishna-Dalvi.jpg",
+              "quote": "“With such opportunities from my seniors, I have been learning new technologies and have gotten the chance to participate in many training programs, which helped me in achieving success in my corporate journey.”",
+              "name": "Ramkrishna Dalvi",
+              "role": "Auto Outbound",
+              "href": "https://mahindralogistics.com/create-aspirations-inspire-possibilities/"
+            }
+          ]
         }
       ]
     },

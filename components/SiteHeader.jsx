@@ -104,7 +104,7 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
           font-stretch: semi-expanded;
           font-size: 0.75rem;
           font-weight: 300;
-          line-height: 30px;
+          line-height: 2.5;
           color: #FFFFFFB3;
           margin-right: 40px;
         }

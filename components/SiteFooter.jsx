@@ -98,7 +98,7 @@ export default function SiteFooter({ footer }) {
           font-stretch: semi-expanded;
           font-size: 0.8125rem;
           font-weight: 300;
-          letter-spacing: 0.2px;
+          letter-spacing: 0.015em;
         }
         .footer-columns {
           display: grid;
@@ -138,7 +138,7 @@ export default function SiteFooter({ footer }) {
           font-size: 0.8125rem;
           line-height: 1.7;
           text-align: justify;
-          letter-spacing: 0.4px;
+          letter-spacing: 0.03em;
           color: #9a9a9a;
         }
         .social {
@@ -155,7 +155,7 @@ export default function SiteFooter({ footer }) {
         .policy-links {
           font-size: 0.875rem;
           line-height: 1.7;
-          letter-spacing: 0.3px;
+          letter-spacing: 0.02em;
           color: #9a9a9a;
           text-align: left;
         }

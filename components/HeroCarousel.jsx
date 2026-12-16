@@ -181,7 +181,7 @@ export default function HeroCarousel({ slides = [], interval = 6000 }) {
         .title {
           margin: 0;
           max-width: 18ch;
-          font-size: clamp(1.5rem, 2.2vw, 3rem);
+          font-size: 2rem;
           font-weight: 600;
           line-height: 1.1;
           letter-spacing: 0.01em;
@@ -194,14 +194,14 @@ export default function HeroCarousel({ slides = [], interval = 6000 }) {
         .subtitle {
           margin: 0.5rem 0 0;
           max-width: 32ch;
-          font-size: clamp(1rem, 1.4vw, 1.75rem);
+          font-size: 1.25rem;
           font-weight: 400;
           line-height: 1.3;
         }
         .btn {
           margin-top: clamp(16px, 2.1vw, 40px);
           padding: 0.75em 1.25em;
-          font-size: clamp(0.8125rem, 0.97vw, 1.125rem);
+          font-size: 0.875rem;
           font-weight: 600;
           line-height: 1;
           color: #fff;
@@ -260,6 +260,37 @@ export default function HeroCarousel({ slides = [], interval = 6000 }) {
           outline: 2px solid #fff;
           outline-offset: 1px;
           border-radius: 4px;
+        }
+
+        @media (min-width: 1600px) {
+          .title {
+            font-size: 2.5rem;
+          }
+          .subtitle {
+            font-size: 1.5rem;
+          }
+          .btn {
+            font-size: 1rem;
+          }
+        }
+        @media (max-width: 1000px) {
+          .title {
+            font-size: 1.75rem;
+          }
+          .subtitle {
+            font-size: 1.125rem;
+          }
+        }
+        @media (max-width: 600px) {
+          .title {
+            font-size: 1.5rem;
+          }
+          .subtitle {
+            font-size: 1rem;
+          }
+          .btn {
+            font-size: 0.8125rem;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {

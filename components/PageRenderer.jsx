@@ -3,9 +3,12 @@
 import { Fragment } from "react";
 import HeroCarousel from "./HeroCarousel";
 import StoriesSection from "./StoriesSection";
+import SolutionsSection from "./SolutionsSection";
+import InsightsSection from "./InsightsSection";
+import PeopleSection from "./PeopleSection";
 
-// Blocks that span the full page width instead of sitting in the content column.
-const FULL_WIDTH = new Set(["carousel", "stories"]);
+// Blocks that span the full page width (or manage their own container) instead of sitting in the content column.
+const FULL_WIDTH = new Set(["carousel", "stories", "solutions", "insights", "people"]);
 
 // Renders text with **double asterisks** around words as bold.
 function withBold(text = "") {
@@ -91,6 +94,55 @@ export default function PageRenderer({ page }) {
         return <HeroCarousel slides={block.slides} interval={block.interval} />;
       case "stories":
         return <StoriesSection block={block} />;
+      case "solutions":
+        return <SolutionsSection block={block} />;
+      case "insights":
+        return <InsightsSection block={block} />;
+      case "people":
+        return <PeopleSection block={block} />;
+      case "intro":
+        return (
+          <div className="intro">
+            <h2 className="intro-heading">
+              {block.headingAccent ? <span className="accent">{block.headingAccent}</span> : null}
+              {block.headingAccent && block.heading ? " " : null}
+              {block.heading}
+            </h2>
+            {block.text ? (
+              <div className="intro-body">
+                <p>{withBold(block.text)}</p>
+              </div>
+            ) : null}
+          </div>
+        );
+      case "logoCards":
+        return (
+          <div className="logo-cards">
+            {(block.items || []).map((it, i) => {
+              const external = /^https?:\/\//i.test(it.linkHref || "");
+              return (
+                <div
+                  key={i}
+                  className="logo-card"
+                  style={block.background ? { backgroundImage: `url("${block.background}")` } : undefined}
+                >
+                  {it.logo ? <img className="logo-card-logo" src={it.logo} alt={it.logoAlt || ""} /> : null}
+                  {it.text ? <p>{withBold(it.text)}</p> : null}
+                  {it.linkLabel && it.linkHref ? (
+                    <a
+                      className="logo-card-link"
+                      href={it.linkHref}
+                      aria-label={it.logoAlt ? `${it.linkLabel}: ${it.logoAlt}` : undefined}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {it.linkLabel}
+                    </a>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        );
       case "feature": {
         const external = /^https?:\/\//i.test(block.linkHref || "");
         return (
@@ -184,7 +236,7 @@ export default function PageRenderer({ page }) {
           gap: 2rem;
           flex-wrap: wrap;
         }
-        .page .banner h1 { margin: 0; font-size: 2rem; font-weight: 600; letter-spacing: -0.5px; }
+        .page .banner h1 { margin: 0; font-size: 2rem; font-weight: 600; letter-spacing: -0.015em; }
         .page .crumbs {
           display: flex;
           align-items: center;
@@ -279,8 +331,79 @@ export default function PageRenderer({ page }) {
           color: #d7262e;
         }
 
+        .page .intro {
+          display: grid;
+          grid-template-columns: 34.333% 65.667%;
+          align-items: start;
+          margin: 0 0 4rem;
+        }
+        .page .intro:last-child { margin-bottom: 0; }
+        .page .intro-heading {
+          margin: 0;
+          padding: 0.25rem 1.5rem 0 1.25rem;
+          font-size: 1.25rem;
+          font-weight: 400;
+          line-height: 1.25;
+          color: #231f20;
+        }
+        .page .intro-heading .accent { color: #d7262e; }
+        .page .intro-body {
+          padding: 0.25rem 0 0.25rem 1.5rem;
+          border-left: 2px solid #7a7979;
+        }
+        .page .intro-body p {
+          margin: 0;
+          font-size: 0.875rem;
+          line-height: 1.6;
+          color: #555;
+          text-align: justify;
+        }
+
+        .page .logo-cards {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.75rem;
+          margin: 0 0 4rem;
+        }
+        .page .logo-cards:last-child { margin-bottom: 0; }
+        .page .logo-card {
+          box-sizing: border-box;
+          padding: 1.4rem 3.75rem 1.9rem 1.9rem;
+          background-color: #fff;
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+          border: 1px solid #c7c7c7;
+        }
+        .page .logo-card-logo { display: block; max-width: 100%; height: auto; }
+        .page .logo-card p {
+          margin: 1.4rem 0 0;
+          font-size: 0.875rem;
+          line-height: 1.6;
+          color: #444;
+          text-align: justify;
+        }
+        .page .logo-card-link {
+          display: inline-block;
+          margin-top: 1.25rem;
+          font-size: 0.9375rem;
+          color: #d7262e;
+        }
+
         @media (max-width: 900px) {
           .page .cards { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 800px) {
+          .page .intro { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2.5rem; }
+          .page .intro-heading { padding: 0; font-size: 1.25rem; }
+          .page .intro-body { padding: 1rem 0 0; border-left: 0; border-top: 2px solid #7a7979; }
+          .page .intro-body p { text-align: left; }
+          .page .logo-cards { grid-template-columns: 1fr; margin-bottom: 2.5rem; }
+          .page .logo-card { padding: 1.25rem 1.25rem 1.5rem; }
+          .page .logo-card p { text-align: left; }
+        }
+        @media (max-width: 560px) {
+          .page .intro-heading { font-size: 1.125rem; }
         }
         @media (max-width: 700px) {
           .page .feature,
