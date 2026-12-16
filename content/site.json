@@ -1,0 +1,498 @@
+{
+  "site": {
+    "logoTop": "/mahindra-logo.png",
+    "logoScrolled": "/logo1.png"
+  },
+  "nav": [
+    {
+      "label": "About Us",
+      "href": "/our-brand-story"
+    },
+    {
+      "label": "Solutions",
+      "href": "#"
+    },
+    {
+      "label": "Industries",
+      "href": "#"
+    },
+    {
+      "label": "Technology & Innovation",
+      "href": "#"
+    },
+    {
+      "label": "People & Culture",
+      "href": "#"
+    },
+    {
+      "label": "Green Logistics",
+      "href": "#"
+    },
+    {
+      "label": "Insights",
+      "href": "#"
+    }
+  ],
+  "footer": {
+    "logo": "/logo1.png",
+    "address": "10th & 11th Floor, Example Tower, Plot No 00, Example Road, City (East), State, Country",
+    "company": "Your Company Ltd.",
+    "copyright": "Copyright © 2026. All rights reserved.",
+    "cin": "C.I.N: XXXXXXXXXXXXXXXXXXXXX",
+    "columns": [
+      {
+        "title": "About Us",
+        "links": [
+          {
+            "label": "Our Brand Story",
+            "href": "#"
+          },
+          {
+            "label": "JV & Subsidiaries",
+            "href": "#"
+          },
+          {
+            "label": "Seino MLL Logistics Private Limited",
+            "href": "#"
+          },
+          {
+            "label": "Awards",
+            "href": "#"
+          },
+          {
+            "label": "Sustainability",
+            "href": "#"
+          },
+          {
+            "label": "Leadership Team",
+            "href": "#"
+          },
+          {
+            "label": "Contact Us",
+            "href": "#"
+          }
+        ]
+      },
+      {
+        "title": "Operations Excellence",
+        "links": [
+          {
+            "label": "Integrated Management System",
+            "href": "#"
+          },
+          {
+            "label": "The Company Way",
+            "href": "#"
+          },
+          {
+            "label": "Centre of Excellence",
+            "href": "#"
+          },
+          {
+            "label": "ACE & IN",
+            "href": "#"
+          },
+          {
+            "label": "Lean Six Sigma",
+            "href": "#"
+          },
+          {
+            "label": "PULSE",
+            "href": "#"
+          }
+        ]
+      },
+      {
+        "title": "Investor Relations",
+        "links": [
+          {
+            "label": "Board of Directors",
+            "href": "#"
+          },
+          {
+            "label": "Policies",
+            "href": "#"
+          },
+          {
+            "label": "Financial Results",
+            "href": "#"
+          },
+          {
+            "label": "Investor Interaction",
+            "href": "#"
+          },
+          {
+            "label": "Disclosures under SEBI regulations",
+            "href": "#"
+          },
+          {
+            "label": "Corporate Announcement",
+            "href": "#"
+          },
+          {
+            "label": "Shareholder Information",
+            "href": "#"
+          }
+        ]
+      },
+      {
+        "title": "Business Associates",
+        "links": [
+          {
+            "label": "Pinnacle Awards",
+            "href": "#"
+          },
+          {
+            "label": "BA Development Programme",
+            "href": "#"
+          },
+          {
+            "label": "Coffee with MD",
+            "href": "#"
+          },
+          {
+            "label": "Chai Pe Charcha",
+            "href": "#"
+          },
+          {
+            "label": "Aadhya",
+            "href": "#"
+          },
+          {
+            "label": "Helpdesk",
+            "href": "#"
+          },
+          {
+            "label": "BA Employee Training",
+            "href": "#"
+          },
+          {
+            "label": "Pratibimb",
+            "href": "#"
+          },
+          {
+            "label": "Bandhan",
+            "href": "#"
+          }
+        ]
+      },
+      {
+        "title": "Media",
+        "links": [
+          {
+            "label": "News Articles",
+            "href": "#"
+          },
+          {
+            "label": "Press Releases",
+            "href": "#"
+          },
+          {
+            "label": "Newsletter",
+            "href": "#"
+          }
+        ]
+      },
+      {
+        "title": "CSR",
+        "links": [
+          {
+            "label": "Building Communities",
+            "href": "#"
+          },
+          {
+            "label": "Skill Development",
+            "href": "#"
+          },
+          {
+            "label": "Educational Support",
+            "href": "#"
+          }
+        ]
+      },
+      {
+        "title": "Safety",
+        "links": [
+          {
+            "label": "Safety Policy",
+            "href": "#"
+          },
+          {
+            "label": "Safety Risk Management",
+            "href": "#"
+          },
+          {
+            "label": "Safety Assurance",
+            "href": "#"
+          },
+          {
+            "label": "Safety Promotion",
+            "href": "#"
+          }
+        ]
+      },
+      {
+        "title": "Certifications",
+        "links": [
+          {
+            "label": "ISO 9001:2015 (Quality Management System)",
+            "href": "#"
+          },
+          {
+            "label": "ISO 14001:2015 (Environmental Management System)",
+            "href": "#"
+          },
+          {
+            "label": "ISO 45001:2018 (Occupational Health & Safety Management System)",
+            "href": "#"
+          }
+        ]
+      }
+    ],
+    "policyLinks": [
+      {
+        "label": "Desh Chaalak",
+        "href": "#"
+      },
+      {
+        "label": "Connecting India",
+        "href": "#"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "#"
+      },
+      {
+        "label": "Privacy Notice",
+        "href": "#"
+      },
+      {
+        "label": "Cookies Policy",
+        "href": "#"
+      },
+      {
+        "label": "Terms & Conditions",
+        "href": "#"
+      },
+      {
+        "label": "Disclaimer",
+        "href": "#"
+      }
+    ],
+    "social": [
+      {
+        "label": "X",
+        "href": "#"
+      },
+      {
+        "label": "Facebook",
+        "href": "#"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "#"
+      },
+      {
+        "label": "Instagram",
+        "href": "#"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "slug": "rights-issue-2025",
+      "title": "Rights Issue 2025",
+      "banner": {
+        "image": "https://mahindralogistics.com/wp-content/uploads/2025/07/right-issue.jpg",
+        "title": "Rights Issue 2025",
+        "crumbs": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "Investor Relations",
+            "href": "#"
+          },
+          {
+            "label": "Rights Issue 2025",
+            "href": ""
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Documents & Reports",
+          "level": 2,
+          "align": "center"
+        },
+        {
+          "type": "documents",
+          "items": [
+            {
+              "title": "Standalone Financial Statement 2024-26",
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Standalone-Financial-Statement-2024-25.pdf"
+            },
+            {
+              "title": "Consolidated Financial Statement 2024-26",
+              "href": "#"
+            },
+            {
+              "title": "Annual Report 2023-2024",
+              "href": "#"
+            },
+            {
+              "title": "Annual Report 2022-2023",
+              "href": "#"
+            },
+            {
+              "title": "Annual Report 2024-2025",
+              "href": "#"
+            },
+            {
+              "title": "Tripartite Agreement between Company CDSL and RTA",
+              "href": "#"
+            },
+            {
+              "title": "Consent from Independent Chartered Accountant",
+              "href": "#"
+            },
+            {
+              "title": "Tripartite Agreement between Company NSDL and RTA",
+              "href": "#"
+            },
+            {
+              "title": "Memorandum of Association",
+              "href": "#"
+            },
+            {
+              "title": "Certificate of Incorporation",
+              "href": "#"
+            },
+            {
+              "title": "Certificate of Commencement of Business",
+              "href": "#"
+            },
+            {
+              "title": "Articles of Association",
+              "href": "#"
+            },
+            {
+              "title": "Agreement Monitoring Agency",
+              "href": "#"
+            },
+            {
+              "title": "Agreement Banker to the Issue",
+              "href": "#"
+            },
+            {
+              "title": "Agreement RTA",
+              "href": "#"
+            },
+            {
+              "title": "Monitoring Agency Report_Q2FY2026",
+              "href": "#"
+            },
+            {
+              "title": "SE Intimation - Monitoring Agency Report for the quarter ended 31 December 2025",
+              "href": "#"
+            },
+            {
+              "title": "Monitoring Agency Report_Q1FY2027",
+              "href": "#"
+            },
+            {
+              "title": "sadfasdf sdf",
+              "href": "#"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "our-brand-story",
+      "title": "Our Brand Story",
+      "banner": {
+        "image": "https://mahindralogistics.com//wp-content/uploads/2023/02/brand-story-banner.jpg",
+        "title": "Our new Brand Story",
+        "crumbs": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "About Us",
+            "href": "#"
+          },
+          {
+            "label": "Our Brand Story",
+            "href": ""
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Our new Brand Story",
+          "level": 2,
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "/mahindra-favicon.png",
+          "height": 80
+        },
+        {
+          "type": "paragraph",
+          "text": "Our new icon modernizes our visual identity, reflecting the dynamic and innovative spirit of being driven forward. It serves as a powerful representation of our leadership in a competitive landscape, symbolizing growth and the collective strength that defines us. This icon embodies the unity and collaboration at the heart of our organization, demonstrating how our shared vision fuels continuous development and propels us toward even greater achievements."
+        },
+        {
+          "type": "paragraph",
+          "text": "The forward-moving arrow integrated into our logo reinforces our vision of progressive growth and transformative journeys. It symbolizes the ongoing value we create for our customers, partners, and stakeholders, driving us toward new heights. Inspired by our ‘Igniting Success’ philosophy, the new brand identity reflects our dedication to accelerating progress for customers and the broader ecosystem, with a promise to exceed expectations and make a lasting impact. It is a visual story of our values, ambitions and a purposeful narrative that constantly reminds us of our purpose and drives us towards the impact we are here to make. safasfasf"
+        },
+        {
+          "type": "heading",
+          "text": "Igniting Success",
+          "level": 2,
+          "align": "center"
+        },
+        {
+          "type": "paragraph",
+          "text": "In a way, that is what we essentially do. We do the heavy lifting of delivering excellence and promises, something that is equivalent to a tightrope walk. Now add customisation, analytics, transparency, and automation into the mix, along with timelines, and a simple walk can look complicated."
+        },
+        {
+          "type": "paragraph",
+          "text": "But that is where we make things look simple. We have seamlessly integrated tech-enabled logistics solutions for complex requirements. Our ‘Customer First’ approach has helped us weave the strands of trust, transparency, safety, customisation, and optimisation that ensures efficiency in all our operations. Our reach and scalability enable our customers to stay ahead of the competition. With these integrated offerings, we ensure that our customers achieve what they truly deserve – Success."
+        },
+        {
+          "type": "heading",
+          "text": "We believe in growing along with the communities we work with:",
+          "level": 3,
+          "align": "center"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Employees",
+              "text": "The success of a company lies in the success of its employees. We focus on driving success by helping our employees to develop their skills better, which in turn improves customer experience and also provides a platform for the employee to succeed."
+            },
+            {
+              "title": "Customers",
+              "text": "Success is subjective and especially when it comes to our customers, success simply means the happiness of a customer. To drive that, we ensure that our customer has complete control over the supply chains and a seamless experience with us."
+            },
+            {
+              "title": "Business Associates",
+              "text": "'Cheerleading' and 'collective growth' - these two words aptly define our approach towards our business associates. We always keep a window open on how we can grow with our business associates."
+            },
+            {
+              "title": "Investors",
+              "text": "Igniting success begins with initiating conversations with our investors, sharing regular updates and discussing how to deliver continuous financial growth for them."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
