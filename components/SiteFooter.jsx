@@ -1,188 +1,475 @@
 "use client";
 
-const SOCIAL = [
-  {
-    label: "X",
-    icon: (
-      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#fff" d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3l7.3-8.4L2 2h6.5l4.4 5.8L18.9 2z" />
-      </svg>
-    ),
-  },
-  {
-    label: "Facebook",
-    icon: (
-      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="11" fill="#fff" />
-        <path fill="#222120" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8z" />
-      </svg>
-    ),
-  },
-  {
-    label: "LinkedIn",
-    icon: (
-      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="0" y="0" width="24" height="24" rx="2" fill="#fff" />
-        <rect x="4.5" y="9" width="3" height="10.5" fill="#222120" />
-        <circle cx="6" cy="5.6" r="1.8" fill="#222120" />
-        <path fill="#222120" d="M10 9h2.9v1.4c.4-.8 1.4-1.6 3-1.6 3.1 0 3.6 2 3.6 4.7v5.5h-3v-4.9c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6v5h-3z" />
-      </svg>
-    ),
-  },
-  {
-    label: "Instagram",
-    icon: (
-      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="#fff" strokeWidth="2" />
-        <circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" strokeWidth="2" />
-        <circle cx="17.5" cy="6.5" r="1.2" fill="#fff" />
-      </svg>
-    ),
-  },
-];
+import { Fragment, useId, useState } from "react";
 
+// Small white carets for the phone list: right when shut, up when open (as on live).
+const CARET_RIGHT = (
+  <svg viewBox="0 0 192 512" aria-hidden="true">
+    <path fill="currentColor" d="M0 128v256l160-128z" />
+  </svg>
+);
+const CARET_UP = (
+  <svg viewBox="0 0 320 512" aria-hidden="true">
+    <path fill="currentColor" d="M16 352h288L160 192z" />
+  </svg>
+);
+
+// White 25px brand icons, as on live (X, Facebook, LinkedIn, Instagram).
+const SOCIAL = {
+  X: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3l7.3-8.4L2 2h6.5l4.4 5.8L18.9 2z" />
+    </svg>
+  ),
+  Facebook: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="12" fill="currentColor" />
+      <path fill="#231f20" d="M13.5 24v-9.2h3.1l.5-3.6h-3.6V8.9c0-1 .3-1.7 1.8-1.7h1.9V4c-.3 0-1.5-.1-2.8-.1-2.8 0-4.6 1.7-4.6 4.7v2.6H6.7v3.6h3.1V24z" />
+    </svg>
+  ),
+  LinkedIn: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="24" height="24" rx="2.5" fill="currentColor" />
+      <rect x="4.2" y="9" width="3.3" height="10.8" fill="#231f20" />
+      <circle cx="5.85" cy="5.6" r="1.95" fill="#231f20" />
+      <path fill="#231f20" d="M10.1 9h3.2v1.5c.5-.9 1.6-1.8 3.3-1.8 3.4 0 4 2.2 4 5.1v6H17.3v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8v5.4h-3.4z" />
+    </svg>
+  ),
+  Instagram: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="none" stroke="currentColor" strokeWidth="2.2" />
+      <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" strokeWidth="2.2" />
+      <circle cx="18.2" cy="5.8" r="1.4" fill="currentColor" />
+    </svg>
+  ),
+};
+
+// Links to other sites (the live site, social networks, PDFs) open in a new tab.
+function linkProps(href = "") {
+  return /^https?:\/\//i.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
+}
+
+// Measured on mahindralogistics.com: two rows of four link columns in a 1200px row; a ruled row with
+// logo | address | social icons | policy links; a black copyright bar in three cells.
+// At 1200px and below the columns go two by two; on phones they become a tap-to-open list.
 export default function SiteFooter({ footer }) {
-  const socialIcon = (label) => SOCIAL.find((x) => x.label === label)?.icon ?? label;
+  const policy = footer.policyLinks || [];
+  const breakAfter = Number(footer.policyBreakAfter) || 0;
+  const iconFor = (label = "") => SOCIAL[Object.keys(SOCIAL).find((k) => k.toLowerCase() === label.trim().toLowerCase())] || label;
+  const uid = useId();
+  const [open, setOpen] = useState(() => new Set());
+  const toggle = (i) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
+
   return (
     <>
       <footer className="footer">
-        <div className="footer-columns">
-          {footer.columns.map((col) => (
-            <div key={col.title} className="footer-col">
+        {/* phones only: each column's links open under its title */}
+        <div className="acc">
+          {footer.columns.map((col, ci) => {
+            const isOpen = open.has(ci);
+            const panelId = `${uid}-panel-${ci}`;
+            return (
+              <div key={ci} className={isOpen ? "acc-item open" : "acc-item"}>
+                <h4 className="acc-h">
+                  <button type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(ci)}>
+                    <span className="caret">{isOpen ? CARET_UP : CARET_RIGHT}</span>
+                    {col.title}
+                  </button>
+                </h4>
+                <div id={panelId} className="acc-panel">
+                  <div className="acc-clip">
+                    <ul className="acc-body">
+                      {col.links.map((l, i) => (
+                        <li key={i}>
+                          <a href={l.href || "#"} {...linkProps(l.href)}>{l.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="cols">
+          {footer.columns.map((col, ci) => (
+            <div key={ci} className="col">
               <h4>{col.title}</h4>
               <ul>
-                {col.links.map((l) => (
-                  <li key={l.label}><a href={l.href}>{l.label}</a></li>
+                {col.links.map((l, i) => (
+                  <li key={i}>
+                    <a href={l.href || "#"} {...linkProps(l.href)}>{l.label}</a>
+                  </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
 
-        <div className="footer-bottom">
-          <a href="#" className="footer-logo" aria-label="Home">
-            <img src={footer.logo} alt="Logo" height="44" />
-          </a>
-          <address>{footer.address}</address>
-          <div className="social">
-            {footer.social.map((s) => (
-              <a key={s.label} href={s.href} aria-label={s.label}>{socialIcon(s.label)}</a>
-            ))}
-          </div>
-          <div className="policy-links">
-            {footer.policyLinks.map((p, i) => (
-              <span key={p.label}>
-                <a href={p.href}>{p.label}</a>
-                {i < footer.policyLinks.length - 1 && <span className="sep"> | </span>}
-              </span>
-            ))}
+        <div className="bottom">
+          <div className="bottom-inner">
+            <div className="cell brand">
+              <a href="/" className="logo" aria-label="Home">
+                <img src={footer.logo} alt="" width="150" height="59" />
+              </a>
+            </div>
+            <div className="cell addr">
+              <address>{footer.address}</address>
+            </div>
+            <div className="cell social">
+              {footer.social.map((s, i) => (
+                <a key={i} href={s.href || "#"} aria-label={s.label} {...linkProps(s.href)}>
+                  {iconFor(s.label)}
+                </a>
+              ))}
+            </div>
+            <div className="cell policy">
+              <p>
+                {policy.map((p, i) => (
+                  <Fragment key={i}>
+                    <a href={p.href || "#"} {...linkProps(p.href)}>{p.label}</a>
+                    {i < policy.length - 1 ? " | " : null}
+                    {breakAfter && i + 1 === breakAfter && i < policy.length - 1 ? <br /> : null}
+                  </Fragment>
+                ))}
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="footer-copy">
-          <span>{footer.copyright}</span>
-          <span>{footer.company}</span>
-          <span>{footer.cin}</span>
+        <div className="copy">
+          <div className="copy-inner">
+            <span>{footer.copyright}</span>
+            <span>{footer.company}</span>
+            <span>{footer.cin}</span>
+          </div>
         </div>
       </footer>
       <style jsx>{`
-        a { color: inherit; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        ul { list-style: none; margin: 0; padding: 0; }
-        .container { box-sizing: border-box; }
-        /* ---------- Footer ---------- */
         .footer {
-          background: #222120;
-          color: #9a9a9a;
+          background: #231f20;
+          color: #8c8c8c;
           font-family: "Georama", Arial, Helvetica, sans-serif;
           font-stretch: semi-expanded;
           font-size: 0.8125rem;
-          font-weight: 300;
-          letter-spacing: 0.015em;
+          line-height: 1.5;
         }
-        .footer-columns {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 44px 40px;
-          max-width: 1320px;
-          margin: 0 auto;
-          padding: 56px 100px 52px;
+        a {
+          color: inherit;
+          text-decoration: none;
         }
-        .footer-col h4 {
-          margin: 0 0 14px;
-          font-size: 1rem;
-          font-weight: 400;
-          color: #fff;
-          line-height: 1.2;
+        ul {
+          margin: 0;
+          padding: 0;
+          list-style: none;
         }
-        .footer-col ul li { margin-bottom: 13px; line-height: 1.45; }
-        .footer-col a { color: #9a9a9a; }
-        .footer-col a:hover { color: #fff; text-decoration: none; }
 
-        .footer-bottom {
+        /* Link columns: 14px white headings, 13px grey links 6px apart, 20px between the rows. */
+        .cols {
+          box-sizing: border-box;
           display: grid;
-          grid-template-columns: 200px minmax(0, 1fr) 200px minmax(0, 1.5fr);
-          gap: 28px 40px;
-          align-items: center;
-          max-width: 1320px;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          row-gap: 1.25rem;
+          max-width: 75rem;
           margin: 0 auto;
-          padding: 36px 60px;
-          border-top: 1px solid #3a3a3a;
+          padding: 1.875rem 0 0.625rem;
         }
-        .footer-logo { display: flex; align-items: center; }
-        .footer-logo img { display: block; height: 44px; width: auto; }
-        .footer-logo .logo-mark { background: #e30613; }
-        .footer-logo .logo-text strong { font-size: 0.875rem; color: #fff; font-weight: 600; }
-        .footer-bottom address {
-          font-style: normal;
-          font-size: 0.8125rem;
-          line-height: 1.7;
-          text-align: justify;
-          letter-spacing: 0.03em;
-          color: #9a9a9a;
+        .col {
+          min-width: 0;
+          padding: 0 0.9375rem;
+        }
+        .col h4 {
+          margin: 0 0 0.3125rem;
+          font-size: 0.875rem;
+          font-weight: 500;
+          line-height: 1;
+          color: #fff;
+        }
+        .col li {
+          margin-bottom: 0.375rem;
+        }
+        /* live sets these in Georama at normal width, narrower than the rest of the site */
+        .col a {
+          display: block;
+          font-family: "Georama Text", "Georama", Arial, Helvetica, sans-serif;
+          font-stretch: normal;
+          color: #8c8c8c;
+          transition: color 0.3s;
+        }
+        .col a:hover {
+          color: #fff;
+        }
+
+        /* logo 13% | address 26% | social 19% | policy links 42% */
+        .bottom {
+          border-top: 1px solid #4a4a4a;
+        }
+        .bottom-inner {
+          box-sizing: border-box;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          max-width: 75rem;
+          margin: 0 auto;
+          padding: 1.25rem 0;
+        }
+        .cell {
+          box-sizing: border-box;
+          min-width: 0;
+          padding: 0 0.9375rem;
+        }
+        .brand {
+          width: 13%;
+        }
+        .addr {
+          width: 26%;
         }
         .social {
+          width: 19%;
+        }
+        .policy {
+          width: 42%;
+        }
+        /* 150px wide, but never wider than its cell (126px in the desktop row, as on live) */
+        .logo {
+          display: block;
+          max-width: 9.375rem;
+          line-height: 0;
+        }
+        .logo img {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+        address {
+          font-style: normal;
+          text-align: justify;
+        }
+        /* live's icons sit 3px above the row's centre (their inline line box) */
+        .social {
           display: flex;
-          align-items: center;
-          gap: 22px;
+          align-self: center;
+          justify-content: center;
+          gap: 0.625rem;
+          padding-bottom: 0.375rem;
         }
         .social a {
-          display: inline-flex;
-          line-height: 0;
-          opacity: 0.95;
+          display: block;
+          width: 1.5625rem;
+          height: 1.5625rem;
+          color: #fff;
+          transition: transform 0.3s;
         }
-        .social a:hover { opacity: 0.6; text-decoration: none; }
-        .policy-links {
-          font-size: 0.875rem;
-          line-height: 1.7;
-          letter-spacing: 0.02em;
-          color: #9a9a9a;
-          text-align: left;
+        .social a:hover {
+          transform: translateY(-5px);
         }
-        .policy-links a { color: #9a9a9a; }
-        .policy-links a:hover { color: #fff; text-decoration: none; }
-        .sep { color: #666; }
+        .social :global(svg) {
+          display: block;
+          width: 100%;
+          height: 100%;
+        }
+        .policy {
+          align-self: center;
+        }
+        .policy p {
+          margin: 0;
+          text-align: justify;
+        }
+        .policy a {
+          transition: color 0.3s;
+        }
+        .policy a:hover {
+          font-weight: 700;
+        }
 
-        .footer-copy {
-          background: #0e0e0e;
-          color: #aaa;
-          font-size: 0.75rem;
+        .copy {
+          color: #fff;
+          background: #0a0a0a;
+        }
+        .copy-inner {
+          box-sizing: border-box;
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          max-width: 75rem;
+          margin: 0 auto;
+          padding: 0.625rem 0;
+        }
+        /* live starts all three at the left of their cell, justified when they wrap */
+        .copy-inner span {
+          padding: 0 0.9375rem;
+          text-align: justify;
+        }
+
+        /* Phone list (hidden above 767px) */
+        .acc {
+          display: none;
+          padding: 0.625rem 0.9375rem;
+        }
+        .acc-h {
+          margin: 0;
+        }
+        .acc-h button {
           display: flex;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 8px 24px;
-          padding: 22px 100px;
+          align-items: center;
+          width: 100%;
+          padding: 0.75rem;
+          border: 0;
+          background: none;
+          color: #fff;
+          font-family: inherit;
+          font-stretch: inherit;
+          font-size: 0.8125rem;
+          font-weight: 700;
+          line-height: 1;
+          text-align: left;
+          cursor: pointer;
+        }
+        .caret {
+          display: flex;
+          align-items: center;
+          flex: none;
+          width: 0.8125rem;
+          height: 0.8125rem;
+        }
+        .caret :global(svg) {
+          display: block;
+          height: 100%;
+          width: auto;
+        }
+        /* opens and closes with a slide, like live's toggle */
+        .acc-panel {
+          display: grid;
+          grid-template-rows: 0fr;
+          visibility: hidden;
+          transition: grid-template-rows 0.4s ease, visibility 0s linear 0.4s;
+        }
+        .open .acc-panel {
+          grid-template-rows: 1fr;
+          visibility: visible;
+          transition: grid-template-rows 0.4s ease, visibility 0s;
+        }
+        .acc-clip {
+          min-height: 0;
+          overflow: hidden;
+        }
+        .acc-body {
+          padding: 0.75rem 0.625rem;
+          border-bottom: 1px solid #d5d8dc;
+        }
+        .acc-body a {
+          display: block;
+          margin-bottom: 0.375rem;
+          padding: 0.3125rem 0;
+          font-family: "Georama Text", "Georama", Arial, Helvetica, sans-serif;
+          font-stretch: normal;
+          color: #8c8c8c;
+          transition: color 0.3s;
+        }
+        .acc-body a:hover {
+          color: #fff;
         }
 
-        @media (max-width: 1000px) {
-          .footer-columns { grid-template-columns: repeat(2, 1fr); padding: 40px 28px; }
-          .footer-bottom { grid-template-columns: 1fr; padding: 28px; }
-          .footer-bottom address { text-align: left; }
-          .social { justify-self: start; }
-          .footer-copy { padding: 18px 28px; }
+        a:focus-visible,
+        .acc-h button:focus-visible {
+          outline: 2px solid #e8002f;
+          outline-offset: 2px;
         }
-        @media (max-width: 560px) {
-          .footer-columns { grid-template-columns: 1fr; }
+
+        /* 1200px and below (as live): link columns two by two in a 980px row;
+           the ruled row splits into logo 35% | address 65%, then icons 30% | policy links 70% */
+        @media (max-width: 1200px) {
+          .cols {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            max-width: 61.25rem;
+          }
+          .bottom-inner {
+            max-width: 61.25rem;
+            padding: 0.625rem 0 1.25rem;
+          }
+          .cell {
+            padding-top: 0.625rem;
+          }
+          .brand {
+            width: 35%;
+          }
+          .addr {
+            width: 65%;
+          }
+          .social {
+            width: 30%;
+          }
+          .policy {
+            width: 70%;
+          }
+          .copy-inner {
+            max-width: 61.25rem;
+          }
+        }
+        /* 991px and below the row narrows to 738px, as on live */
+        @media (max-width: 991px) {
+          .cols,
+          .bottom-inner,
+          .copy-inner {
+            max-width: 46.125rem;
+          }
+        }
+        /* Phones: the tap-to-open list replaces the columns; everything else stacks */
+        @media (max-width: 767px) {
+          .cols {
+            display: none;
+          }
+          .acc {
+            display: block;
+          }
+          .bottom-inner {
+            display: block;
+            max-width: none;
+            padding: 1.25rem 0 0.625rem;
+          }
+          .cell,
+          .brand,
+          .addr,
+          .social,
+          .policy {
+            width: auto;
+            padding: 0 0.9375rem;
+          }
+          .addr {
+            margin-top: 1.875rem;
+          }
+          .social {
+            margin-top: 2.1875rem;
+            padding-bottom: 0;
+          }
+          .policy {
+            margin-top: 2.5rem;
+          }
+          .copy-inner {
+            display: block;
+            max-width: none;
+          }
+          .copy-inner span {
+            display: block;
+            padding: 0.625rem 0.9375rem;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .social a,
+          .acc-panel,
+          .open .acc-panel {
+            transition: none;
+          }
+          .social a:hover {
+            transform: none;
+          }
         }
       `}</style>
     </>

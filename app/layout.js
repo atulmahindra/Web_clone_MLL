@@ -33,6 +33,15 @@ export default function RootLayout({ children }) {
             font-style: normal;
             font-display: swap;
           }
+          /* Georama at normal width (Google Fonts, SIL Open Font License, Latin subset, regular):
+             live sets the footer's column links in it, narrower than the site font above. */
+          @font-face {
+            font-family: "Georama Text";
+            src: url("/fonts/Georama-Regular-latin.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+          }
           html { font-size: clamp(81.25%, 75% + 0.35vw, 100%); }
           /* Same text rendering as the live site: on macOS this draws the browser-made bold heavier,
              which is how headings, tabs and figures look there. */

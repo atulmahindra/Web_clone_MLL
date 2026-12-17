@@ -1458,6 +1458,16 @@ function SiteTab({ data, setData }) {
 
             <Typography variant="subtitle2" fontWeight={600}>Policy links</Typography>
             <ListEditor items={f.policyLinks} onChange={(policyLinks) => setFooter({ policyLinks })} fields={[{ key: "label", label: "Label" }, { key: "href", label: "Link" }]} addLabel="policy link" />
+            <TextField
+              size="small"
+              type="number"
+              label="Start a new line after link number"
+              helperText="Live breaks after the 2nd link (Connecting India). 0 = no forced break."
+              value={f.policyBreakAfter ?? 0}
+              onChange={(e) => setFooter({ policyBreakAfter: Math.max(0, Number(e.target.value) || 0) })}
+              inputProps={{ min: 0 }}
+              sx={{ maxWidth: 320 }}
+            />
 
             <Typography variant="subtitle2" fontWeight={600}>Social links</Typography>
             <ListEditor items={f.social} onChange={(social) => setFooter({ social })} fields={[{ key: "label", label: "X / Facebook / LinkedIn / Instagram" }, { key: "href", label: "Link" }]} addLabel="social link" />

@@ -263,41 +263,41 @@
   ],
   "footer": {
     "logo": "/logo1.png",
-    "address": "10th & 11th Floor, Example Tower, Plot No 00, Example Road, City (East), State, Country",
-    "company": "Your Company Ltd.",
+    "address": "10th & 11th Floor, Arena Space, Plot No 20, Jogeshwari-Vikhroli Link Road, Near Majas Depot, Jogeshwari (East), Mumbai- 400 060, Maharashtra, India.",
+    "company": "Mahindra Logistics Ltd.",
     "copyright": "Copyright © 2026. All rights reserved.",
-    "cin": "C.I.N: XXXXXXXXXXXXXXXXXXXXX",
+    "cin": "C.I.N: L63000MH2007PLC173466",
     "columns": [
       {
         "title": "About Us",
         "links": [
           {
             "label": "Our Brand Story",
-            "href": "#"
+            "href": "/our-brand-story"
           },
           {
             "label": "JV & Subsidiaries",
-            "href": "#"
+            "href": "https://mahindralogistics.com/jvs-subsidiaries/"
           },
           {
             "label": "Seino MLL Logistics Private Limited",
-            "href": "#"
+            "href": "/seino-mll-logistics-private-limited"
           },
           {
             "label": "Awards",
-            "href": "#"
+            "href": "https://mahindralogistics.com/awards/"
           },
           {
             "label": "Sustainability",
-            "href": "#"
+            "href": "/sustainability"
           },
           {
             "label": "Leadership Team",
-            "href": "#"
+            "href": "/leadership-team"
           },
           {
             "label": "Contact Us",
-            "href": "#"
+            "href": "https://mahindralogistics.com/contact-us/"
           }
         ]
       },
@@ -306,27 +306,27 @@
         "links": [
           {
             "label": "Integrated Management System",
-            "href": "#"
+            "href": "https://mahindralogistics.com/operations-excellence/#integrated-management-system"
           },
           {
-            "label": "The Company Way",
-            "href": "#"
+            "label": "The Mahindra Way",
+            "href": "https://mahindralogistics.com/operations-excellence/#the-mahindra-way"
           },
           {
             "label": "Centre of Excellence",
-            "href": "#"
+            "href": "https://mahindralogistics.com/operations-excellence/#centre-of-excellence"
           },
           {
             "label": "ACE & IN",
-            "href": "#"
+            "href": "https://mahindralogistics.com/operations-excellence/#ace--in"
           },
           {
             "label": "Lean Six Sigma",
-            "href": "#"
+            "href": "https://mahindralogistics.com/operations-excellence/#lean-six-sigma"
           },
           {
             "label": "PULSE",
-            "href": "#"
+            "href": "https://mahindralogistics.com/operations-excellence/#pulse"
           }
         ]
       },
@@ -335,31 +335,31 @@
         "links": [
           {
             "label": "Board of Directors",
-            "href": "#"
+            "href": "https://mahindralogistics.com/board-of-directors/"
           },
           {
             "label": "Policies",
-            "href": "#"
+            "href": "https://mahindralogistics.com/policies/"
           },
           {
             "label": "Financial Results",
-            "href": "#"
+            "href": "https://mahindralogistics.com/financial-results/credit-ratings/"
           },
           {
             "label": "Investor Interaction",
-            "href": "#"
+            "href": "https://mahindralogistics.com/investor-interaction/schedule-invites-pre-post/"
           },
           {
             "label": "Disclosures under SEBI regulations",
-            "href": "#"
+            "href": "https://mahindralogistics.com/disclosures-under-sebi-regulation/disclosures-under-sebi-regulation-462/"
           },
           {
             "label": "Corporate Announcement",
-            "href": "#"
+            "href": "https://mahindralogistics.com/corporate-announcement/announcements/"
           },
           {
             "label": "Shareholder Information",
-            "href": "#"
+            "href": "https://mahindralogistics.com/shareholder-information/investor-contacts/"
           }
         ]
       },
@@ -368,39 +368,39 @@
         "links": [
           {
             "label": "Pinnacle Awards",
-            "href": "#"
+            "href": "https://mahindralogistics.com/business-associates/#pinnacle-awards"
           },
           {
             "label": "BA Development Programme",
-            "href": "#"
+            "href": "https://mahindralogistics.com/business-associates/#ba-development-programme"
           },
           {
             "label": "Coffee with MD",
-            "href": "#"
+            "href": "https://mahindralogistics.com/business-associates/#coffee-with-md"
           },
           {
             "label": "Chai Pe Charcha",
-            "href": "#"
+            "href": "https://mahindralogistics.com/business-associates/#chai-pe-charcha"
           },
           {
             "label": "Aadhya",
-            "href": "#"
+            "href": "https://mahindralogistics.com/business-associates/#aadhya"
           },
           {
             "label": "Helpdesk",
-            "href": "#"
+            "href": "https://mahindralogistics.com/business-associates/#helpdesk"
           },
           {
             "label": "BA Employee Training",
-            "href": "#"
+            "href": "https://mahindralogistics.com/business-associates/#ba-employee-training"
           },
           {
             "label": "Pratibimb",
-            "href": "#"
+            "href": "https://mahindralogistics.com/business-associates/#pratibimb"
           },
           {
             "label": "Bandhan",
-            "href": "#"
+            "href": "https://mahindralogistics.com/business-associates/#bandhan"
           }
         ]
       },
@@ -409,15 +409,15 @@
         "links": [
           {
             "label": "News Articles",
-            "href": "#"
+            "href": "https://mahindralogistics.com/media/news-articles/"
           },
           {
             "label": "Press Releases",
-            "href": "#"
+            "href": "https://mahindralogistics.com/media/press-release/"
           },
           {
             "label": "Newsletter",
-            "href": "#"
+            "href": "https://mahindralogistics.com/media/newsletter/"
           }
         ]
       },
@@ -426,15 +426,15 @@
         "links": [
           {
             "label": "Building Communities",
-            "href": "#"
+            "href": "https://mahindralogistics.com/corporate-social-responsibility/#building-communities"
           },
           {
             "label": "Skill Development",
-            "href": "#"
+            "href": "https://mahindralogistics.com/corporate-social-responsibility/#skill-development"
           },
           {
             "label": "Educational Support",
-            "href": "#"
+            "href": "https://mahindralogistics.com/corporate-social-responsibility/#educational-support"
           }
         ]
       },
@@ -443,19 +443,19 @@
         "links": [
           {
             "label": "Safety Policy",
-            "href": "#"
+            "href": "https://mahindralogistics.com/safety/#safety-policy"
           },
           {
             "label": "Safety Risk Management",
-            "href": "#"
+            "href": "https://mahindralogistics.com/safety/#safety-risk-management"
           },
           {
             "label": "Safety Assurance",
-            "href": "#"
+            "href": "https://mahindralogistics.com/safety/#safety-assurance"
           },
           {
             "label": "Safety Promotion",
-            "href": "#"
+            "href": "https://mahindralogistics.com/safety/#safety-promotion"
           }
         ]
       },
@@ -464,15 +464,15 @@
         "links": [
           {
             "label": "ISO 9001:2015 (Quality Management System)",
-            "href": "#"
+            "href": "https://mahindralogistics.com/wp-content/uploads/2025/08/ISO_9001_2015_Certificate.pdf"
           },
           {
             "label": "ISO 14001:2015 (Environmental Management System)",
-            "href": "#"
+            "href": "https://mahindralogistics.com/wp-content/uploads/2025/08/ISO_14001_2015_Certificate.pdf"
           },
           {
             "label": "ISO 45001:2018 (Occupational Health & Safety Management System)",
-            "href": "#"
+            "href": "https://mahindralogistics.com/wp-content/uploads/2025/08/ISO_45001_2018_Certificate.pdf"
           }
         ]
       }
@@ -480,51 +480,52 @@
     "policyLinks": [
       {
         "label": "Desh Chaalak",
-        "href": "#"
+        "href": "https://mahindralogistics.com/desh-chaalak/"
       },
       {
         "label": "Connecting India",
-        "href": "#"
+        "href": "https://mahindralogistics.com/connecting-india/"
       },
       {
         "label": "Terms of Use",
-        "href": "#"
+        "href": "https://mahindralogistics.com/terms-of-use/"
       },
       {
         "label": "Privacy Notice",
-        "href": "#"
+        "href": "https://mahindralogistics.com/privacy-policy/"
       },
       {
         "label": "Cookies Policy",
-        "href": "#"
+        "href": "https://mahindralogistics.com/cookies-policy/"
       },
       {
         "label": "Terms & Conditions",
-        "href": "#"
+        "href": "https://mahindralogistics.com/terms-and-conditions/"
       },
       {
         "label": "Disclaimer",
-        "href": "#"
+        "href": "https://mahindralogistics.com/disclaimer/"
       }
     ],
     "social": [
       {
         "label": "X",
-        "href": "#"
+        "href": "https://twitter.com/Mahindralog_MLL"
       },
       {
         "label": "Facebook",
-        "href": "#"
+        "href": "https://www.facebook.com/mahindralogisticsltd/"
       },
       {
         "label": "LinkedIn",
-        "href": "#"
+        "href": "https://www.linkedin.com/company/mahindralogistics"
       },
       {
         "label": "Instagram",
-        "href": "#"
+        "href": "https://www.instagram.com/mahindralogistics"
       }
-    ]
+    ],
+    "policyBreakAfter": 2
   },
   "pages": [
     {
