@@ -9,9 +9,41 @@ import PeopleSection from "./PeopleSection";
 import InvestorSection from "./InvestorSection";
 import JoinSection from "./JoinSection";
 import ConnectSection from "./ConnectSection";
+import TextBlock from "./blocks/TextBlock";
+import StatsBand from "./blocks/StatsBand";
+import ServiceTabs from "./blocks/ServiceTabs";
+import IconCards from "./blocks/IconCards";
+import IconGrid from "./blocks/IconGrid";
+import MediaRows from "./blocks/MediaRows";
+import CardSlider from "./blocks/CardSlider";
+import CardGrid from "./blocks/CardGrid";
+import FaqBlock from "./blocks/FaqBlock";
+import Gallery from "./blocks/Gallery";
+import Profiles from "./blocks/Profiles";
+import VideoBlock from "./blocks/VideoBlock";
+import ContactForm from "./blocks/ContactForm";
+import CtaBanner from "./blocks/CtaBanner";
+
+// Page sections built from the shared components in ./blocks (one per block type).
+const SECTION_BLOCKS = {
+  textBlock: TextBlock,
+  stats: StatsBand,
+  serviceTabs: ServiceTabs,
+  iconCards: IconCards,
+  iconGrid: IconGrid,
+  mediaRows: MediaRows,
+  cardSlider: CardSlider,
+  cardGrid: CardGrid,
+  faq: FaqBlock,
+  gallery: Gallery,
+  profiles: Profiles,
+  video: VideoBlock,
+  contactForm: ContactForm,
+  ctaBanner: CtaBanner,
+};
 
 // Blocks that span the full page width (or manage their own container) instead of sitting in the content column.
-const FULL_WIDTH = new Set(["carousel", "stories", "solutions", "insights", "people", "investor", "join", "connect"]);
+const FULL_WIDTH = new Set(["carousel", "stories", "solutions", "insights", "people", "investor", "join", "connect", ...Object.keys(SECTION_BLOCKS)]);
 
 // Renders text with **double asterisks** around words as bold.
 function withBold(text = "") {
@@ -55,6 +87,8 @@ export default function PageRenderer({ page }) {
   }
 
   function renderBlock(block) {
+    const Section = SECTION_BLOCKS[block.type];
+    if (Section) return <Section block={block} />;
     switch (block.type) {
       case "heading": {
         const Tag = block.level === 3 ? "h3" : "h2";
@@ -183,19 +217,34 @@ export default function PageRenderer({ page }) {
         <section
           className="banner"
           style={{
-            backgroundImage: `linear-gradient(rgba(20, 20, 20, 0.45), rgba(20, 20, 20, 0.45)), url("${banner.image}")`,
+            backgroundImage: `linear-gradient(90deg, rgba(10, 10, 10, 0.38), rgba(10, 10, 10, 0.08) 60%), url("${banner.image}")`,
           }}
         >
           <div className="banner-inner">
             <h1>{banner.title}</h1>
-            <p className="crumbs">
-              {crumbs.map((c, i) => (
-                <span key={i}>
-                  {i > 0 && <span className="chev">›</span>}
-                  {i < crumbs.length - 1 && c.href ? <a href={c.href}>{c.label}</a> : c.label}
-                </span>
-              ))}
-            </p>
+            {crumbs.length ? (
+              <nav aria-label="Breadcrumb">
+                <ol className="crumbs">
+                  {crumbs.map((c, i) => {
+                    const lastCrumb = i === crumbs.length - 1;
+                    return (
+                      <li key={i}>
+                        {i > 0 && (
+                          <svg className="chev" viewBox="0 0 8 14" aria-hidden="true">
+                            <path d="M1 1l6 6-6 6" />
+                          </svg>
+                        )}
+                        {!lastCrumb && c.href && c.href !== "#" ? (
+                          <a href={c.href}>{c.label}</a>
+                        ) : (
+                          <span aria-current={lastCrumb ? "page" : undefined}>{c.label}</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </nav>
+            ) : null}
           </div>
         </section>
       )}
@@ -224,37 +273,64 @@ export default function PageRenderer({ page }) {
         .page a { color: inherit; text-decoration: none; }
         .page a:hover { text-decoration: underline; }
 
+        /* Shared content width for the section blocks: 1170px of content (1200px for wide ones). */
+        .page .blk-wrap {
+          box-sizing: border-box;
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 15px;
+        }
+        .page .blk-wrap.wide { max-width: 1230px; }
+
+        /* Page banner, as on the live inner pages: a 510px photo with the title and breadcrumb on the left. */
         .page .banner {
-          min-height: 22rem;
+          box-sizing: border-box;
+          min-height: 31.875rem;
           display: flex;
           align-items: center;
           color: #fff;
+          background-color: #202020;
           background-size: cover;
           background-position: center;
-          padding: 3rem 0;
+          padding: 5.3rem 0 2.5rem;
         }
         .page .banner-inner {
           box-sizing: border-box;
           width: 100%;
           max-width: 1200px;
           margin: 0 auto;
-          padding: 4rem 20px 0;
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-end;
-          gap: 2rem;
-          flex-wrap: wrap;
+          padding: 0 15px;
         }
-        .page .banner h1 { margin: 0; font-size: 2rem; font-weight: 600; letter-spacing: -0.015em; }
+        .page .banner h1 {
+          margin: 0;
+          font-size: 1.75rem;
+          font-weight: 600;
+          line-height: 2.15;
+          color: #fff;
+          text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
+        }
         .page .crumbs {
           display: flex;
+          flex-wrap: wrap;
           align-items: center;
-          gap: 0.5rem;
           margin: 0;
+          padding: 0;
+          list-style: none;
           font-size: 0.875rem;
-          white-space: nowrap;
+          line-height: 1.7;
+          text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
         }
-        .page .chev { font-size: 1rem; margin-right: 0.5rem; opacity: 0.9; }
+        .page .crumbs li { display: flex; align-items: center; }
+        .page .crumbs a { color: #fff; }
+        .page .chev {
+          width: 0.45rem;
+          height: 0.8rem;
+          margin: 0 0.6rem 0 0.55rem;
+          fill: none;
+          stroke: #fff;
+          stroke-width: 1.3;
+        }
 
         .page .content {
           box-sizing: border-box;
@@ -422,10 +498,13 @@ export default function PageRenderer({ page }) {
           .page .feature.image-right .feature-body { padding: 1.5rem 0 0; border: 0; border-top: 2px solid #808080; }
           .page .feature-body p { text-align: left; }
         }
+        @media (max-width: 1200px) {
+          .page .banner { min-height: 0; padding: 5.6rem 0; }
+          .page .banner h1 { font-size: 1.875rem; line-height: 1.4; }
+        }
         @media (max-width: 800px) {
+          .page .banner { padding: 3.5rem 0; }
           .page .banner h1 { font-size: 1.5rem; }
-          .page .banner-inner { flex-wrap: wrap; }
-          .page .crumbs { white-space: normal; }
         }
         @media (max-width: 560px) {
           .page .cards { grid-template-columns: 1fr; }

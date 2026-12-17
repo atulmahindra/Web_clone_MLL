@@ -10,7 +10,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Georama:wdth,wght@112.5,300;112.5,400;112.5,600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Georama:wdth,wght@112.5,300;112.5,400;112.5,500;112.5,600;112.5,700&display=swap"
           rel="stylesheet"
         />
         {/* Root size for all rem units: 13px on small phones up to 16px on desktop (at the browser's

@@ -3,8 +3,8 @@
 import { useEffect, useId, useLayoutEffect, useState } from "react";
 import {
   Alert, AppBar, Box, Button, ButtonBase, Card, CardActionArea, CardContent, CardHeader, Chip, Divider, Drawer,
-  IconButton, InputAdornment, Link, List, ListItemButton, ListItemIcon, ListItemText, Snackbar,
-  Stack, TextField, Toolbar, Tooltip, Typography, MenuItem, useMediaQuery,
+  FormControlLabel, IconButton, InputAdornment, Link, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader, Snackbar,
+  Stack, Switch, TextField, Toolbar, Tooltip, Typography, MenuItem, useMediaQuery,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import MenuOpenIcon from "@mui/icons-material/MenuOpen";
@@ -26,8 +26,60 @@ const DRAWER_WIDTH = 240;
 const MINI_WIDTH = 68;
 const NAV_BG = "#1d2327";
 const NAV_KEY = "admin-nav-collapsed";
-const BLOCK_TYPES = ["heading", "paragraph", "image", "documents", "cards", "carousel", "feature", "stories", "solutions", "intro", "logoCards", "insights", "people", "investor", "join", "connect"];
+// The block type menu, in groups.
+const BLOCK_GROUPS = [
+  { label: "Inner page sections", types: ["textBlock", "stats", "serviceTabs", "iconCards", "iconGrid", "mediaRows", "cardSlider", "cardGrid", "faq", "gallery", "profiles", "video", "contactForm", "ctaBanner"] },
+  { label: "Home page sections", types: ["carousel", "feature", "stories", "solutions", "intro", "logoCards", "insights", "people", "investor", "join", "connect"] },
+  { label: "Basic", types: ["heading", "paragraph", "image", "documents", "cards"] },
+];
+// Plain-English names for the block types.
+const BLOCK_LABELS = {
+  heading: "Heading",
+  paragraph: "Paragraph",
+  image: "Image",
+  documents: "Document list",
+  cards: "Simple cards",
+  carousel: "Hero carousel",
+  feature: "Feature row",
+  stories: "Stories with tabs",
+  solutions: "Solutions tiles",
+  intro: "Intro with divider",
+  logoCards: "Logo cards",
+  insights: "Insights tabs",
+  people: "People quotes",
+  investor: "Investor figures",
+  join: "Join us",
+  connect: "Contact cards",
+  textBlock: "Heading & text",
+  stats: "Figures band",
+  serviceTabs: "Service tabs",
+  iconCards: "Icon cards (Why choose…)",
+  iconGrid: "Icon list",
+  mediaRows: "Photo & text rows",
+  cardSlider: "Card slider (Stories…)",
+  cardGrid: "Card grid with filters",
+  faq: "FAQs",
+  gallery: "Pictures",
+  profiles: "People (portraits)",
+  video: "Video",
+  contactForm: "Connect With Us form",
+  ctaBanner: "Photo band with button",
+};
 const BLOCK_DEFAULTS = {
+  textBlock: { accent: "", heading: "", align: "center", lined: false, stacked: false, text: "", buttonLabel: "", buttonHref: "" },
+  stats: { background: "", items: [] },
+  serviceTabs: { accent: "Our", heading: "Services", lined: true, active: 0, tabs: [] },
+  iconCards: { accent: "", heading: "", lined: true, intro: "", columns: 2, background: "", items: [] },
+  iconGrid: { accent: "", heading: "", lined: true, title: "", intro: "", columns: 3, background: "", items: [] },
+  mediaRows: { accent: "", heading: "", lined: true, background: "", items: [] },
+  cardSlider: { accent: "Stories of", heading: "Igniting Success", lined: false, background: "", linkLabel: "Read More", items: [] },
+  cardGrid: { accent: "", heading: "", columns: 3, pageSize: 12, linkLabel: "Read More", items: [] },
+  faq: { accent: "", heading: "FAQs", lined: true, items: [] },
+  gallery: { accent: "", heading: "", lined: true, title: "", columns: 1, items: [] },
+  profiles: { accent: "", heading: "", columns: 3, items: [] },
+  video: { accent: "", heading: "", lined: true, src: "", title: "" },
+  contactForm: { accent: "Connect", heading: "With Us", image: "", email: "", interests: [] },
+  ctaBanner: { accent: "", heading: "", lined: true, background: "", title: "", text: "", buttonLabel: "", buttonHref: "" },
   heading: { text: "", level: 2, align: "left" },
   paragraph: { text: "" },
   image: { src: "", height: 80 },
@@ -562,15 +614,378 @@ function InsightsEditor({ block, onChange }) {
   );
 }
 
+// ---- Inner-page blocks: each one is described as a list of fields, and one editor draws them all. ----
+const RICH_HELP = "Blank line = new paragraph · start a line with “- ” for a bullet or “### ” for a small heading · **bold** · [link text](/page)";
+const headFields = (linedDefault) => [
+  { key: "accent", label: "Heading, red part", half: true },
+  { key: "heading", label: "Heading, dark part", half: true },
+  { key: "lined", label: "Grey lines either side of the heading", type: "bool", default: linedDefault },
+];
+const columnsField = (max, def) => ({
+  key: "columns",
+  label: "Columns on desktop",
+  type: "select",
+  default: def,
+  half: true,
+  options: [...(def === "" ? [{ value: "", label: "Automatic" }] : []), ...Array.from({ length: max }, (_, i) => ({ value: i + 1, label: String(i + 1) }))],
+});
+const bgField = { key: "background", label: "Section background image (optional)", type: "image" };
+const BLOCK_SCHEMAS = {
+  textBlock: [
+    ...headFields(false),
+    { key: "stacked", label: "Put the dark part of the heading on its own line", type: "bool" },
+    { key: "align", label: "Heading alignment", type: "select", default: "center", half: true, options: [{ value: "center", label: "Centre" }, { value: "left", label: "Left" }] },
+    { key: "anchor", label: "Anchor (for /page#anchor links, optional)", half: true },
+    { key: "text", label: "Text", type: "rich", rows: 5 },
+    { key: "buttonLabel", label: "Button text (optional)", half: true },
+    { key: "buttonHref", label: "Button link", half: true },
+    bgField,
+  ],
+  stats: [
+    ...headFields(false),
+    bgField,
+    { key: "items", label: "Figures", type: "list", noun: "figure", summary: (it) => [it.value, it.label].filter(Boolean).join(" "), fields: [
+      { key: "value", label: "Figure (e.g. 1,200+ or ₹6999 Crores)", half: true },
+      { key: "label", label: "Label under it", half: true },
+    ] },
+  ],
+  serviceTabs: [
+    ...headFields(true),
+    { key: "active", label: "Tab that is open first", type: "select", default: 0, options: (b) => (b.tabs || []).map((t, i) => ({ value: i, label: t.label || `Tab ${i + 1}` })), help: "Visitors can also open a tab with /page#tab-name." },
+    { key: "tabs", label: "Tabs", type: "list", noun: "tab", fields: [
+      { key: "label", label: "Tab name", half: true },
+      { key: "href", label: "Link instead of content (optional)", half: true, help: "Fill this and leave the rest empty to make the tab open another page." },
+      { key: "image", label: "Wide picture (1200×341)", type: "image" },
+      { key: "imageAlt", label: "Picture description (for screen readers)" },
+      { key: "heading", label: "Card heading" },
+      { key: "text", label: "Card text", type: "rich", rows: 5 },
+      { key: "featuresTitle", label: "Features title (e.g. Key Features)" },
+      { key: "features", label: "Features", type: "list", noun: "feature", fields: [
+        { key: "icon", label: "Icon", type: "image" },
+        { key: "label", label: "Label" },
+      ] },
+      { key: "galleryTitle", label: "Logos title (e.g. Our Clients)" },
+      { key: "gallery", label: "Logos", type: "list", noun: "logo", fields: [
+        { key: "image", label: "Logo", type: "image" },
+        { key: "alt", label: "Logo name (for screen readers)" },
+      ] },
+    ] },
+  ],
+  iconCards: [
+    ...headFields(true),
+    { key: "intro", label: "Intro text (optional)", type: "rich", rows: 2 },
+    columnsField(4, 2),
+    bgField,
+    { key: "items", label: "Cards", type: "list", noun: "card", fields: [
+      { key: "icon", label: "Icon", type: "image" },
+      { key: "title", label: "Title" },
+      { key: "text", label: "Text (bullets show as red ticks)", type: "rich" },
+      { key: "linkLabel", label: "Link text (optional)", half: true },
+      { key: "linkHref", label: "Link", half: true },
+    ] },
+  ],
+  iconGrid: [
+    ...headFields(true),
+    { key: "title", label: "Small red title on the left (optional)" },
+    { key: "intro", label: "Intro text (optional)", type: "rich", rows: 2 },
+    columnsField(6, 3),
+    bgField,
+    { key: "items", label: "Items", type: "list", noun: "item", fields: [
+      { key: "icon", label: "Icon", type: "image" },
+      { key: "label", label: "Label", help: "Wrap words in **double asterisks** to make them bold." },
+      { key: "text", label: "Text under the label (optional)", type: "textarea", rows: 2 },
+      { key: "href", label: "Link (optional)" },
+    ] },
+  ],
+  mediaRows: [
+    ...headFields(true),
+    { key: "background", label: "Background for the tinted rows (optional)", type: "image" },
+    { key: "items", label: "Rows (picture side alternates)", type: "list", noun: "row", fields: [
+      { key: "image", label: "Picture", type: "image" },
+      { key: "imageAlt", label: "Picture description (for screen readers)" },
+      { key: "title", label: "Title" },
+      { key: "text", label: "Text", type: "rich", rows: 4 },
+      { key: "linkLabel", label: "Link text (optional)", half: true },
+      { key: "linkHref", label: "Link", half: true },
+      { key: "anchor", label: "Anchor (for /page#anchor links, optional)" },
+    ] },
+  ],
+  cardSlider: [
+    ...headFields(false),
+    { key: "linkLabel", label: "Link text on every card", default: "Read More" },
+    bgField,
+    { key: "items", label: "Cards", type: "list", noun: "card", fields: [
+      { key: "image", label: "Picture (380×262)", type: "image" },
+      { key: "title", label: "Title" },
+      { key: "text", label: "Text (optional)", type: "textarea", rows: 2 },
+      { key: "href", label: "Link", half: true },
+      { key: "linkLabel", label: "Link text (if different)", half: true },
+    ] },
+  ],
+  cardGrid: [
+    ...headFields(false),
+    columnsField(4, 3),
+    { key: "pageSize", label: "Cards before “Load more”", type: "number", default: 12, half: true },
+    { key: "linkLabel", label: "Link text on every card", default: "Read More", half: true },
+    { key: "allLabel", label: "Name of the “show all” filter", default: "All", half: true },
+    { key: "items", label: "Cards", type: "list", noun: "card", fields: [
+      { key: "image", label: "Picture", type: "image" },
+      { key: "title", label: "Title" },
+      { key: "text", label: "Text (optional)", type: "textarea", rows: 2 },
+      { key: "date", label: "Date (optional)", half: true },
+      { key: "tags", label: "Filters this card belongs to", type: "tags", half: true, help: "Separate with commas, e.g. Customers, Employees" },
+      { key: "href", label: "Link", half: true },
+      { key: "linkLabel", label: "Link text (if different)", half: true },
+    ] },
+  ],
+  faq: [
+    ...headFields(true),
+    { key: "items", label: "Questions", type: "list", noun: "question", fields: [
+      { key: "q", label: "Question" },
+      { key: "a", label: "Answer", type: "rich", rows: 4 },
+    ] },
+  ],
+  gallery: [
+    ...headFields(true),
+    { key: "title", label: "Small red title above the pictures (optional)" },
+    columnsField(4, ""),
+    { key: "items", label: "Pictures", type: "list", noun: "picture", fields: [
+      { key: "image", label: "Picture", type: "image" },
+      { key: "alt", label: "Picture description (for screen readers)" },
+      { key: "title", label: "Caption above the picture (optional)" },
+      { key: "href", label: "Link (optional)", half: true },
+      { key: "linkLabel", label: "Button text under the picture (optional)", half: true },
+    ] },
+  ],
+  profiles: [
+    ...headFields(false),
+    columnsField(4, 3),
+    { key: "items", label: "People", type: "list", noun: "person", fields: [
+      { key: "image", label: "Portrait (square)", type: "image" },
+      { key: "name", label: "Name", half: true },
+      { key: "role", label: "Role", half: true },
+      { key: "href", label: "Link to profile (optional)" },
+    ] },
+  ],
+  video: [
+    ...headFields(true),
+    { key: "src", label: "Video link", help: "A YouTube or Vimeo page link, or a link to an .mp4 file." },
+    { key: "title", label: "Video name (for screen readers)" },
+    { key: "poster", label: "Cover picture for .mp4 videos (optional)", type: "image" },
+  ],
+  contactForm: [
+    { key: "accent", label: "Heading, red part", half: true },
+    { key: "heading", label: "Heading, dark part", half: true },
+    { key: "image", label: "Picture on the left", type: "image" },
+    { key: "email", label: "Send answers to this e-mail", help: "The form opens the visitor's e-mail app addressed here. Leave empty to only show a thank-you message." },
+    { key: "interests", label: "Choices for “Interested In”", type: "tags", help: "Separate with commas. Leave empty for the standard list of services." },
+  ],
+  ctaBanner: [
+    ...headFields(true),
+    { key: "background", label: "Background picture", type: "image" },
+    { key: "title", label: "Title on the picture" },
+    { key: "text", label: "Text", type: "rich", rows: 3 },
+    { key: "buttonLabel", label: "Button text", half: true },
+    { key: "buttonHref", label: "Button link", half: true },
+  ],
+};
+
+const plain = (s) => String(s || "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
+
+function emptyItem(fields) {
+  const o = {};
+  for (const f of fields) {
+    if (f.type === "list" || f.type === "tags") o[f.key] = [];
+    else if (f.type === "bool") o[f.key] = !!f.default;
+    else if (f.type === "number" || f.type === "select") {
+      if (f.default !== undefined && f.default !== "") o[f.key] = f.default;
+    } else o[f.key] = "";
+  }
+  return o;
+}
+
+// A comma-separated list that keeps what is typed (e.g. a trailing comma) until the field loses focus.
+function TagsField({ f, value, onChange }) {
+  const joined = (value || []).join(", ");
+  const [text, setText] = useState(joined);
+  const [focused, setFocused] = useState(false);
+  return (
+    <TextField
+      size="small"
+      fullWidth
+      label={f.label}
+      value={focused ? text : joined}
+      onFocus={() => {
+        setText(joined);
+        setFocused(true);
+      }}
+      onChange={(e) => {
+        setText(e.target.value);
+        onChange(e.target.value.split(",").map((s) => s.trim()).filter(Boolean));
+      }}
+      onBlur={() => setFocused(false)}
+      helperText={f.help || "Separate with commas"}
+    />
+  );
+}
+
+function ListField({ f, items, onChange, depth }) {
+  const list = useList(items, onChange);
+  const noun = f.noun || "item";
+  const Noun = noun[0].toUpperCase() + noun.slice(1);
+  return (
+    <Stack spacing={1}>
+      <Typography variant="body2" color="text.secondary">
+        {f.label}
+        {items.length ? ` (${items.length})` : ""}
+      </Typography>
+      {items.map((it, i) => {
+        const sub = f.summary ? f.summary(it) : plain(it.title || it.label || it.name || it.q || it.heading || it.alt || it.value);
+        return (
+          <ItemCard key={i} index={i} total={items.length} list={list} noun={noun} tone={depth % 2 ? "background.paper" : "grey.50"} title={<CardTitle sub={sub}>{`${Noun} ${i + 1}`}</CardTitle>}>
+            <SchemaFields fields={f.fields} value={it} onChange={(next) => onChange(items.map((x, j) => (j === i ? next : x)))} depth={depth + 1} />
+          </ItemCard>
+        );
+      })}
+      <Box>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => list.add(emptyItem(f.fields))}>Add {noun}</Button>
+      </Box>
+    </Stack>
+  );
+}
+
+function SchemaField({ f, value, set, depth }) {
+  const v = value[f.key];
+  switch (f.type) {
+    case "image":
+      return <ImageField label={f.label} value={v} onChange={(x) => set(f.key, x)} />;
+    case "rich":
+    case "textarea":
+      return (
+        <TextField
+          multiline
+          minRows={f.rows || 3}
+          fullWidth
+          label={f.label}
+          value={v || ""}
+          onChange={(e) => set(f.key, e.target.value)}
+          helperText={f.help || (f.type === "rich" ? RICH_HELP : undefined)}
+        />
+      );
+    case "number":
+      return (
+        <TextField
+          size="small"
+          type="number"
+          fullWidth
+          label={f.label}
+          value={v ?? ""}
+          placeholder={f.default != null ? String(f.default) : undefined}
+          InputLabelProps={{ shrink: true }}
+          onChange={(e) => set(f.key, e.target.value === "" ? undefined : Number(e.target.value))}
+          helperText={f.help}
+        />
+      );
+    case "bool":
+      return (
+        <FormControlLabel
+          sx={{ alignSelf: "flex-start", mr: 0 }}
+          control={<Switch checked={v ?? !!f.default} onChange={(e) => set(f.key, e.target.checked)} />}
+          label={f.label}
+        />
+      );
+    case "select": {
+      const opts = typeof f.options === "function" ? f.options(value) : f.options;
+      const cur = v ?? f.default ?? "";
+      const known = opts.some((o) => o.value === cur);
+      return (
+        <TextField select size="small" fullWidth label={f.label} value={known ? cur : ""} onChange={(e) => set(f.key, e.target.value)} helperText={f.help} disabled={!opts.length}>
+          {opts.map((o) => (
+            <MenuItem key={String(o.value)} value={o.value}>{o.label}</MenuItem>
+          ))}
+        </TextField>
+      );
+    }
+    case "tags":
+      return <TagsField f={f} value={v} onChange={(x) => set(f.key, x)} />;
+    case "list":
+      return <ListField f={f} items={v || []} onChange={(x) => set(f.key, x)} depth={depth} />;
+    default:
+      return (
+        <TextField
+          size="small"
+          fullWidth
+          label={f.label}
+          value={v ?? ""}
+          placeholder={f.default}
+          InputLabelProps={f.default ? { shrink: true } : undefined}
+          onChange={(e) => set(f.key, e.target.value)}
+          helperText={f.help}
+        />
+      );
+  }
+}
+
+// Draws a field list; two fields marked `half` in a row share one line.
+function SchemaFields({ fields, value, onChange, depth = 0 }) {
+  const set = (key, v) => onChange({ ...value, [key]: v });
+  const out = [];
+  for (let i = 0; i < fields.length; i++) {
+    const f = fields[i];
+    const g = fields[i + 1];
+    if (f.half && g?.half) {
+      out.push(
+        <Stack key={f.key} direction={{ xs: "column", sm: "row" }} spacing={2} alignItems="flex-start">
+          <SchemaField f={f} value={value} set={set} depth={depth} />
+          <SchemaField f={g} value={value} set={set} depth={depth} />
+        </Stack>
+      );
+      i++;
+    } else {
+      out.push(<SchemaField key={f.key} f={f} value={value} set={set} depth={depth} />);
+    }
+  }
+  return <>{out}</>;
+}
+
 // One line describing a block, shown while its card is closed.
 function blockSummary(b) {
   const count = (arr, one, many = `${one}s`) => {
     const n = (arr || []).length;
     return `${n} ${n === 1 ? one : many}`;
   };
-  const title = [b.headingAccent, b.heading].filter(Boolean).join(" ");
+  const title = [b.headingAccent ?? b.accent, b.heading].filter(Boolean).join(" ");
   const withTitle = (extra) => [title, extra].filter(Boolean).join(" · ");
   switch (b.type) {
+    case "textBlock":
+      return title || plain(b.text).slice(0, 120);
+    case "stats":
+      return withTitle((b.items || []).map((it) => it.value).join(" · "));
+    case "serviceTabs":
+      return withTitle((b.tabs || []).map((t) => t.label).join(", "));
+    case "iconCards":
+    case "cardSlider":
+      return withTitle(count(b.items, "card"));
+    case "cardGrid": {
+      const tags = [...new Set((b.items || []).flatMap((it) => it.tags || []))];
+      return withTitle([count(b.items, "card"), tags.length ? `filters: ${tags.join(", ")}` : ""].filter(Boolean).join(" · "));
+    }
+    case "iconGrid":
+      return withTitle(count(b.items, "item"));
+    case "mediaRows":
+      return withTitle(count(b.items, "row"));
+    case "faq":
+      return withTitle(count(b.items, "question"));
+    case "gallery":
+      return withTitle(count(b.items, "picture"));
+    case "profiles":
+      return withTitle(count(b.items, "person", "people"));
+    case "video":
+      return withTitle(b.src);
+    case "contactForm":
+      return withTitle(b.email ? `sends to ${b.email}` : "");
+    case "ctaBanner":
+      return title || plain(b.title);
     case "heading":
     case "paragraph":
       return b.text || "";
@@ -613,7 +1028,7 @@ function BlockEditor({ block, index, total, list, onChange }) {
       title={
         <Stack direction="row" spacing={1.25} alignItems="center" sx={{ minWidth: 0 }}>
           <Typography variant="body2" color="text.secondary" sx={{ minWidth: 16, textAlign: "right" }}>{index + 1}</Typography>
-          <Chip size="small" label={block.type} sx={{ flexShrink: 0 }} />
+          <Chip size="small" label={BLOCK_LABELS[block.type] || block.type} sx={{ flexShrink: 0 }} />
           <Typography variant="body2" noWrap sx={{ minWidth: 0 }}>{blockSummary(block)}</Typography>
         </Stack>
       }
@@ -623,13 +1038,23 @@ function BlockEditor({ block, index, total, list, onChange }) {
           size="small"
           label="Block type"
           value={block.type}
-          onChange={(e) => onChange({ type: e.target.value, ...BLOCK_DEFAULTS[e.target.value] })}
-          sx={{ minWidth: 180, alignSelf: "flex-start" }}
+          onChange={(e) => {
+            if (e.target.value === block.type) return;
+            const pristine = JSON.stringify(block) === JSON.stringify({ type: block.type, ...BLOCK_DEFAULTS[block.type] });
+            if (!pristine && !confirm("Change the block type? This block's current content will be cleared.")) return;
+            onChange({ type: e.target.value, ...structuredClone(BLOCK_DEFAULTS[e.target.value] || {}) });
+          }}
+          sx={{ minWidth: 240, alignSelf: "flex-start" }}
         >
-          {BLOCK_TYPES.map((t) => (
-            <MenuItem key={t} value={t}>{t}</MenuItem>
-          ))}
+          {BLOCK_GROUPS.flatMap((g) => [
+            <ListSubheader key={g.label}>{g.label}</ListSubheader>,
+            ...g.types.map((t) => (
+              <MenuItem key={t} value={t}>{BLOCK_LABELS[t] || t}</MenuItem>
+            )),
+          ])}
         </TextField>
+
+        {BLOCK_SCHEMAS[block.type] && <SchemaFields fields={BLOCK_SCHEMAS[block.type]} value={block} onChange={onChange} />}
 
         {block.type === "heading" && (
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
