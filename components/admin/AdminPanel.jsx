@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useState } from "react";
 import {
-  Alert, AppBar, Box, Button, Card, CardActionArea, CardContent, CardHeader, Chip, Divider, Drawer,
+  Alert, AppBar, Box, Button, ButtonBase, Card, CardActionArea, CardContent, CardHeader, Chip, Divider, Drawer,
   IconButton, InputAdornment, Link, List, ListItemButton, ListItemIcon, ListItemText, Snackbar,
   Stack, TextField, Toolbar, Tooltip, Typography, MenuItem, useMediaQuery,
 } from "@mui/material";
@@ -20,6 +20,7 @@ import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import FileUploadIcon from "@mui/icons-material/FileUpload";
 import SaveIcon from "@mui/icons-material/Save";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 const DRAWER_WIDTH = 240;
 const MINI_WIDTH = 68;
@@ -112,7 +113,7 @@ function ImageField({ label, value, onChange }) {
       </Stack>
       {err && <Alert severity="error">{err}</Alert>}
       {value && (
-        <Box component="img" src={value} alt="" sx={{ maxHeight: 90, alignSelf: "flex-start", border: "1px solid", borderColor: "divider", p: 0.5, bgcolor: "#fff" }} />
+        <Box component="img" src={value} alt="" loading="lazy" decoding="async" sx={{ maxHeight: 90, alignSelf: "flex-start", border: "1px solid", borderColor: "divider", p: 0.5, bgcolor: "#fff" }} />
       )}
     </Stack>
   );
@@ -151,15 +152,98 @@ function ListEditor({ items, onChange, fields, addLabel }) {
   );
 }
 
+// Edits for an array field (blocks, slides, tabs, items…), plus which of its cards are open.
+// Cards start closed and only render their fields when opened, so long pages stay fast.
+function useList(items, setItems) {
+  const [open, setOpen] = useState(() => new Set());
+  return {
+    openCount: open.size,
+    isOpen: (i) => open.has(i),
+    toggle: (i) => setOpen((s) => {
+      const n = new Set(s);
+      if (n.has(i)) n.delete(i);
+      else n.add(i);
+      return n;
+    }),
+    closeAll: () => setOpen(new Set()),
+    patch: (i, p) => setItems(items.map((x, j) => (j === i ? { ...x, ...p } : x))),
+    move: (i, d) => {
+      const next = [...items];
+      [next[i], next[i + d]] = [next[i + d], next[i]];
+      setItems(next);
+      setOpen((s) => {
+        const n = new Set(s);
+        n.delete(i);
+        n.delete(i + d);
+        if (s.has(i)) n.add(i + d);
+        if (s.has(i + d)) n.add(i);
+        return n;
+      });
+    },
+    remove: (i) => {
+      setItems(items.filter((_, j) => j !== i));
+      setOpen((s) => new Set([...s].filter((j) => j !== i).map((j) => (j > i ? j - 1 : j))));
+    },
+    add: (item) => {
+      setItems([...items, item]);
+      setOpen((s) => new Set(s).add(items.length));
+    },
+  };
+}
+
+function CardTitle({ children, sub }) {
+  return (
+    <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>
+      {children}
+      {sub ? <Box component="span" sx={{ color: "text.secondary", fontWeight: 400 }}> · {sub}</Box> : null}
+    </Typography>
+  );
+}
+
+// A card that shows one header line and opens to show its fields.
+function ItemCard({ title, noun, index, total, list, tone = "grey.50", children }) {
+  const open = list.isOpen(index);
+  const bodyId = useId();
+  return (
+    <Card variant="outlined" sx={{ bgcolor: tone }}>
+      <Stack direction="row" alignItems="center" sx={{ pr: 0.5 }}>
+        <ButtonBase
+          onClick={() => list.toggle(index)}
+          aria-expanded={open}
+          aria-controls={open ? bodyId : undefined}
+          sx={{
+            flex: 1,
+            minWidth: 0,
+            minHeight: 44,
+            justifyContent: "flex-start",
+            gap: 1,
+            px: 1.5,
+            py: 1,
+            textAlign: "left",
+            "&:hover": { bgcolor: "action.hover" },
+            "&.Mui-focusVisible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: -2 },
+          }}
+        >
+          <ChevronRightIcon fontSize="small" sx={{ flexShrink: 0, color: "text.secondary", transition: "transform .2s", transform: open ? "rotate(90deg)" : "none" }} />
+          {title}
+        </ButtonBase>
+        <IconButton size="small" aria-label={`Move ${noun} up`} disabled={index === 0} onClick={() => list.move(index, -1)}><ArrowUpwardIcon fontSize="small" /></IconButton>
+        <IconButton size="small" aria-label={`Move ${noun} down`} disabled={index === total - 1} onClick={() => list.move(index, 1)}><ArrowDownwardIcon fontSize="small" /></IconButton>
+        <IconButton size="small" aria-label={`Remove ${noun}`} color="error" onClick={() => list.remove(index)}><DeleteIcon fontSize="small" /></IconButton>
+      </Stack>
+      {open && (
+        <CardContent id={bodyId} sx={{ pt: 1, display: "flex", flexDirection: "column", gap: 2, "&:last-child": { pb: 2 } }}>
+          {children}
+        </CardContent>
+      )}
+    </Card>
+  );
+}
+
 function SlidesEditor({ block, onChange }) {
   const slides = block.slides || [];
-  const setSlides = (next) => onChange({ ...block, slides: next });
-  const setSlide = (i, patch) => setSlides(slides.map((s, j) => (j === i ? { ...s, ...patch } : s)));
-  const move = (i, d) => {
-    const next = [...slides];
-    [next[i], next[i + d]] = [next[i + d], next[i]];
-    setSlides(next);
-  };
+  const list = useList(slides, (next) => onChange({ ...block, slides: next }));
+  const setSlide = list.patch;
 
   return (
     <Stack spacing={2}>
@@ -173,16 +257,7 @@ function SlidesEditor({ block, onChange }) {
         sx={{ maxWidth: 180 }}
       />
       {slides.map((s, i) => (
-        <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <Stack direction="row" alignItems="center" justifyContent="space-between">
-              <Typography variant="subtitle2" fontWeight={600}>Slide {i + 1}{s.title ? ` · ${s.title}` : ""}</Typography>
-              <Stack direction="row">
-                <IconButton aria-label="Move slide up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpwardIcon /></IconButton>
-                <IconButton aria-label="Move slide down" disabled={i === slides.length - 1} onClick={() => move(i, 1)}><ArrowDownwardIcon /></IconButton>
-                <IconButton aria-label="Remove slide" color="error" onClick={() => setSlides(slides.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
-              </Stack>
-            </Stack>
+        <ItemCard key={i} index={i} total={slides.length} list={list} noun="slide" title={<CardTitle sub={s.title}>Slide {i + 1}</CardTitle>}>
             <ImageField label="Background image (wide, e.g. 2560×765)" value={s.image} onChange={(image) => setSlide(i, { image })} />
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
               <TextField size="small" fullWidth label="Title" value={s.title || ""} onChange={(e) => setSlide(i, { title: e.target.value })} />
@@ -193,21 +268,44 @@ function SlidesEditor({ block, onChange }) {
               <TextField size="small" fullWidth label="Button text" value={s.buttonLabel || ""} onChange={(e) => setSlide(i, { buttonLabel: e.target.value })} />
               <TextField size="small" fullWidth label="Button link" value={s.buttonHref || ""} onChange={(e) => setSlide(i, { buttonHref: e.target.value })} helperText="Leave empty to hide the button" />
             </Stack>
-          </CardContent>
-        </Card>
+        </ItemCard>
       ))}
       <Box>
-        <Button size="small" startIcon={<AddIcon />} onClick={() => setSlides([...slides, { ...EMPTY_SLIDE }])}>Add slide</Button>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => list.add({ ...EMPTY_SLIDE })}>Add slide</Button>
       </Box>
     </Stack>
   );
 }
 
+function StoriesTabBody({ tab, onChange }) {
+  const items = tab.items || [];
+  const list = useList(items, (next) => onChange({ items: next }));
+  const setItem = list.patch;
+
+  return (
+    <>
+      <TextField size="small" fullWidth label="Tab name" value={tab.label || ""} onChange={(e) => onChange({ label: e.target.value })} />
+      {items.map((it, i) => (
+        <ItemCard key={i} index={i} total={items.length} list={list} noun="story" tone="background.paper" title={<CardTitle sub={it.title}>Story {i + 1}</CardTitle>}>
+          <ImageField label="Image (465×320)" value={it.image} onChange={(image) => setItem(i, { image })} />
+          <TextField size="small" fullWidth label="Title" value={it.title || ""} onChange={(e) => setItem(i, { title: e.target.value })} />
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+            <TextField size="small" fullWidth label="Person name (optional)" value={it.name || ""} onChange={(e) => setItem(i, { name: e.target.value })} />
+            <TextField size="small" fullWidth label="Department (optional)" value={it.role || ""} onChange={(e) => setItem(i, { role: e.target.value })} />
+          </Stack>
+          <TextField size="small" fullWidth label="Read More link" value={it.href || ""} onChange={(e) => setItem(i, { href: e.target.value })} />
+        </ItemCard>
+      ))}
+      <Box>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => list.add({ ...EMPTY_STORY })}>Add story</Button>
+      </Box>
+    </>
+  );
+}
+
 function StoriesEditor({ block, onChange }) {
   const tabs = block.tabs || [];
-  const setTabs = (next) => onChange({ ...block, tabs: next });
-  const setTab = (ti, patch) => setTabs(tabs.map((t, j) => (j === ti ? { ...t, ...patch } : t)));
-  const setItems = (ti, items) => setTab(ti, { items });
+  const tabList = useList(tabs, (next) => onChange({ ...block, tabs: next }));
 
   return (
     <Stack spacing={2}>
@@ -221,51 +319,12 @@ function StoriesEditor({ block, onChange }) {
       <ImageField label="Section background (optional)" value={block.background} onChange={(background) => onChange({ ...block, background })} />
 
       {tabs.map((t, ti) => (
-        <Card key={ti} variant="outlined" sx={{ bgcolor: "grey.50" }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <Stack direction="row" spacing={1} alignItems="center">
-              <TextField size="small" fullWidth label={`Tab ${ti + 1} name`} value={t.label || ""} onChange={(e) => setTab(ti, { label: e.target.value })} />
-              <Chip size="small" label={`${(t.items || []).length} stories`} />
-              <Button color="error" onClick={() => setTabs(tabs.filter((_, j) => j !== ti))}>Remove tab</Button>
-            </Stack>
-            {(t.items || []).map((it, i) => {
-              const items = t.items;
-              const setItem = (patch) => setItems(ti, items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-              const move = (d) => {
-                const next = [...items];
-                [next[i], next[i + d]] = [next[i + d], next[i]];
-                setItems(ti, next);
-              };
-              return (
-                <Card key={i} variant="outlined">
-                  <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-                    <Stack direction="row" alignItems="center" justifyContent="space-between">
-                      <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>Story {i + 1}{it.title ? ` · ${it.title}` : ""}</Typography>
-                      <Stack direction="row" flexShrink={0}>
-                        <IconButton aria-label="Move story up" disabled={i === 0} onClick={() => move(-1)}><ArrowUpwardIcon /></IconButton>
-                        <IconButton aria-label="Move story down" disabled={i === items.length - 1} onClick={() => move(1)}><ArrowDownwardIcon /></IconButton>
-                        <IconButton aria-label="Remove story" color="error" onClick={() => setItems(ti, items.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
-                      </Stack>
-                    </Stack>
-                    <ImageField label="Image (465×320)" value={it.image} onChange={(image) => setItem({ image })} />
-                    <TextField size="small" fullWidth label="Title" value={it.title || ""} onChange={(e) => setItem({ title: e.target.value })} />
-                    <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                      <TextField size="small" fullWidth label="Person name (optional)" value={it.name || ""} onChange={(e) => setItem({ name: e.target.value })} />
-                      <TextField size="small" fullWidth label="Department (optional)" value={it.role || ""} onChange={(e) => setItem({ role: e.target.value })} />
-                    </Stack>
-                    <TextField size="small" fullWidth label="Read More link" value={it.href || ""} onChange={(e) => setItem({ href: e.target.value })} />
-                  </CardContent>
-                </Card>
-              );
-            })}
-            <Box>
-              <Button size="small" startIcon={<AddIcon />} onClick={() => setItems(ti, [...(t.items || []), { ...EMPTY_STORY }])}>Add story</Button>
-            </Box>
-          </CardContent>
-        </Card>
+        <ItemCard key={ti} index={ti} total={tabs.length} list={tabList} noun="tab" title={<CardTitle sub={`${(t.items || []).length} stories`}>{t.label || `Tab ${ti + 1}`}</CardTitle>}>
+          <StoriesTabBody tab={t} onChange={(patch) => tabList.patch(ti, patch)} />
+        </ItemCard>
       ))}
       <Box>
-        <Button size="small" startIcon={<AddIcon />} onClick={() => setTabs([...tabs, { label: "New tab", items: [] }])}>Add tab</Button>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => tabList.add({ label: "New tab", items: [] })}>Add tab</Button>
       </Box>
     </Stack>
   );
@@ -273,13 +332,8 @@ function StoriesEditor({ block, onChange }) {
 
 function SolutionsEditor({ block, onChange }) {
   const items = block.items || [];
-  const setItems = (next) => onChange({ ...block, items: next });
-  const setItem = (i, patch) => setItems(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  const move = (i, d) => {
-    const next = [...items];
-    [next[i], next[i + d]] = [next[i + d], next[i]];
-    setItems(next);
-  };
+  const list = useList(items, (next) => onChange({ ...block, items: next }));
+  const setItem = list.patch;
 
   return (
     <Stack spacing={2}>
@@ -297,16 +351,7 @@ function SolutionsEditor({ block, onChange }) {
         />
       </Stack>
       {items.map((it, i) => (
-        <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-            <Stack direction="row" alignItems="center" justifyContent="space-between">
-              <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>Tile {i + 1}{it.title ? ` · ${it.title}` : ""}</Typography>
-              <Stack direction="row" flexShrink={0}>
-                <IconButton aria-label="Move tile up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpwardIcon /></IconButton>
-                <IconButton aria-label="Move tile down" disabled={i === items.length - 1} onClick={() => move(i, 1)}><ArrowDownwardIcon /></IconButton>
-                <IconButton aria-label="Remove tile" color="error" onClick={() => setItems(items.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
-              </Stack>
-            </Stack>
+        <ItemCard key={i} index={i} total={items.length} list={list} noun="tile" title={<CardTitle sub={it.title}>Tile {i + 1}</CardTitle>}>
             <ImageField label="Photo (tall, e.g. 324×515)" value={it.image} onChange={(image) => setItem(i, { image })} />
             <ImageField label="Icon (shown on hover, 70×70)" value={it.icon} onChange={(icon) => setItem(i, { icon })} />
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
@@ -314,11 +359,10 @@ function SolutionsEditor({ block, onChange }) {
               <TextField size="small" fullWidth label="Link" value={it.href || ""} onChange={(e) => setItem(i, { href: e.target.value })} />
             </Stack>
             <TextField multiline minRows={2} fullWidth label="Description (shown on hover)" value={it.text || ""} onChange={(e) => setItem(i, { text: e.target.value })} />
-          </CardContent>
-        </Card>
+        </ItemCard>
       ))}
       <Box>
-        <Button size="small" startIcon={<AddIcon />} onClick={() => setItems([...items, { ...EMPTY_SOLUTION }])}>Add tile</Button>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => list.add({ ...EMPTY_SOLUTION })}>Add tile</Button>
       </Box>
     </Stack>
   );
@@ -326,13 +370,8 @@ function SolutionsEditor({ block, onChange }) {
 
 function PeopleEditor({ block, onChange }) {
   const items = block.items || [];
-  const setItems = (next) => onChange({ ...block, items: next });
-  const setItem = (i, patch) => setItems(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  const move = (i, d) => {
-    const next = [...items];
-    [next[i], next[i + d]] = [next[i + d], next[i]];
-    setItems(next);
-  };
+  const list = useList(items, (next) => onChange({ ...block, items: next }));
+  const setItem = list.patch;
 
   return (
     <Stack spacing={2}>
@@ -355,16 +394,7 @@ function PeopleEditor({ block, onChange }) {
         />
       </Stack>
       {items.map((it, i) => (
-        <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-            <Stack direction="row" alignItems="center" justifyContent="space-between">
-              <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>Person {i + 1}{it.name ? ` · ${it.name}` : ""}</Typography>
-              <Stack direction="row" flexShrink={0}>
-                <IconButton aria-label="Move person up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpwardIcon /></IconButton>
-                <IconButton aria-label="Move person down" disabled={i === items.length - 1} onClick={() => move(i, 1)}><ArrowDownwardIcon /></IconButton>
-                <IconButton aria-label="Remove person" color="error" onClick={() => setItems(items.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
-              </Stack>
-            </Stack>
+        <ItemCard key={i} index={i} total={items.length} list={list} noun="person" title={<CardTitle sub={it.name}>Person {i + 1}</CardTitle>}>
             <ImageField label="Photo (600×500)" value={it.image} onChange={(image) => setItem(i, { image })} />
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
               <TextField size="small" fullWidth label="Name" value={it.name || ""} onChange={(e) => setItem(i, { name: e.target.value })} />
@@ -372,11 +402,10 @@ function PeopleEditor({ block, onChange }) {
             </Stack>
             <TextField size="small" fullWidth label="Link" value={it.href || ""} onChange={(e) => setItem(i, { href: e.target.value })} />
             <TextField multiline minRows={2} fullWidth label="Quote (cut to 3 lines on the card)" value={it.quote || ""} onChange={(e) => setItem(i, { quote: e.target.value })} />
-          </CardContent>
-        </Card>
+        </ItemCard>
       ))}
       <Box>
-        <Button size="small" startIcon={<AddIcon />} onClick={() => setItems([...items, { ...EMPTY_PERSON }])}>Add person</Button>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => list.add({ ...EMPTY_PERSON })}>Add person</Button>
       </Box>
     </Stack>
   );
@@ -384,13 +413,8 @@ function PeopleEditor({ block, onChange }) {
 
 function InvestorEditor({ block, onChange }) {
   const stats = block.stats || [];
-  const setStats = (next) => onChange({ ...block, stats: next });
-  const setStat = (i, patch) => setStats(stats.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  const move = (i, d) => {
-    const next = [...stats];
-    [next[i], next[i + d]] = [next[i + d], next[i]];
-    setStats(next);
-  };
+  const list = useList(stats, (next) => onChange({ ...block, stats: next }));
+  const setStat = list.patch;
 
   return (
     <Stack spacing={2}>
@@ -401,27 +425,17 @@ function InvestorEditor({ block, onChange }) {
       <ImageField label="Photo (800×498)" value={block.image} onChange={(image) => onChange({ ...block, image })} />
       <TextField size="small" fullWidth label="Photo description (for screen readers)" value={block.imageAlt || ""} onChange={(e) => onChange({ ...block, imageAlt: e.target.value })} />
       {stats.map((s, i) => (
-        <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-            <Stack direction="row" alignItems="center" justifyContent="space-between">
-              <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>Figure {i + 1}{s.label ? ` · ${s.label}` : ""}</Typography>
-              <Stack direction="row" flexShrink={0}>
-                <IconButton aria-label="Move figure up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpwardIcon /></IconButton>
-                <IconButton aria-label="Move figure down" disabled={i === stats.length - 1} onClick={() => move(i, 1)}><ArrowDownwardIcon /></IconButton>
-                <IconButton aria-label="Remove figure" color="error" onClick={() => setStats(stats.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
-              </Stack>
-            </Stack>
+        <ItemCard key={i} index={i} total={stats.length} list={list} noun="figure" title={<CardTitle sub={s.label}>Figure {i + 1}</CardTitle>}>
             <TextField size="small" fullWidth label="Label (e.g. Consolidated Revenue)" value={s.label || ""} onChange={(e) => setStat(i, { label: e.target.value })} />
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
               <TextField size="small" fullWidth label="Value, red (e.g. ₹ 6,999)" value={s.value || ""} onChange={(e) => setStat(i, { value: e.target.value })} />
               <TextField size="small" fullWidth label="Unit, dark (e.g. Crores)" value={s.unit || ""} onChange={(e) => setStat(i, { unit: e.target.value })} />
             </Stack>
             <TextField size="small" fullWidth label="Small note (optional, e.g. YoY Growth 15%)" value={s.note || ""} onChange={(e) => setStat(i, { note: e.target.value })} />
-          </CardContent>
-        </Card>
+        </ItemCard>
       ))}
       <Box>
-        <Button size="small" startIcon={<AddIcon />} onClick={() => setStats([...stats, { ...EMPTY_STAT }])}>Add figure</Button>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => list.add({ ...EMPTY_STAT })}>Add figure</Button>
       </Box>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
         <TextField size="small" fullWidth label="Link text" value={block.linkLabel || ""} onChange={(e) => onChange({ ...block, linkLabel: e.target.value })} />
@@ -433,13 +447,8 @@ function InvestorEditor({ block, onChange }) {
 
 function ConnectEditor({ block, onChange }) {
   const items = block.items || [];
-  const setItems = (next) => onChange({ ...block, items: next });
-  const setItem = (i, patch) => setItems(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  const move = (i, d) => {
-    const next = [...items];
-    [next[i], next[i + d]] = [next[i + d], next[i]];
-    setItems(next);
-  };
+  const list = useList(items, (next) => onChange({ ...block, items: next }));
+  const setItem = list.patch;
 
   return (
     <Stack spacing={2}>
@@ -449,16 +458,7 @@ function ConnectEditor({ block, onChange }) {
       </Stack>
       <ImageField label="Section background (optional)" value={block.background} onChange={(background) => onChange({ ...block, background })} />
       {items.map((it, i) => (
-        <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-            <Stack direction="row" alignItems="center" justifyContent="space-between">
-              <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>Card {i + 1}{it.title ? ` · ${it.title.replace(/\n/g, " ")}` : ""}</Typography>
-              <Stack direction="row" flexShrink={0}>
-                <IconButton aria-label="Move card up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpwardIcon /></IconButton>
-                <IconButton aria-label="Move card down" disabled={i === items.length - 1} onClick={() => move(i, 1)}><ArrowDownwardIcon /></IconButton>
-                <IconButton aria-label="Remove card" color="error" onClick={() => setItems(items.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
-              </Stack>
-            </Stack>
+        <ItemCard key={i} index={i} total={items.length} list={list} noun="card" title={<CardTitle sub={(it.title || "").replace(/\n/g, " ")}>Card {i + 1}</CardTitle>}>
             <ImageField label="Icon (50×50)" value={it.icon} onChange={(icon) => setItem(i, { icon })} />
             <TextField multiline minRows={2} fullWidth label="Title" value={it.title || ""} onChange={(e) => setItem(i, { title: e.target.value })} helperText="Press Enter to start a new line." />
             <TextField size="small" fullWidth label="E-mail (shown as a link, optional)" value={it.email || ""} onChange={(e) => setItem(i, { email: e.target.value })} />
@@ -466,11 +466,10 @@ function ConnectEditor({ block, onChange }) {
               <TextField size="small" fullWidth label="Button text (optional)" value={it.buttonLabel || ""} onChange={(e) => setItem(i, { buttonLabel: e.target.value })} />
               <TextField size="small" fullWidth label="Button link" value={it.buttonHref || ""} onChange={(e) => setItem(i, { buttonHref: e.target.value })} />
             </Stack>
-          </CardContent>
-        </Card>
+        </ItemCard>
       ))}
       <Box>
-        <Button size="small" startIcon={<AddIcon />} onClick={() => setItems([...items, { ...EMPTY_CONTACT }])}>Add card</Button>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => list.add({ ...EMPTY_CONTACT })}>Add card</Button>
       </Box>
     </Stack>
   );
@@ -478,28 +477,14 @@ function ConnectEditor({ block, onChange }) {
 
 function LogoCardsEditor({ block, onChange }) {
   const items = block.items || [];
-  const setItems = (next) => onChange({ ...block, items: next });
-  const setItem = (i, patch) => setItems(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  const move = (i, d) => {
-    const next = [...items];
-    [next[i], next[i + d]] = [next[i + d], next[i]];
-    setItems(next);
-  };
+  const list = useList(items, (next) => onChange({ ...block, items: next }));
+  const setItem = list.patch;
 
   return (
     <Stack spacing={2}>
       <ImageField label="Card background (optional)" value={block.background} onChange={(background) => onChange({ ...block, background })} />
       {items.map((it, i) => (
-        <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-            <Stack direction="row" alignItems="center" justifyContent="space-between">
-              <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>Card {i + 1}{it.logoAlt ? ` · ${it.logoAlt}` : ""}</Typography>
-              <Stack direction="row" flexShrink={0}>
-                <IconButton aria-label="Move card up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpwardIcon /></IconButton>
-                <IconButton aria-label="Move card down" disabled={i === items.length - 1} onClick={() => move(i, 1)}><ArrowDownwardIcon /></IconButton>
-                <IconButton aria-label="Remove card" color="error" onClick={() => setItems(items.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
-              </Stack>
-            </Stack>
+        <ItemCard key={i} index={i} total={items.length} list={list} noun="card" title={<CardTitle sub={it.logoAlt}>Card {i + 1}</CardTitle>}>
             <ImageField label="Logo" value={it.logo} onChange={(logo) => setItem(i, { logo })} />
             <TextField size="small" fullWidth label="Logo name (for screen readers)" value={it.logoAlt || ""} onChange={(e) => setItem(i, { logoAlt: e.target.value })} />
             <TextField multiline minRows={3} fullWidth label="Text" value={it.text || ""} onChange={(e) => setItem(i, { text: e.target.value })} helperText="Wrap words in **double asterisks** to make them bold." />
@@ -507,20 +492,56 @@ function LogoCardsEditor({ block, onChange }) {
               <TextField size="small" fullWidth label="Link text" value={it.linkLabel || ""} onChange={(e) => setItem(i, { linkLabel: e.target.value })} />
               <TextField size="small" fullWidth label="Link" value={it.linkHref || ""} onChange={(e) => setItem(i, { linkHref: e.target.value })} helperText="Leave empty to hide the link" />
             </Stack>
-          </CardContent>
-        </Card>
+        </ItemCard>
       ))}
       <Box>
-        <Button size="small" startIcon={<AddIcon />} onClick={() => setItems([...items, { ...EMPTY_LOGO_CARD }])}>Add card</Button>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => list.add({ ...EMPTY_LOGO_CARD })}>Add card</Button>
       </Box>
     </Stack>
   );
 }
 
+function InsightsTabBody({ tab, onChange }) {
+  const f = tab.featured || {};
+  const items = tab.items || [];
+  const list = useList(items, (next) => onChange({ items: next }));
+  const setFeatured = (patch) => onChange({ featured: { ...f, ...patch } });
+
+  return (
+    <>
+      <TextField size="small" fullWidth label="Tab name" value={tab.label || ""} onChange={(e) => onChange({ label: e.target.value })} />
+
+      <Typography variant="body2" color="text.secondary">Featured item (large, on the left)</Typography>
+      <ImageField label="Featured image (650×321)" value={f.image} onChange={(image) => setFeatured({ image })} />
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+        <TextField size="small" fullWidth label="Featured title" value={f.title || ""} onChange={(e) => setFeatured({ title: e.target.value })} />
+        <TextField size="small" fullWidth label="Featured link" value={f.href || ""} onChange={(e) => setFeatured({ href: e.target.value })} />
+      </Stack>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+        <TextField size="small" fullWidth label="Button text (e.g. View More)" value={tab.moreLabel || ""} onChange={(e) => onChange({ moreLabel: e.target.value })} />
+        <TextField size="small" fullWidth label="Button link" value={tab.moreHref || ""} onChange={(e) => onChange({ moreHref: e.target.value })} helperText="Leave empty to hide the button" />
+      </Stack>
+
+      <Typography variant="body2" color="text.secondary">List (scrolls, on the right)</Typography>
+      {items.map((it, i) => (
+        <ItemCard key={i} index={i} total={items.length} list={list} noun="item" tone="background.paper" title={<CardTitle sub={it.title}>Item {i + 1}</CardTitle>}>
+          <ImageField label="Thumbnail (650×321)" value={it.image} onChange={(image) => list.patch(i, { image })} />
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+            <TextField size="small" fullWidth label="Title" value={it.title || ""} onChange={(e) => list.patch(i, { title: e.target.value })} />
+            <TextField size="small" fullWidth label="Link" value={it.href || ""} onChange={(e) => list.patch(i, { href: e.target.value })} />
+          </Stack>
+        </ItemCard>
+      ))}
+      <Box>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => list.add({ ...EMPTY_INSIGHT })}>Add list item</Button>
+      </Box>
+    </>
+  );
+}
+
 function InsightsEditor({ block, onChange }) {
   const tabs = block.tabs || [];
-  const setTabs = (next) => onChange({ ...block, tabs: next });
-  const setTab = (ti, patch) => setTabs(tabs.map((t, j) => (j === ti ? { ...t, ...patch } : t)));
+  const tabList = useList(tabs, (next) => onChange({ ...block, tabs: next }));
 
   return (
     <Stack spacing={2}>
@@ -529,96 +550,86 @@ function InsightsEditor({ block, onChange }) {
         <TextField size="small" fullWidth label="Heading, dark part" value={block.heading || ""} onChange={(e) => onChange({ ...block, heading: e.target.value })} />
       </Stack>
 
-      {tabs.map((t, ti) => {
-        const f = t.featured || {};
-        const items = t.items || [];
-        const setFeatured = (patch) => setTab(ti, { featured: { ...f, ...patch } });
-        const setItems = (next) => setTab(ti, { items: next });
-        return (
-          <Card key={ti} variant="outlined" sx={{ bgcolor: "grey.50" }}>
-            <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              <Stack direction="row" spacing={1} alignItems="center">
-                <TextField size="small" fullWidth label={`Tab ${ti + 1} name`} value={t.label || ""} onChange={(e) => setTab(ti, { label: e.target.value })} />
-                <Chip size="small" label={`${items.length} in list`} />
-                <Button color="error" onClick={() => setTabs(tabs.filter((_, j) => j !== ti))}>Remove tab</Button>
-              </Stack>
-
-              <Typography variant="body2" color="text.secondary">Featured item (large, on the left)</Typography>
-              <ImageField label="Featured image (650×321)" value={f.image} onChange={(image) => setFeatured({ image })} />
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                <TextField size="small" fullWidth label="Featured title" value={f.title || ""} onChange={(e) => setFeatured({ title: e.target.value })} />
-                <TextField size="small" fullWidth label="Featured link" value={f.href || ""} onChange={(e) => setFeatured({ href: e.target.value })} />
-              </Stack>
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                <TextField size="small" fullWidth label="Button text (e.g. View More)" value={t.moreLabel || ""} onChange={(e) => setTab(ti, { moreLabel: e.target.value })} />
-                <TextField size="small" fullWidth label="Button link" value={t.moreHref || ""} onChange={(e) => setTab(ti, { moreHref: e.target.value })} helperText="Leave empty to hide the button" />
-              </Stack>
-
-              <Typography variant="body2" color="text.secondary">List (scrolls, on the right)</Typography>
-              {items.map((it, i) => {
-                const setItem = (patch) => setItems(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-                const move = (d) => {
-                  const next = [...items];
-                  [next[i], next[i + d]] = [next[i + d], next[i]];
-                  setItems(next);
-                };
-                return (
-                  <Card key={i} variant="outlined">
-                    <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-                      <Stack direction="row" alignItems="center" justifyContent="space-between">
-                        <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>Item {i + 1}{it.title ? ` · ${it.title}` : ""}</Typography>
-                        <Stack direction="row" flexShrink={0}>
-                          <IconButton aria-label="Move item up" disabled={i === 0} onClick={() => move(-1)}><ArrowUpwardIcon /></IconButton>
-                          <IconButton aria-label="Move item down" disabled={i === items.length - 1} onClick={() => move(1)}><ArrowDownwardIcon /></IconButton>
-                          <IconButton aria-label="Remove item" color="error" onClick={() => setItems(items.filter((_, j) => j !== i))}><DeleteIcon /></IconButton>
-                        </Stack>
-                      </Stack>
-                      <ImageField label="Thumbnail (650×321)" value={it.image} onChange={(image) => setItem({ image })} />
-                      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                        <TextField size="small" fullWidth label="Title" value={it.title || ""} onChange={(e) => setItem({ title: e.target.value })} />
-                        <TextField size="small" fullWidth label="Link" value={it.href || ""} onChange={(e) => setItem({ href: e.target.value })} />
-                      </Stack>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-              <Box>
-                <Button size="small" startIcon={<AddIcon />} onClick={() => setItems([...items, { ...EMPTY_INSIGHT }])}>Add list item</Button>
-              </Box>
-            </CardContent>
-          </Card>
-        );
-      })}
+      {tabs.map((t, ti) => (
+        <ItemCard key={ti} index={ti} total={tabs.length} list={tabList} noun="tab" title={<CardTitle sub={`${(t.items || []).length} in list`}>{t.label || `Tab ${ti + 1}`}</CardTitle>}>
+          <InsightsTabBody tab={t} onChange={(patch) => tabList.patch(ti, patch)} />
+        </ItemCard>
+      ))}
       <Box>
-        <Button size="small" startIcon={<AddIcon />} onClick={() => setTabs([...tabs, structuredClone(EMPTY_INSIGHT_TAB)])}>Add tab</Button>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => tabList.add(structuredClone(EMPTY_INSIGHT_TAB))}>Add tab</Button>
       </Box>
     </Stack>
   );
 }
 
-function BlockEditor({ block, index, total, onChange, onMove, onRemove }) {
+// One line describing a block, shown while its card is closed.
+function blockSummary(b) {
+  const count = (arr, one, many = `${one}s`) => {
+    const n = (arr || []).length;
+    return `${n} ${n === 1 ? one : many}`;
+  };
+  const title = [b.headingAccent, b.heading].filter(Boolean).join(" ");
+  const withTitle = (extra) => [title, extra].filter(Boolean).join(" · ");
+  switch (b.type) {
+    case "heading":
+    case "paragraph":
+      return b.text || "";
+    case "feature":
+      return (b.text || "").replace(/\*\*/g, "");
+    case "image":
+      return b.src || "";
+    case "documents":
+      return count(b.items, "document");
+    case "cards":
+    case "logoCards":
+      return count(b.items, "card");
+    case "carousel":
+      return count(b.slides, "slide");
+    case "stories":
+      return `${count(b.tabs, "tab")} · ${count((b.tabs || []).flatMap((t) => t.items || []), "story", "stories")}`;
+    case "solutions":
+      return withTitle(count(b.items, "tile"));
+    case "insights":
+      return withTitle(count(b.tabs, "tab"));
+    case "people":
+      return withTitle(count(b.items, "person", "people"));
+    case "investor":
+      return withTitle(count(b.stats, "figure"));
+    case "connect":
+      return withTitle(count(b.items, "card"));
+    default:
+      return title;
+  }
+}
+
+function BlockEditor({ block, index, total, list, onChange }) {
   return (
-    <Card variant="outlined">
-      <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between">
-          <TextField
-            select
-            size="small"
-            label="Block type"
-            value={block.type}
-            onChange={(e) => onChange({ type: e.target.value, ...BLOCK_DEFAULTS[e.target.value] })}
-            sx={{ minWidth: 180 }}
-          >
-            {BLOCK_TYPES.map((t) => (
-              <MenuItem key={t} value={t}>{t}</MenuItem>
-            ))}
-          </TextField>
-          <Stack direction="row">
-            <IconButton aria-label="Move up" disabled={index === 0} onClick={() => onMove(-1)}><ArrowUpwardIcon /></IconButton>
-            <IconButton aria-label="Move down" disabled={index === total - 1} onClick={() => onMove(1)}><ArrowDownwardIcon /></IconButton>
-            <IconButton aria-label="Remove block" color="error" onClick={onRemove}><DeleteIcon /></IconButton>
-          </Stack>
+    <ItemCard
+      index={index}
+      total={total}
+      list={list}
+      noun="block"
+      tone="background.paper"
+      title={
+        <Stack direction="row" spacing={1.25} alignItems="center" sx={{ minWidth: 0 }}>
+          <Typography variant="body2" color="text.secondary" sx={{ minWidth: 16, textAlign: "right" }}>{index + 1}</Typography>
+          <Chip size="small" label={block.type} sx={{ flexShrink: 0 }} />
+          <Typography variant="body2" noWrap sx={{ minWidth: 0 }}>{blockSummary(block)}</Typography>
         </Stack>
+      }
+    >
+        <TextField
+          select
+          size="small"
+          label="Block type"
+          value={block.type}
+          onChange={(e) => onChange({ type: e.target.value, ...BLOCK_DEFAULTS[e.target.value] })}
+          sx={{ minWidth: 180, alignSelf: "flex-start" }}
+        >
+          {BLOCK_TYPES.map((t) => (
+            <MenuItem key={t} value={t}>{t}</MenuItem>
+          ))}
+        </TextField>
 
         {block.type === "heading" && (
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
@@ -723,8 +734,7 @@ function BlockEditor({ block, index, total, onChange, onMove, onRemove }) {
             </Stack>
           </>
         )}
-      </CardContent>
-    </Card>
+    </ItemCard>
   );
 }
 
@@ -741,16 +751,21 @@ function PagesTab({ data, setData }) {
   function setBlocks(blocks) {
     setPage({ blocks });
   }
+  const blockList = useList(page?.blocks || [], setBlocks);
+  function selectPage(i) {
+    setSel(i);
+    blockList.closeAll();
+  }
   function addPage() {
     const n = pages.length + 1;
     const next = [...pages, { slug: `new-page-${n}`, title: "New page", banner: { image: "", title: "New page", crumbs: [] }, blocks: [] }];
     setData({ ...data, pages: next });
-    setSel(next.length - 1);
+    selectPage(next.length - 1);
   }
   function deletePage() {
     if (!confirm(`Delete page "${page.title}"? Its URL will return 404.`)) return;
     setData({ ...data, pages: pages.filter((_, i) => i !== sel) });
-    setSel(0);
+    selectPage(0);
   }
 
   return (
@@ -764,7 +779,7 @@ function PagesTab({ data, setData }) {
         <Divider />
         <List dense disablePadding>
           {pages.map((p, i) => (
-            <ListItemButton key={p.slug} selected={i === sel} onClick={() => setSel(i)}>
+            <ListItemButton key={p.slug} selected={i === sel} onClick={() => selectPage(i)}>
               <ListItemText primary={p.title} secondary={`/${p.slug}`} />
             </ListItemButton>
           ))}
@@ -817,28 +832,25 @@ function PagesTab({ data, setData }) {
             <Divider />
 
             <Box>
-              <Stack direction="row" alignItems="center" justifyContent="space-between" mb={2}>
-                <Typography variant="subtitle1" fontWeight={600}>Content blocks</Typography>
+              <Stack direction="row" alignItems="center" spacing={1} mb={2}>
+                <Typography variant="subtitle1" fontWeight={600} sx={{ flexGrow: 1 }}>Content blocks</Typography>
+                {blockList.openCount > 0 && <Button size="small" onClick={blockList.closeAll}>Collapse all</Button>}
                 <Chip size="small" label={`${page.blocks.length} blocks`} />
               </Stack>
-              <Stack spacing={2}>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: -1, mb: 2 }}>Click a block to open and edit it.</Typography>
+              <Stack spacing={1}>
                 {page.blocks.map((b, i) => (
                   <BlockEditor
                     key={i}
                     block={b}
                     index={i}
                     total={page.blocks.length}
+                    list={blockList}
                     onChange={(nb) => setBlocks(page.blocks.map((x, j) => (j === i ? nb : x)))}
-                    onMove={(d) => {
-                      const next = [...page.blocks];
-                      [next[i], next[i + d]] = [next[i + d], next[i]];
-                      setBlocks(next);
-                    }}
-                    onRemove={() => setBlocks(page.blocks.filter((_, j) => j !== i))}
                   />
                 ))}
-                <Box>
-                  <Button variant="outlined" startIcon={<AddIcon />} onClick={() => setBlocks([...page.blocks, { type: "paragraph", ...BLOCK_DEFAULTS.paragraph }])}>
+                <Box sx={{ pt: 1 }}>
+                  <Button variant="outlined" startIcon={<AddIcon />} onClick={() => blockList.add({ type: "paragraph", ...BLOCK_DEFAULTS.paragraph })}>
                     Add block
                   </Button>
                 </Box>

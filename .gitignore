@@ -7,3 +7,4 @@ out/
 .qodo/
 .vercel
 .env*
+.claude/settings.local.json
