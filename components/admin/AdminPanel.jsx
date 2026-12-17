@@ -868,6 +868,53 @@ function PagesTab({ data, setData }) {
   );
 }
 
+// Header menu: top items, their dropdown items, and a second level that opens to the right.
+function NavItemsEditor({ items, onChange, depth = 0 }) {
+  const list = useList(items, onChange);
+  const noun = ["menu item", "dropdown item", "second-level item"][depth];
+  return (
+    <Stack spacing={1}>
+      {items.map((it, i) => {
+        const kids = it.children || [];
+        return (
+          <ItemCard
+            key={i}
+            index={i}
+            total={items.length}
+            list={list}
+            noun={noun}
+            tone={depth % 2 ? "background.paper" : "grey.50"}
+            title={<CardTitle sub={kids.length ? `${kids.length} in dropdown` : it.href}>{it.label || "Untitled"}</CardTitle>}
+          >
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" fullWidth label="Label" value={it.label || ""} onChange={(e) => list.patch(i, { label: e.target.value })} />
+              <TextField
+                size="small"
+                fullWidth
+                label="Link"
+                value={it.href || ""}
+                onChange={(e) => list.patch(i, { href: e.target.value })}
+                helperText={depth < 2 ? "Leave empty if it only opens its dropdown" : undefined}
+              />
+            </Stack>
+            {depth < 2 && (
+              <>
+                <Typography variant="body2" color="text.secondary">
+                  {depth === 0 ? "Dropdown items" : "Second-level items (open to the right)"}
+                </Typography>
+                <NavItemsEditor items={kids} onChange={(children) => list.patch(i, { children })} depth={depth + 1} />
+              </>
+            )}
+          </ItemCard>
+        );
+      })}
+      <Box>
+        <Button size="small" startIcon={<AddIcon />} onClick={() => list.add({ label: "", href: "" })}>Add {noun}</Button>
+      </Box>
+    </Stack>
+  );
+}
+
 function SiteTab({ data, setData }) {
   const f = data.footer;
   const setFooter = (patch) => setData({ ...data, footer: { ...f, ...patch } });
@@ -888,12 +935,7 @@ function SiteTab({ data, setData }) {
         <CardHeader title="Header menu" titleTypographyProps={{ variant: "subtitle1", fontWeight: 600 }} />
         <Divider />
         <CardContent>
-          <ListEditor
-            items={data.nav}
-            onChange={(nav) => setData({ ...data, nav })}
-            fields={[{ key: "label", label: "Label" }, { key: "href", label: "Link (e.g. /our-brand-story)" }]}
-            addLabel="menu item"
-          />
+          <NavItemsEditor items={data.nav} onChange={(nav) => setData({ ...data, nav })} />
         </CardContent>
       </Card>
 

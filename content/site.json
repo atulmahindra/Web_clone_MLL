@@ -6,31 +6,259 @@
   "nav": [
     {
       "label": "About Us",
-      "href": "/our-brand-story"
+      "href": "",
+      "children": [
+        {
+          "label": "Our Brand Story",
+          "href": "/our-brand-story"
+        },
+        {
+          "label": "Mahindra Rise",
+          "href": "https://mahindralogistics.com/mahindra-rise/"
+        },
+        {
+          "label": "Seino MLL Logistics Private Limited",
+          "href": "https://mahindralogistics.com/seino-mll-logistics-private-limited/"
+        },
+        {
+          "label": "Sustainability",
+          "href": "https://mahindralogistics.com/sustainability/"
+        },
+        {
+          "label": "Leadership Team",
+          "href": "https://mahindralogistics.com/leadership-team/"
+        },
+        {
+          "label": "Investor Relations",
+          "href": "https://mahindralogistics.com/investor-relations/"
+        }
+      ]
     },
     {
       "label": "Solutions",
-      "href": "#"
+      "href": "",
+      "children": [
+        {
+          "label": "Contract Logistics",
+          "href": "https://mahindralogistics.com/contract-logistics/",
+          "children": [
+            {
+              "label": "Integrated Warehousing & Distribution",
+              "href": "https://mahindralogistics.com/contract-logistics/integrated-warehousing-distribution"
+            },
+            {
+              "label": "ProTrucking",
+              "href": "https://mahindralogistics.com/contract-logistics/protrucking/"
+            },
+            {
+              "label": "Transport Desk Management",
+              "href": "https://mahindralogistics.com/contract-logistics/transport-desk-management"
+            },
+            {
+              "label": "Full Truck Load Transportation",
+              "href": "https://mahindralogistics.com/contract-logistics/full-truck-load-transportation"
+            },
+            {
+              "label": "Auto Outbound",
+              "href": "https://mahindralogistics.com/contract-logistics/auto-outbound"
+            },
+            {
+              "label": "Rail Logistics",
+              "href": "https://mahindralogistics.com/contract-logistics/rail-logistics"
+            },
+            {
+              "label": "Fulfilment Centres",
+              "href": "https://mahindralogistics.com/contract-logistics/fulfilment-centres"
+            },
+            {
+              "label": "Sort Centres",
+              "href": "https://mahindralogistics.com/contract-logistics/sort-centres"
+            },
+            {
+              "label": "Distribution Solutions",
+              "href": "https://mahindralogistics.com/contract-logistics/distribution-solutions"
+            },
+            {
+              "label": "Warehousing Solutions",
+              "href": "https://mahindralogistics.com/contract-logistics/warehousing-solutions"
+            },
+            {
+              "label": "In-Plant Logistics",
+              "href": "https://mahindralogistics.com/contract-logistics/in-plant-logistics"
+            }
+          ]
+        },
+        {
+          "label": "Freight Forwarding",
+          "href": "https://mahindralogistics.com/freight-forwarding-solutions/",
+          "children": [
+            {
+              "label": "Air Freight",
+              "href": "https://mahindralogistics.com/freight-forwarding-solutions/air-freight/"
+            },
+            {
+              "label": "Ocean Freight",
+              "href": "https://mahindralogistics.com/freight-forwarding-solutions/ocean-freight/"
+            },
+            {
+              "label": "Air Charter Solutions",
+              "href": "https://mahindralogistics.com/freight-forwarding-solutions/air-charter-solutions"
+            }
+          ]
+        },
+        {
+          "label": "B2B Express",
+          "href": "https://mahindralogistics.com/b2b-express/",
+          "children": [
+            {
+              "label": "Air Express",
+              "href": "https://mahindralogistics.com/b2b-express/#air-express"
+            },
+            {
+              "label": "Surface Express",
+              "href": "https://mahindralogistics.com/b2b-express/surface-express/"
+            },
+            {
+              "label": "Regional Distribution",
+              "href": "https://mahindralogistics.com/b2b-express/regional-distribution/"
+            }
+          ]
+        },
+        {
+          "label": "Last Mile Delivery",
+          "href": "https://mahindralogistics.com/last-mile-delivery/",
+          "children": [
+            {
+              "label": "Micro Fulfilment Centres",
+              "href": "https://mahindralogistics.com/last-mile-delivery/#micro-fulfilment-centres"
+            },
+            {
+              "label": "Sub Same-Day Delivery",
+              "href": "https://mahindralogistics.com/last-mile-delivery/#sub-same-day-delivery"
+            },
+            {
+              "label": "Sustainable Last Mile Delivery",
+              "href": "https://mahindralogistics.com/last-mile-delivery/#sustainable-last-mile-delivery"
+            }
+          ]
+        },
+        {
+          "label": "Mobility Solutions",
+          "href": "https://mahindralogistics.com/mobility-solutions/",
+          "children": [
+            {
+              "label": "Alyte",
+              "href": "https://mahindralogistics.com/mobility-solutions/alyte/"
+            },
+            {
+              "label": "Alyte for Enterprises",
+              "href": "https://mahindralogistics.com/mobility-solutions/alyte-for-enterprises/"
+            }
+          ]
+        }
+      ]
     },
     {
       "label": "Industries",
-      "href": "#"
+      "href": "https://mahindralogistics.com/industries/",
+      "children": [
+        {
+          "label": "Automotive",
+          "href": "https://mahindralogistics.com/automobile-auto-components/"
+        },
+        {
+          "label": "Engineering",
+          "href": "https://mahindralogistics.com/engineering/"
+        },
+        {
+          "label": "Consumer",
+          "href": "https://mahindralogistics.com/consumer-goods/"
+        },
+        {
+          "label": "Pharmaceutical",
+          "href": "https://mahindralogistics.com/pharmaceutical/"
+        },
+        {
+          "label": "E-Commerce",
+          "href": "https://mahindralogistics.com/e-commerce-d2c/"
+        },
+        {
+          "label": "Telecom",
+          "href": "https://mahindralogistics.com/telecom/"
+        }
+      ]
     },
     {
       "label": "Technology & Innovation",
-      "href": "#"
+      "href": "https://mahindralogistics.com/technology-innovation",
+      "children": [
+        {
+          "label": "LOGIONE",
+          "href": "https://mahindralogistics.com/logione/"
+        },
+        {
+          "label": "Catapult",
+          "href": "https://mahindralogistics.com/catapult/"
+        },
+        {
+          "label": "Techathon",
+          "href": "https://mahindralogistics.com/techathon/"
+        }
+      ]
     },
     {
       "label": "People & Culture",
-      "href": "#"
+      "href": "https://mahindralogistics.com/life-at-mll/",
+      "children": [
+        {
+          "label": "Life at MLL",
+          "href": "https://mahindralogistics.com/life-at-mll/"
+        },
+        {
+          "label": "Code of Conduct",
+          "href": "https://mahindralogistics.com/code-of-conduct/"
+        },
+        {
+          "label": "Diversity & Inclusion",
+          "href": "https://mahindralogistics.com/diversity-inclusion/"
+        },
+        {
+          "label": "Learning & Development",
+          "href": "https://mahindralogistics.com/learning-development/"
+        },
+        {
+          "label": "Work with us",
+          "href": "https://mahindralogistics.com/work-with-us/"
+        }
+      ]
     },
     {
       "label": "Green Logistics",
-      "href": "#"
+      "href": "https://mahindralogistics.com/green-logistics/",
+      "children": [
+        {
+          "label": "Sustainable Warehousing Solutions",
+          "href": "https://mahindralogistics.com/green-logistics/sustainable-warehousing-solutions/"
+        },
+        {
+          "label": "Green Last Mile Delivery",
+          "href": "https://mahindralogistics.com/green-logistics/green-last-mile-delivery/"
+        }
+      ]
     },
     {
       "label": "Insights",
-      "href": "#"
+      "href": "https://mahindralogistics.com/stories/",
+      "children": [
+        {
+          "label": "Stories",
+          "href": "https://mahindralogistics.com/stories/"
+        },
+        {
+          "label": "Blogs",
+          "href": "https://mahindralogistics.com/blogs/"
+        }
+      ]
     }
   ],
   "footer": {
