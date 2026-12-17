@@ -118,7 +118,8 @@ export default function HeroCarousel({ slides = [], interval = 6000 }) {
         .hero {
           position: relative;
           overflow: hidden;
-          height: clamp(320px, 33.2vw, 900px);
+          /* Live: a 1920×713 slide (37.14vw) whose top 40px sits under the 45px header bar. */
+          height: clamp(320px, calc(37.14vw - 40px), 900px);
           background: #0b1736;
           color: #fff;
           font-family: "Georama", Arial, Helvetica, sans-serif;
@@ -149,7 +150,7 @@ export default function HeroCarousel({ slides = [], interval = 6000 }) {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center;
+          object-position: 50% 87.5%;
         }
 
         .inner {
@@ -198,24 +199,26 @@ export default function HeroCarousel({ slides = [], interval = 6000 }) {
           font-weight: 400;
           line-height: 1.3;
         }
+        /* Live: a 40px-tall square red button in DM Sans bold, 14px, 20px either side. */
         .btn {
           margin-top: clamp(16px, 2.1vw, 40px);
-          padding: 0.75em 1.25em;
+          padding: 0 1.25rem;
+          font-family: "DM Sans", "Georama", Arial, Helvetica, sans-serif;
+          font-stretch: normal;
           font-size: 0.875rem;
-          font-weight: 600;
-          line-height: 1;
+          font-weight: 700;
+          line-height: 2.5rem;
           color: #fff;
           text-decoration: none;
           text-shadow: none;
-          background: #d7262e;
-          border-radius: 2px;
+          background: #e8002f;
           transition: background 0.2s ease;
         }
         .slide.is-active .inner > .btn {
           transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s, background 0.2s ease;
         }
         .btn:hover {
-          background: #b81e25;
+          background: #c8022a;
         }
         .btn:focus-visible {
           outline: 2px solid #fff;

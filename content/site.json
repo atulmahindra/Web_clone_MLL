@@ -610,7 +610,7 @@
           "type": "feature",
           "image": "https://mahindralogistics.com/wp-content/uploads/2024/10/120X120.png",
           "imageAlt": "Mahindra Logistics icon",
-          "imageWidth": 130,
+          "imageWidth": 120,
           "imageSide": "left",
           "text": "Our new icon modernizes our visual identity, reflecting the dynamic and innovative spirit of being driven forward. Inspired by our ‘Igniting Success’ philosophy, the new brand identity reflects our dedication to accelerating progress for customers and the broader ecosystem, with a promise to exceed expectations and make a lasting impact. It is a visual story of our values, ambitions and a purposeful narrative that constantly reminds us of our purpose and drives us towards the impact we are here to make.",
           "linkLabel": "Read More",
@@ -620,7 +620,7 @@
           "type": "feature",
           "image": "https://mahindralogistics.com/wp-content/uploads/2024/10/Igniting-Success-1.png",
           "imageAlt": "Igniting Success",
-          "imageWidth": 200,
+          "imageWidth": 252,
           "imageSide": "right",
           "text": "We seamlessly integrate various tech-enabled logistics solutions for complex requirements. Our ‘Customer First’ approach helps us weave the strands of trust, transparency, safety, customisation and optimisation that ensures efficiency in all our operations. Our reach and scalability enable our customers to stay ahead of the competition. With these integrated offerings, we ensure that our customers achieve what they truly deserve – **Success**.",
           "linkLabel": "Read More",
@@ -1411,80 +1411,80 @@
           "type": "documents",
           "items": [
             {
-              "title": "Standalone Financial Statement 2024-26",
+              "title": "Standalone Financial Statement 2024-25",
               "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Standalone-Financial-Statement-2024-25.pdf"
             },
             {
-              "title": "Consolidated Financial Statement 2024-26",
-              "href": "logione.mlldev.com"
+              "title": "Consolidated Financial Statement 2024-25",
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Consolidated-Financial-Statement-2024-25.pdf"
             },
             {
               "title": "Annual Report 2023-2024",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Annual-Report-2023-2024.pdf"
             },
             {
               "title": "Annual Report 2022-2023",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Annual-Report-2022-2023.pdf"
             },
             {
               "title": "Annual Report 2024-2025",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Annual-Report-2024-2025.pdf"
             },
             {
               "title": "Tripartite Agreement between Company CDSL and RTA",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Tripartite-Agreement-between-Company-CDSL-and-RTA.pdf"
             },
             {
               "title": "Consent from Independent Chartered Accountant",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Consent-from-Independent-Chartered-Accountant.pdf"
             },
             {
               "title": "Tripartite Agreement between Company NSDL and RTA",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Tripartite-Agreement-between-Company-NSDL-and-RTA.pdf"
             },
             {
               "title": "Memorandum of Association",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Memorandum-of-Association.pdf"
             },
             {
               "title": "Certificate of Incorporation",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Certificate-of-Incorporation.pdf"
             },
             {
               "title": "Certificate of Commencement of Business",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Certificate-of-Commencement-of-Business.pdf"
             },
             {
               "title": "Articles of Association",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Articles-of-Association-1.pdf"
             },
             {
               "title": "Agreement Monitoring Agency",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Agreement-Monitoring-Agency.pdf"
             },
             {
               "title": "Agreement Banker to the Issue",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Agreement-Banker-to-the-Issue.pdf"
             },
             {
               "title": "Agreement RTA",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2025/07/Agreement-RTA.pdf"
             },
             {
               "title": "Monitoring Agency Report_Q2FY2026",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2026/01/Monitoring-Agency-Report_Q2FY2026.pdf"
             },
             {
               "title": "SE Intimation - Monitoring Agency Report for the quarter ended 31 December 2025",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2026/01/Intimation-of-Submission-of-Monitoring-Agency-Report-SD.pdf"
             },
             {
               "title": "Monitoring Agency Report_Q1FY2027",
-              "href": "#"
+              "href": "https://mahindralogistics.com/wp-content/uploads/2026/07/Mahindra-Logistics-Limited-Monitoring-Agency-Report-Q1FY27.pdf"
             },
             {
-              "title": "sadfasdf sdf",
-              "href": "#"
+              "title": "Monitoring Agency Report Q2FY27",
+              "href": "https://mahindralogistics.com/wp-content/uploads/2026/10/Monitoring-Agency-Report-Q2FY27.pdf"
             }
           ]
         }
@@ -1514,14 +1514,14 @@
       "blocks": [
         {
           "type": "heading",
-          "text": "Our new Brand Story",
-          "level": 2,
+          "text": "Our Brand Story",
+          "level": 3,
           "align": "center"
         },
         {
           "type": "image",
           "src": "/mahindra-favicon.png",
-          "height": 80
+          "height": 63
         },
         {
           "type": "paragraph",
@@ -1529,13 +1529,13 @@
         },
         {
           "type": "paragraph",
-          "text": "The forward-moving arrow integrated into our logo reinforces our vision of progressive growth and transformative journeys. It symbolizes the ongoing value we create for our customers, partners, and stakeholders, driving us toward new heights. Inspired by our ‘Igniting Success’ philosophy, the new brand identity reflects our dedication to accelerating progress for customers and the broader ecosystem, with a promise to exceed expectations and make a lasting impact. It is a visual story of our values, ambitions and a purposeful narrative that constantly reminds us of our purpose and drives us towards the impact we are here to make. safasfasf"
+          "text": "The forward-moving arrow integrated into our logo reinforces our vision of progressive growth and transformative journeys. It symbolizes the ongoing value we create for our customers, partners, and stakeholders, driving us toward new heights. Inspired by our ‘Igniting Success’ philosophy, the new brand identity reflects our dedication to accelerating progress for customers and the broader ecosystem, with a promise to exceed expectations and make a lasting impact. It is a visual story of our values, ambitions and a purposeful narrative that constantly reminds us of our purpose and drives us towards the impact we are here to make."
         },
         {
-          "type": "heading",
-          "text": "Igniting Success",
-          "level": 2,
-          "align": "center"
+          "type": "image",
+          "src": "https://mahindralogistics.com/wp-content/uploads/2024/10/Igniting-Success-1.png",
+          "height": 31,
+          "alt": "Igniting Success"
         },
         {
           "type": "paragraph",
@@ -1543,12 +1543,12 @@
         },
         {
           "type": "paragraph",
-          "text": "But that is where we make things look simple. We have seamlessly integrated tech-enabled logistics solutions for complex requirements. Our ‘Customer First’ approach has helped us weave the strands of trust, transparency, safety, customisation, and optimisation that ensures efficiency in all our operations. Our reach and scalability enable our customers to stay ahead of the competition. With these integrated offerings, we ensure that our customers achieve what they truly deserve – Success."
+          "text": "But that is where we make things look simple. We have seamlessly integrated tech-enabled logistics solutions for complex requirements. Our ‘Customer First’ approach has helped us weave the strands of trust, transparency, safety, customisation, and optimisation that ensures efficiency in all our operations. Our reach and scalability enable our customers to stay ahead of the competition. With these integrated offerings, we ensure that our customers achieve what they truly deserve – **Success**."
         },
         {
           "type": "heading",
           "text": "We believe in growing along with the communities we work with:",
-          "level": 3,
+          "level": 4,
           "align": "center"
         },
         {
@@ -1556,19 +1556,23 @@
           "items": [
             {
               "title": "Employees",
-              "text": "The success of a company lies in the success of its employees. We focus on driving success by helping our employees to develop their skills better, which in turn improves customer experience and also provides a platform for the employee to succeed."
+              "text": "The success of a company lies in the success of its employees. We focus on driving success by helping our employees to develop their skills better, which in turn improves customer experience and also provides a platform for the employee to succeed.",
+              "icon": "https://mahindralogistics.com/wp-content/uploads/2023/02/brand-story-icon2.png"
             },
             {
               "title": "Customers",
-              "text": "Success is subjective and especially when it comes to our customers, success simply means the happiness of a customer. To drive that, we ensure that our customer has complete control over the supply chains and a seamless experience with us."
+              "text": "Success is subjective and especially when it comes to our customers, success simply means the happiness of a customer. To drive that, we ensure that our customer has complete control over the supply chains and a seamless experience with us.",
+              "icon": "https://mahindralogistics.com/wp-content/uploads/2023/02/brand-story-icon1.png"
             },
             {
               "title": "Business Associates",
-              "text": "'Cheerleading' and 'collective growth' - these two words aptly define our approach towards our business associates. We always keep a window open on how we can grow with our business associates."
+              "text": "'Cheerleading' and 'collective growth' - these two words aptly define our approach towards our business associates. We always keep a window open on how we can grow with our business associates.",
+              "icon": "https://mahindralogistics.com/wp-content/uploads/2023/02/brand-story-icon3.png"
             },
             {
               "title": "Investors",
-              "text": "Igniting success begins with initiating conversations with our investors, sharing regular updates and discussing how to deliver continuous financial growth for them."
+              "text": "Igniting success begins with initiating conversations with our investors, sharing regular updates and discussing how to deliver continuous financial growth for them.",
+              "icon": "https://mahindralogistics.com/wp-content/uploads/2023/02/brand-story-icon4.png"
             }
           ]
         }
@@ -1599,7 +1603,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "We are proud to be part of the $25 billion Mahindra Group, which has presence in 100+ countries and a skilled workforce of 3,24,000+ people. The Mahindra Group operates in 20+ key industries, providing insightful and ingenious solutions that are global in their ramifications. Bound by the Group’s philosophy, ‘Together we Rise’, the Group’s values inspire us, its vision invigorates us, and its commitment to sustainability drives us to grow and operate in an environmentally and socially responsible manner."
+          "text": "We are proud to be part of the $25 billion Mahindra Group, which has presence in 100+ countries and a skilled workforce of 3,24,000+ people. The Mahindra Group operates in 20+ key industries, providing insightful and ingenious solutions that are global in their ramifications. Bound by the Group’s philosophy, ‘Together we Rise’, the Group’s values inspire us, its vision invigorates us, and its commitment to sustainability drives us to grow and operate in an environmentally and socially responsible manner.",
+          "gap": 50
         },
         {
           "type": "textBlock",
@@ -1608,7 +1613,8 @@
           "align": "left",
           "lined": false,
           "stacked": false,
-          "text": "The success of a company is recognized by its values, purpose and vision. Success is only possible when it is driven with the purpose to create a change, something that will positively impact the well being of not only the company itself but also the end consumers. And when the community and the company work on building a sustainable, result-driven front, it RISES.\nRising to every challenge, we, a part of the Mahindra Group are focused on **Igniting Success** by delivering excellence.\nThe Mahindra Group is known to lead by example. With its founding ideologies based on rich values and vision, this federation of companies is the driving force behind ground-breaking innovations and a positive outlook, creating a future-centric, sustainable environment on which success structures its rise."
+          "text": "The success of a company is recognized by its values, purpose and vision. Success is only possible when it is driven with the purpose to create a change, something that will positively impact the well being of not only the company itself but also the end consumers. And when the community and the company work on building a sustainable, result-driven front, it RISES.\nRising to every challenge, we, a part of the Mahindra Group are focused on **Igniting Success** by delivering excellence.\nThe Mahindra Group is known to lead by example. With its founding ideologies based on rich values and vision, this federation of companies is the driving force behind ground-breaking innovations and a positive outlook, creating a future-centric, sustainable environment on which success structures its rise.",
+          "gap": 6
         },
         {
           "type": "gallery",
@@ -1655,12 +1661,13 @@
       "blocks": [
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Seino MLL Logistics Private Limited",
+          "accent": "Seino MLL Logistics Private Limited",
+          "heading": "",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Seino Holdings Co., Ltd. is a prominent Japanese logistics company with a legacy spanning over nine decades. Founded in 1930 and headquartered in Ogaki City, Gifu, Japan, Seino has grown into a powerhouse with 88 group companies and a workforce of over 31,000 employees. The company operates across 760 locations nationwide and generates total sales of approximately 6,420.8 billion yen.\nWith a 34% stake in Hankyu Hanshin Express, the 4th largest forwarder in Japan and strategic joint ventures in Japan, Indonesia, and Thailand, Seino’s expansive network is built to serve both domestic and international logistics needs. Additionally, it holds a Toyota Motors dealership in Gifu and Shiga, reinforcing its strong presence in the automotive ecosystem.\nFounded in 1945, the Mahindra Group is one of the largest and most admired multinational federations of companies with 260,000 employees across over 100 countries. It enjoys market leadership in farm equipment, utility vehicles, information technology, and financial services in India and is the world’s largest tractor company by volume. The Mahindra Group has a clear focus on leading ESG globally, enabling rural prosperity and enhancing urban living, with a goal to drive positive change in the lives of communities and stakeholders to enable them to Rise.\nAs part of Mahindra Group, Mahindra Logistics Limited (MLL) is a leading integrated logistics and mobility solutions provider in India. It serves 400+ corporate customers across various industries such as Automobile, Engineering, Consumer Goods, and E-commerce. The company provides customized and technology-enabled solutions that span the entire supply chain and people mobility services, helping businesses become more agile, efficient, and future-ready.\nSeino MLL Logistics Pvt Ltd is our strategic joint venture with Seino Holding Co. Ltd, a prominent Japanese logistics firm. This joint venture blends our extensive expertise in India’s 3PL landscape with Seino’s strong global connections, particularly with Japanese automotive customers and their Indian subsidiaries. Together, we aim to revolutionize logistics by delivering seamless, efficient, and reliable solutions across the automotive and select non-automotive sectors. We are committed to redefining logistics excellence, empowering customers with cutting-edge solutions, and strengthening India-Japan business synergies.\n\nOur comprehensive capabilities include auto outbound logistics, in-plant logistics, multi-modal transportation, warehousing, linefeed operations, yard management, aftermarket logistics, and return logistics. As one of the leading automotive logistics companies in India, we cater to the entire spectrum of the automotive industry, including 2-wheelers, 4-wheelers, heavy vehicles, farm equipment, and auto components. With a strong presence across the country, we’re committed to redefining auto logistics transport and warehousing by making operations smoother, smarter, and more reliable."
+          "text": "Seino Holdings Co., Ltd. is a prominent Japanese logistics company with a legacy spanning over nine decades. Founded in 1930 and headquartered in Ogaki City, Gifu, Japan, Seino has grown into a powerhouse with 88 group companies and a workforce of over 31,000 employees. The company operates across 760 locations nationwide and generates total sales of approximately 6,420.8 billion yen.\nWith a 34% stake in Hankyu Hanshin Express, the 4th largest forwarder in Japan and strategic joint ventures in Japan, Indonesia, and Thailand, Seino’s expansive network is built to serve both domestic and international logistics needs. Additionally, it holds a Toyota Motors dealership in Gifu and Shiga, reinforcing its strong presence in the automotive ecosystem.\nFounded in 1945, the Mahindra Group is one of the largest and most admired multinational federations of companies with 260,000 employees across over 100 countries. It enjoys market leadership in farm equipment, utility vehicles, information technology, and financial services in India and is the world’s largest tractor company by volume. The Mahindra Group has a clear focus on leading ESG globally, enabling rural prosperity and enhancing urban living, with a goal to drive positive change in the lives of communities and stakeholders to enable them to Rise.\nAs part of Mahindra Group, Mahindra Logistics Limited (MLL) is a leading integrated logistics and mobility solutions provider in India. It serves 400+ corporate customers across various industries such as Automobile, Engineering, Consumer Goods, and E-commerce. The company provides customized and technology-enabled solutions that span the entire supply chain and people mobility services, helping businesses become more agile, efficient, and future-ready.\nSeino MLL Logistics Pvt Ltd is our strategic joint venture with Seino Holding Co. Ltd, a prominent Japanese logistics firm. This joint venture blends our extensive expertise in India’s 3PL landscape with Seino’s strong global connections, particularly with Japanese automotive customers and their Indian subsidiaries. Together, we aim to revolutionize logistics by delivering seamless, efficient, and reliable solutions across the automotive and select non-automotive sectors. We are committed to redefining logistics excellence, empowering customers with cutting-edge solutions, and strengthening India-Japan business synergies.\n\nOur comprehensive capabilities include auto outbound logistics, in-plant logistics, multi-modal transportation, warehousing, linefeed operations, yard management, aftermarket logistics, and return logistics. As one of the leading automotive logistics companies in India, we cater to the entire spectrum of the automotive industry, including 2-wheelers, 4-wheelers, heavy vehicles, farm equipment, and auto components. With a strong presence across the country, we’re committed to redefining auto logistics transport and warehousing by making operations smoother, smarter, and more reliable.",
+          "gap": 30
         },
         {
           "type": "serviceTabs",
@@ -1804,16 +1811,34 @@
               "value": "9000+ Kg",
               "label": "Plastic Waste Collected"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 1.25,
+            "cols": [
+              24.38,
+              24.38,
+              24.38,
+              24.38
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 24,
+          "labelLineHeight": 19.6,
+          "labelGap": 6,
+          "padTop": 20,
+          "padBottom": 30,
+          "valueColor": "#137000"
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Sustainability at Mahindra Logistics: Our Journey to Carbon Neutrality by 2040",
+          "accent": "Sustainability at Mahindra Logistics:",
+          "heading": "Our Journey to Carbon Neutrality by 2040",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "As a responsible organisation, we recognise the importance of reducing our carbon footprint and the growing urgency to operate our transportation, warehousing, and people mobility operations in a carbon-neutral way. We endeavour to become carbon neutral by 2040.\nOur sustainability strategy is anchored on three core pillars: decarbonising supply chain, expanding green infrastructure, and pioneering circularity in operations. We are amongst the few companies in the Indian logistics sector to get validation from Science Based Targets Initiative (SBTi) for our target to reduce carbon emissions."
+          "text": "As a responsible organisation, we recognise the importance of reducing our carbon footprint and the growing urgency to operate our transportation, warehousing, and people mobility operations in a carbon-neutral way. We endeavour to become carbon neutral by 2040.\nOur sustainability strategy is anchored on three core pillars: decarbonising supply chain, expanding green infrastructure, and pioneering circularity in operations. We are amongst the few companies in the Indian logistics sector to get validation from Science Based Targets Initiative (SBTi) for our target to reduce carbon emissions.",
+          "accentColor": "#137000"
         },
         {
           "type": "gallery",
@@ -1837,18 +1862,20 @@
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "SBTi Targets",
+          "accent": "SBTi",
+          "heading": "Targets",
           "align": "center",
           "lined": false,
           "stacked": false,
           "text": "We have committed to the following SBTi targets for 2033, considering 2018 as the baseline year:\n\n- **Scope 1 and 2:** Reduce Scope 1 and 2 GHG emissions by 88% per employee\n\n- **Scope 3:** Reduce Scope 3 GHG emissions by 69% per million kilometres by the year 2033 from a 2018 base year",
-          "background": "https://mahindralogistics.com/wp-content/uploads/2023/02/bg4.jpg"
+          "background": "https://mahindralogistics.com/wp-content/uploads/2023/02/bg4.jpg",
+          "accentColor": "#137000",
+          "gap": 25
         },
         {
           "type": "serviceTabs",
-          "accent": "",
-          "heading": "Our Sustainability Pillars",
+          "accent": "Our",
+          "heading": "Sustainability Pillars",
           "lined": true,
           "active": 0,
           "tabs": [
@@ -1873,7 +1900,8 @@
               "heading": "Advancing The Ecosystem",
               "text": "We are enabling an equitable transition through driver upskilling and women skilling initiatives, promoting sustainable supply chains across the industry, and collaborating with stakeholders to build the EV ecosystem and accelerate electrification."
             }
-          ]
+          ],
+          "accentColor": "#137000"
         }
       ]
     },
@@ -1897,8 +1925,8 @@
       "blocks": [
         {
           "type": "profiles",
-          "accent": "",
-          "heading": "Leadership Team at Mahindra Logistics",
+          "accent": "at Mahindra Logistics",
+          "heading": "Leadership Team",
           "lined": true,
           "columns": 3,
           "items": [
@@ -1998,7 +2026,8 @@
               "role": "Company Secretary & Compliance Officer",
               "href": "https://mahindralogistics.com/jignesh-parikh/"
             }
-          ]
+          ],
+          "accentLast": true
         }
       ]
     },
@@ -2032,58 +2061,79 @@
               "value": "₹8.2 Crores",
               "label": "PROFIT AFTER TAX"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 19.08,
+            "cols": [
+              30.92,
+              30.92
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 24,
+          "labelLineHeight": 19.6,
+          "labelGap": 6,
+          "padTop": 20,
+          "padBottom": 55
         },
         {
-          "type": "iconGrid",
+          "type": "hoverCarousel",
           "accent": "A comprehensive",
           "heading": "outlook",
           "lined": true,
-          "columns": 4,
+          "linkLabel": "Read More",
           "items": [
             {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/outlook-img1.jpg",
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/outlook-icon1-q4gkvnw9xi1e4tir25b9ki9idvkf75ilarsq8phruk.png",
               "label": "Policies",
               "href": "https://mahindralogistics.com/policies/"
             },
             {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2025/07/Issue-2025.jpg",
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/outlook-icon6-q4gkvxantue9cx53j9dj9fw4bqa3c4jwo2bl1h3u4c.png",
-              "label": "Rights Issue 2025",
+              "label": "Rights\nIssue 2025",
               "href": "/rights-issue-2025"
             },
             {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/05/Financial-Result-thumb.jpg",
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/outlook-icon2-q4gkvpryb63ys1g0r64iphsfknb5mjq1z13p79ezi4.png",
               "label": "Financial Results",
               "href": "https://mahindralogistics.com/financial-results/credit-ratings/"
             },
             {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/outlook-img3.jpg",
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/outlook-icon3-q4gkvrnmou6jf9dag6xruhbcrf1w1xxinaeo5tc75o.png",
               "label": "Investors Interaction",
               "href": "https://mahindralogistics.com/investor-interaction/schedule-invites-pre-post/"
             },
             {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/04/outlook-img4.jpg",
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/outlook-icon4-q4gkvtjb2i942hak57r0zgu9y6smhc4zbjpn4d9et8.png",
-              "label": "Disclosures under SEBI Regulation 46(2)",
+              "label": "Disclosures under\nSEBI Regulation 46(2)",
               "href": "https://mahindralogistics.com/disclosures-under-sebi-regulation/disclosures-under-sebi-regulation-462/"
             },
             {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/05/Corporate-announcement-thumb.jpg",
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/outlook-icon5-q4gkvvezg6bopp7tu8ka4gd74yjcwqcfzt0m2x6mgs.png",
-              "label": "Corporate Annoucement",
+              "label": "Corporate\nAnnouncement",
               "href": "https://mahindralogistics.com/corporate-announcement/announcements/"
             },
             {
+              "image": "https://mahindralogistics.com/wp-content/uploads/2023/05/Share-holder-Info-thumb.jpg",
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/outlook-icon6-q4gkvxantue9cx53j9dj9fw4bqa3c4jwo2bl1h3u4c.png",
-              "label": "Shareholders Information",
+              "label": "Shareholders\nInformation",
               "href": "https://mahindralogistics.com/shareholder-information/investor-contacts/"
             }
           ]
         },
         {
           "type": "ctaBanner",
-          "accent": "ESG",
+          "accent": "ESG ",
           "heading": "Impact Book 2024-25",
           "lined": true,
-          "title": "We believe in creating a Better Today for a Brighter Tomorrow",
+          "title": "We believe in creating a Better Today\nfor a Brighter Tomorrow",
           "text": "",
           "buttonLabel": "Download Now",
           "buttonHref": "https://mahindralogistics.com/wp-content/uploads/2025/10/ESG-Impact-Book-25.pdf",
@@ -2097,28 +2147,28 @@
           "items": [
             {
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/contact-icon1-q3zd4ouhqo8qxjahgjea3t4v92d3m890i1l6ndemic.png",
-              "title": "For Institutional Investors Query",
+              "title": "For Institutional\nInvestors Query",
               "email": "cfo.mll@mahindralogistics.com",
               "buttonLabel": "",
               "buttonHref": ""
             },
             {
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/contact-icon2-q3zd4qq64cbbkr7r5k7j8snsfu3u1mgh6aw5lxbu5w.png",
-              "title": "For Retail Investors Query",
+              "title": "For Retail\nInvestors Query",
               "email": "cs.mll@mahindralogistics.com",
               "buttonLabel": "",
               "buttonHref": ""
             },
             {
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/contact-icon3-q3zd4slui0dw7z50ul0sds6pmlukh0nxuk74kh91tg.png",
-              "title": "For Online Dispute Resolution Portal",
+              "title": "For Online Dispute\nResolution Portal",
               "email": "",
               "buttonLabel": "Click Here",
               "buttonHref": "https://smartodr.in/login"
             },
             {
               "icon": "https://mahindralogistics.com/wp-content/uploads/elementor/thumbs/contact-icon3-q3zd4slui0dw7z50ul0sds6pmlukh0nxuk74kh91tg.png",
-              "title": "For More Query",
+              "title": "For More\nQuery",
               "email": "",
               "buttonLabel": "Click Here",
               "buttonHref": "https://mahindralogistics.com/contact-us/"
@@ -2165,7 +2215,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -2174,7 +2240,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -2373,7 +2440,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -2382,7 +2465,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -2534,7 +2618,8 @@
           "align": "center",
           "lined": false,
           "stacked": true,
-          "text": "ProTrucking by Mahindra Logistics is engineered to power long-haul transportation in India. Our ProTrucking solution is designed to deliver superior efficiency and strategic control through a dedicated fleet model of premium and fuel-efficient long-haul trucks, ensuring goods reach their destination faster, safer, and on time.\nBuilt on a high-utilization network, ProTrucking leverages strategic lane planning and multi-point connectivity to maximize asset efficiency and reduce transit time. Unlike traditional transportation model, ProTrucking provides structured and compliant operations through a fully MLL-owned fleet that ensures greater control, reliability, and consistent uptime.\nWhether you’re moving multiple product lines or operating a pan-India supply chain, ProTrucking is the trusted truck transportation service across industries like e-commerce, FMCG, pharma, and consumer durables. It’s not just about moving freight—it’s about accelerating your business success, one strategic mile at a time.\nLeveraging state-of-the-art technology, ProTrucking ensures businesses have complete control over their transportation and distribution networks with real-time, end-to-end visibility. Our advanced tracking management system provides accurate ETA updates and detailed monitoring of consignments at every stage of the journey. This technological edge allows businesses to make informed decisions, optimizing their transportation and distribution networks for timely and efficient delivery of products across India."
+          "text": "ProTrucking by Mahindra Logistics is engineered to power long-haul transportation in India. Our ProTrucking solution is designed to deliver superior efficiency and strategic control through a dedicated fleet model of premium and fuel-efficient long-haul trucks, ensuring goods reach their destination faster, safer, and on time.\nBuilt on a high-utilization network, ProTrucking leverages strategic lane planning and multi-point connectivity to maximize asset efficiency and reduce transit time. Unlike traditional transportation model, ProTrucking provides structured and compliant operations through a fully MLL-owned fleet that ensures greater control, reliability, and consistent uptime.\nWhether you’re moving multiple product lines or operating a pan-India supply chain, ProTrucking is the trusted truck transportation service across industries like e-commerce, FMCG, pharma, and consumer durables. It’s not just about moving freight—it’s about accelerating your business success, one strategic mile at a time.\nLeveraging state-of-the-art technology, ProTrucking ensures businesses have complete control over their transportation and distribution networks with real-time, end-to-end visibility. Our advanced tracking management system provides accurate ETA updates and detailed monitoring of consignments at every stage of the journey. This technological edge allows businesses to make informed decisions, optimizing their transportation and distribution networks for timely and efficient delivery of products across India.",
+          "gap": 17
         },
         {
           "type": "iconCards",
@@ -2606,7 +2691,9 @@
               "icon": "https://mahindralogistics.com/wp-content/uploads/2024/09/OTP-Based-Locking.svg",
               "label": "Fleet Management Software"
             }
-          ]
+          ],
+          "padTop": 45,
+          "padBottom": 45
         },
         {
           "type": "contactForm",
@@ -2659,7 +2746,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -2668,7 +2771,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -2833,7 +2937,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -2842,7 +2962,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -3007,7 +3128,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -3016,7 +3153,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -3181,7 +3319,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -3190,7 +3344,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -3355,7 +3510,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -3364,7 +3535,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -3529,7 +3701,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -3538,7 +3726,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -3703,7 +3892,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -3712,7 +3917,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -3877,7 +4083,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -3886,7 +4108,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -4051,7 +4274,23 @@
               "value": "4.4+ million",
               "label": "sq. ft Sustainable Warehouses"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 5.65,
+            "cols": [
+              23.71,
+              21.94,
+              21.44,
+              25.99
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 30,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -4060,7 +4299,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success."
+          "text": "Our overarching goal is to optimise the journey of all inputs and finished products, ensuring that the entire supply chain process is efficient, reliable, and customer-centric. We strive to provide a seamless experience for our customers, from the origin of goods to the final delivery to the end customer, with the ultimate aim of enhancing customer satisfaction. We constantly seek ways to streamline processes, eliminate inefficiencies, and reduce TAT at every stage of the supply chain. This includes efficient handling, storage and delivery of goods, utilising cutting-edge technologies. By prioritising efficiency, reliability, and customer satisfaction, we aim to become a trusted partner for our customers, delivering value-added services and solutions that ignite success.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -4217,7 +4457,22 @@
               "value": "10000+ TEUs",
               "label": ""
             }
-          ]
+          ],
+          "layout": {
+            "offset": 0,
+            "cols": [
+              33.33,
+              33.33,
+              33.33
+            ],
+            "wide": true
+          },
+          "align": "center",
+          "valueSize": 30,
+          "labelLineHeight": 20,
+          "labelGap": 3,
+          "padTop": 20,
+          "padBottom": 73
         },
         {
           "type": "textBlock",
@@ -4226,7 +4481,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "We offer integrated freight forwarding solutions through **Lords Freight India Private Limited (Lords),** a 99.05% owned subsidiary of Mahindra Logistics Limited. With end-to-end air freight services and ocean freight solutions for imports and exports, we help businesses manage the movement of cargo across international markets efficiently and reliably.\nOur comprehensive freight forwarding capabilities span air cargo services, charter service, sea freight, customs clearance and compliance, international e-commerce, project cargo (Odd Dimensional Cargo) and landside logistics. By bringing these capabilities together, we manage consignments across different stages of the international supply chain, providing businesses with greater coordination, visibility and control over their cargo movements.\nWith operations across 50+ global freight forwarding lanes and access to 100+ global network partners, we support cargo movement across key international trade routes. Our extensive network of agents provides the flexibility to identify the right partners and routing options based on shipment requirements.\nAs a member of the WCA, WPA and JC Trans networks, Lords has access to a strong international network of freight forwarding partners. Dedicated teams at partner locations support India-linked trade, enabling seamless shipment execution, proactive communication and coordination across origin, transit and destination.\nWhether businesses require scheduled air freight services, specialised air cargo services, a charter service, dependable ocean freight solutions or project cargo (ODC) movements, our global network and freight forwarding expertise help connect their supply chains to markets around the world.\nNote: General Terms & Conditions for [Customers](https://mahindralogistics.com/wp-content/uploads/2026/09/General-Terms-and-Conditions-of-Transport.pdf) and [Business Associates](https://mahindralogistics.com/wp-content/uploads/2026/09/Vendor-Supplier-General-Terms-and-Conditions.pdf)"
+          "text": "We offer integrated freight forwarding solutions through **Lords Freight India Private Limited (Lords),** a 99.05% owned subsidiary of Mahindra Logistics Limited. With end-to-end air freight services and ocean freight solutions for imports and exports, we help businesses manage the movement of cargo across international markets efficiently and reliably.\nOur comprehensive freight forwarding capabilities span air cargo services, charter service, sea freight, customs clearance and compliance, international e-commerce, project cargo (Odd Dimensional Cargo) and landside logistics. By bringing these capabilities together, we manage consignments across different stages of the international supply chain, providing businesses with greater coordination, visibility and control over their cargo movements.\nWith operations across 50+ global freight forwarding lanes and access to 100+ global network partners, we support cargo movement across key international trade routes. Our extensive network of agents provides the flexibility to identify the right partners and routing options based on shipment requirements.\nAs a member of the WCA, WPA and JC Trans networks, Lords has access to a strong international network of freight forwarding partners. Dedicated teams at partner locations support India-linked trade, enabling seamless shipment execution, proactive communication and coordination across origin, transit and destination.\nWhether businesses require scheduled air freight services, specialised air cargo services, a charter service, dependable ocean freight solutions or project cargo (ODC) movements, our global network and freight forwarding expertise help connect their supply chains to markets around the world.\nNote: General Terms & Conditions for [Customers](https://mahindralogistics.com/wp-content/uploads/2026/09/General-Terms-and-Conditions-of-Transport.pdf) and [Business Associates](https://mahindralogistics.com/wp-content/uploads/2026/09/Vendor-Supplier-General-Terms-and-Conditions.pdf)",
+          "size": "xs"
         },
         {
           "type": "cardSlider",
@@ -4320,8 +4576,8 @@
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Global Presence & Network",
+          "accent": "Global Presence & Network",
+          "heading": "",
           "align": "center",
           "lined": false,
           "stacked": false,
@@ -4374,8 +4630,8 @@
         },
         {
           "type": "iconCards",
-          "accent": "",
-          "heading": "Specialist Air Freight Solutions",
+          "accent": "Specialist Air Freight Solutions",
+          "heading": "",
           "lined": false,
           "intro": "",
           "columns": 2,
@@ -4405,8 +4661,8 @@
         },
         {
           "type": "iconGrid",
-          "accent": "",
-          "heading": "Serving Diverse Industries",
+          "accent": "Serving Diverse Industries",
+          "heading": "",
           "lined": false,
           "title": "",
           "intro": "",
@@ -4445,8 +4701,8 @@
         },
         {
           "type": "iconGrid",
-          "accent": "",
-          "heading": "Technology Enabled Operations",
+          "accent": "Technology Enabled Operations",
+          "heading": "",
           "lined": false,
           "title": "",
           "intro": "",
@@ -4521,8 +4777,8 @@
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Global Presence & Network",
+          "accent": "Global Presence & Network",
+          "heading": "",
           "align": "center",
           "lined": false,
           "stacked": false,
@@ -4605,8 +4861,8 @@
         },
         {
           "type": "iconGrid",
-          "accent": "",
-          "heading": "Serving Diverse Industries",
+          "accent": "Serving Diverse Industries",
+          "heading": "",
           "lined": false,
           "title": "",
           "intro": "",
@@ -4641,12 +4897,14 @@
               "icon": "https://mahindralogistics.com/wp-content/uploads/2025/06/FMCG.svg",
               "label": "White Goods"
             }
-          ]
+          ],
+          "padTop": 20,
+          "padBottom": 26
         },
         {
           "type": "iconGrid",
-          "accent": "",
-          "heading": "Technology Enabled Operations",
+          "accent": "Technology Enabled Operations",
+          "heading": "",
           "lined": false,
           "title": "",
           "intro": "",
@@ -4677,7 +4935,9 @@
               "icon": "https://mahindralogistics.com/wp-content/uploads/2025/06/Shipment-Consol-Tracking.svg",
               "label": "Shipment & Consol Tracking"
             }
-          ]
+          ],
+          "padTop": 35,
+          "padBottom": 45
         },
         {
           "type": "contactForm",
@@ -4721,8 +4981,8 @@
         },
         {
           "type": "iconGrid",
-          "accent": "",
-          "heading": "Our Core Expertise",
+          "accent": "Our Core Expertise",
+          "heading": "",
           "lined": false,
           "title": "",
           "intro": "",
@@ -4753,8 +5013,8 @@
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Our Global Key Trade Lanes",
+          "accent": "Our Global Key Trade Lanes",
+          "heading": "",
           "align": "center",
           "lined": false,
           "stacked": false,
@@ -4800,8 +5060,8 @@
         },
         {
           "type": "iconGrid",
-          "accent": "",
-          "heading": "Industries We Serve",
+          "accent": "Industries We Serve",
+          "heading": "",
           "lined": false,
           "title": "",
           "intro": "",
@@ -4885,7 +5145,23 @@
               "value": "1100+",
               "label": "Line Haul & Mid Mile Trucks"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 11.08,
+            "cols": [
+              17.75,
+              23,
+              19.92,
+              27
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 19.6,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
@@ -4894,7 +5170,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Over the years, we have been transforming the express logistics space through innovation, problem-solving, and continuous collaboration with our partners and customers, making logistics faster and safer. Our state-of-the-art operations processes are supported by our tech-first approach and a strong sense of customer centricity.\n\nToday, we are providing the fastest, safest, and most reliable express deliveries to over 19,000 pin codes covering the length and breadth of the country, with 16 strategic hubs connected to 260+ terminals, while collaborating with over 400 business partners across regions."
+          "text": "Over the years, we have been transforming the express logistics space through innovation, problem-solving, and continuous collaboration with our partners and customers, making logistics faster and safer. Our state-of-the-art operations processes are supported by our tech-first approach and a strong sense of customer centricity.\n\nToday, we are providing the fastest, safest, and most reliable express deliveries to over 19,000 pin codes covering the length and breadth of the country, with 16 strategic hubs connected to 260+ terminals, while collaborating with over 400 business partners across regions.",
+          "size": "xs"
         },
         {
           "type": "iconGrid",
@@ -5054,7 +5331,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "We provide dependable B2B surface express solutions including part truck load services, designed to ignite success for your business. With optimised turnaround times, express delivery, and technology-driven operations, we ensure your shipments move with unmatched speed, security, and reliability.\nBacked by Pan-India distribution across 19,000+ pin codes, we serve diverse industries with seamless surface logistics that combine nationwide reach with best-in-class technology to deliver efficiency, visibility, and dependability at every step."
+          "text": "We provide dependable B2B surface express solutions including part truck load services, designed to ignite success for your business. With optimised turnaround times, express delivery, and technology-driven operations, we ensure your shipments move with unmatched speed, security, and reliability.\nBacked by Pan-India distribution across 19,000+ pin codes, we serve diverse industries with seamless surface logistics that combine nationwide reach with best-in-class technology to deliver efficiency, visibility, and dependability at every step.",
+          "gap": 23
         },
         {
           "type": "gallery",
@@ -5099,8 +5377,8 @@
         },
         {
           "type": "iconGrid",
-          "accent": "",
-          "heading": "Technology Enabled Operations",
+          "accent": "Technology Enabled Operations",
+          "heading": "",
           "lined": false,
           "title": "",
           "intro": "",
@@ -5135,8 +5413,8 @@
         },
         {
           "type": "iconGrid",
-          "accent": "",
-          "heading": "Industries We Serve",
+          "accent": "Industries We Serve",
+          "heading": "",
           "lined": true,
           "title": "",
           "intro": "",
@@ -5267,8 +5545,8 @@
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Our Strategic Regional Network",
+          "accent": "Our Strategic Regional Network",
+          "heading": "",
           "align": "center",
           "lined": false,
           "stacked": false,
@@ -5282,9 +5560,10 @@
               "image": "https://mahindralogistics.com/wp-content/uploads/2025/06/RD-Map-scaled.jpg",
               "imageAlt": "",
               "title": "",
-              "text": "We ensure extensive coverage through a well-connected regional presence:\n- South: Andhra Pradesh, Karnataka, Tamil Nadu, Telangana\n- North: Haryana, Delhi, Uttar Pradesh\n- West: Gujarat, Maharashtra\n- East: West Bengal, Northeast"
+              "text": "We ensure extensive coverage through a well-connected regional presence:\n\n- South: Andhra Pradesh, Karnataka, Tamil Nadu, Telangana\n- North: Haryana, Delhi, Uttar Pradesh\n- West: Gujarat, Maharashtra\n- East: West Bengal, Northeast"
             }
-          ]
+          ],
+          "plain": true
         },
         {
           "type": "iconCards",
@@ -5314,8 +5593,8 @@
         },
         {
           "type": "iconCards",
-          "accent": "",
-          "heading": "Technology Enabled Distribution Services",
+          "accent": "Technology Enabled Distribution Services",
+          "heading": "",
           "lined": false,
           "intro": "",
           "columns": 2,
@@ -5386,7 +5665,22 @@
               "value": "4000+",
               "label": "Pin Codes Served"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 16.25,
+            "cols": [
+              27.5,
+              27.5,
+              27.5
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 24,
+          "labelLineHeight": 30,
+          "labelGap": 6,
+          "padTop": 20,
+          "padBottom": 30
         },
         {
           "type": "textBlock",
@@ -5395,7 +5689,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Our comprehensive last mile delivery network enables us to deliver our customers’ products to even the most remote locations, providing a seamless and convenient shopping experience for their customers. We were among the first in India to enter the EV cargo space, and we continue to lead the way in sustainable and environmentally friendly logistics solutions. Our EV cargo vehicles are designed to provide a range of benefits, including reduced carbon emissions, lower operating costs, and improved safety and efficiency. We continue to invest in innovative technologies and processes to ensure that our last mile delivery network remains at the forefront of the industry."
+          "text": "Our comprehensive last mile delivery network enables us to deliver our customers’ products to even the most remote locations, providing a seamless and convenient shopping experience for their customers. We were among the first in India to enter the EV cargo space, and we continue to lead the way in sustainable and environmentally friendly logistics solutions. Our EV cargo vehicles are designed to provide a range of benefits, including reduced carbon emissions, lower operating costs, and improved safety and efficiency. We continue to invest in innovative technologies and processes to ensure that our last mile delivery network remains at the forefront of the industry.",
+          "size": "xs"
         },
         {
           "type": "serviceTabs",
@@ -5499,21 +5794,40 @@
               "value": "25000+",
               "label": "People Experience Our Services Everyday"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 8.07,
+            "cols": [
+              24.38,
+              18.52,
+              21.45,
+              26.32
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 24,
+          "labelLineHeight": 19.6,
+          "labelGap": 6,
+          "padTop": 40,
+          "padBottom": 55,
+          "valueColor": "#0ba0dc"
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "People Mobility Solutions Across India",
+          "accent": "People Mobility Solutions Across India",
+          "heading": "",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "We offer end-to-end mobility solutions tailored for both individuals and enterprises across major Indian cities. With people at the core of everything we do, we ensure every ride is safe, comfortable, and seamless from daily employee commutes to airport transfers.\nBacked by technology, we ensure transparent real-time tracking, proactive support, and streamlined operations. Our professionally trained drivers and well-maintained, compliant vehicles uphold the highest standards of safety and reliability.\nWhether you’re looking to book taxi for outstation, need an airport taxi, a dependable chauffeur service or a partner for corporate travel and employee transportation services, we’ve got you covered.\nAs we scale our fleet with electric vehicles, we’re committed to reducing environmental impact while enhancing operational efficiency and passenger experience."
+          "text": "We offer end-to-end mobility solutions tailored for both individuals and enterprises across major Indian cities. With people at the core of everything we do, we ensure every ride is safe, comfortable, and seamless from daily employee commutes to airport transfers.\nBacked by technology, we ensure transparent real-time tracking, proactive support, and streamlined operations. Our professionally trained drivers and well-maintained, compliant vehicles uphold the highest standards of safety and reliability.\nWhether you’re looking to book taxi for outstation, need an airport taxi, a dependable chauffeur service or a partner for corporate travel and employee transportation services, we’ve got you covered.\nAs we scale our fleet with electric vehicles, we’re committed to reducing environmental impact while enhancing operational efficiency and passenger experience.",
+          "size": "xs",
+          "accentColor": "#0ba0dc"
         },
         {
           "type": "cardSlider",
-          "accent": "",
-          "heading": "Our Services",
+          "accent": "Our",
+          "heading": "Services",
           "lined": true,
           "background": "",
           "linkLabel": "Read More",
@@ -5528,14 +5842,16 @@
               "title": "Alyte For Enterprises",
               "href": "/mobility-solutions/alyte-for-enterprises"
             }
-          ]
+          ],
+          "accentColor": "#0ba0dc"
         },
         {
           "type": "contactForm",
           "accent": "Connect",
           "heading": "With Us",
           "image": "https://mahindralogistics.com/wp-content/uploads/2023/02/X1B6633-3.png",
-          "email": ""
+          "email": "",
+          "accentColor": "#0ba0dc"
         }
       ]
     },
@@ -5563,14 +5879,16 @@
       "blocks": [
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "From Meru Cab to Alyte Prive – Safe & Premium People Mobility Services",
+          "accent": "From Meru Cab to Alyte Prive",
+          "heading": "– Safe & Premium People Mobility Services",
           "align": "center",
           "lined": false,
           "stacked": false,
           "text": "To meet the diverse needs of today’s travellers, Alyte offers two distinctive service categories—Privé and Select, combining a premium experience with safety and convenience.\nAlyte Privé represents the elite offering, featuring premium electric vehicles tailored for those who prioritise comfort, sustainability, and seamless mobility. Alyte Select complements this with a curated fleet of high-quality sedans and SUVs, designed for everyday travel.\nExperience India’s premium, trusted and most comfortable cab services with Alyte Privé, our technology driven premium cab service for personal and corporate travel. With safe and reliable rides, Alyte Prive delivers the most comfortable & personalized travel experience.\n📞 For bookings and enquiries, call us on [+91 8970489704.](tel:+918970489704.)",
           "buttonLabel": "Download App Now!",
-          "buttonHref": "https://mahindralogistics.com/applink.php"
+          "buttonHref": "https://mahindralogistics.com/applink.php",
+          "size": "xs",
+          "accentColor": "#0ba0dc"
         },
         {
           "type": "iconCards",
@@ -5596,12 +5914,13 @@
               "title": "Premium In-Ride Comfort",
               "text": "- Chauffeured Service: Professional, bilingual drivers who are punctual, well-groomed, and culturally aware\n- In-ride Comfort: Comfortable seats with soft fabric, plus extra shoulder space, legroom, headroom, and room for luggage.\n- In-ride Personalization: Pre-arrival temperature control and a Do Not Disturb mode on request"
             }
-          ]
+          ],
+          "size": "sm"
         },
         {
           "type": "iconCards",
-          "accent": "",
-          "heading": "Our Services",
+          "accent": "Our Services",
+          "heading": "",
           "lined": false,
           "intro": "",
           "columns": 3,
@@ -5652,11 +5971,13 @@
               "title": "Private Chauffeur Service",
               "text": "Private Chauffeur Service: Option to book your preferred driver and cab for all future rides (subject to availability)."
             }
-          ]
+          ],
+          "accentColor": "#0ba0dc"
         },
         {
           "type": "video",
-          "src": "https://youtu.be/YmLhRC-xF1E?feature=shared"
+          "src": "https://youtu.be/YmLhRC-xF1E?feature=shared",
+          "wide": true
         }
       ]
     },
@@ -5684,17 +6005,19 @@
       "blocks": [
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Employee Mobility, Reimagined for the Modern Enterprise",
+          "accent": "Employee Mobility,",
+          "heading": "Reimagined for the Modern Enterprise",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "As a leading provider of enterprise mobility solutions, we offer comprehensive employee transportation services tailored to diverse industry needs. Our end-to-end solutions help\nbusinesses streamline employee transportation management, corporate airport transfers, intercity travel, and event mobility with assured, comfortable, and professionally managed rides.\nFrom daily employee commutes to corporate cab booking support for large-scale events or shift-based operations, Alyte is your trusted partner in building a seamless, compliant, and productive mobility ecosystem.\n\n**For corporate enquiries, call us on [9513369884](tel:+919513369884) (Mon–Fri | 9:30 AM – 6:00 PM))**"
+          "text": "As a leading provider of enterprise mobility solutions, we offer comprehensive employee transportation services tailored to diverse industry needs. Our end-to-end solutions help\nbusinesses streamline employee transportation management, corporate airport transfers, intercity travel, and event mobility with assured, comfortable, and professionally managed rides.\nFrom daily employee commutes to corporate cab booking support for large-scale events or shift-based operations, Alyte is your trusted partner in building a seamless, compliant, and productive mobility ecosystem.\n\n**For corporate enquiries, call us on [9513369884](tel:+919513369884) (Mon–Fri | 9:30 AM – 6:00 PM))**",
+          "size": "xs",
+          "accentColor": "#0ba0dc"
         },
         {
           "type": "iconCards",
-          "accent": "",
-          "heading": "Our Key Services",
+          "accent": "Our",
+          "heading": "Key Services",
           "lined": true,
           "intro": "",
           "columns": 3,
@@ -5715,7 +6038,8 @@
               "title": "Event Mobility (MICE)",
               "text": "- Full Event Coordination\n- Trained Chauffeurs & On-ground Staff\n- EV Fleet Availability\n- Digital Onboarding & Compliance\n- Real-time Scheduling & Tracking"
             }
-          ]
+          ],
+          "accentColor": "#0ba0dc"
         },
         {
           "type": "iconGrid",
@@ -5778,12 +6102,13 @@
       "blocks": [
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Customized Logistics Solutions for Diverse Industries",
+          "accent": "for Diverse Industries",
+          "heading": "Customized Logistics Solutions",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "As a leading integrated third-party logistics (3PL) solutions provider, we take pride in delivering tailored logistics solutions across a spectrum of industries. From the dynamic realms of Automobile and Engineering to the ever-evolving Consumer Goods, Pharmaceuticals, Telecommunications, and the thriving landscapes of E-commerce and Direct-to-Consumer (D2C) markets, we seamlessly simplify supply chains with our custom-built integrated solutions to meet the unique needs of each sector. Our commitment extends beyond conventional logistics; we prioritize sustainability and harness the power of cutting-edge technology to ensure efficiency, transparency, and reliability in our operations."
+          "text": "As a leading integrated third-party logistics (3PL) solutions provider, we take pride in delivering tailored logistics solutions across a spectrum of industries. From the dynamic realms of Automobile and Engineering to the ever-evolving Consumer Goods, Pharmaceuticals, Telecommunications, and the thriving landscapes of E-commerce and Direct-to-Consumer (D2C) markets, we seamlessly simplify supply chains with our custom-built integrated solutions to meet the unique needs of each sector. Our commitment extends beyond conventional logistics; we prioritize sustainability and harness the power of cutting-edge technology to ensure efficiency, transparency, and reliability in our operations.",
+          "accentLast": true
         },
         {
           "type": "cardGrid",
@@ -5821,7 +6146,8 @@
               "title": "Telecom",
               "href": "/telecom"
             }
-          ]
+          ],
+          "variant": "tiles"
         }
       ]
     },
@@ -5850,7 +6176,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Whether you are a legacy automotive brand or a fast-growing EV startup, your supply chain needs to move faster, leaner, and smarter. That’s where we come in.\n\nAt Mahindra Logistics, we deliver end-to-end and tech-enabled automotive logistics solutions tailored for the automotive supply chains, from inbound supply and in-plant operations to warehousing, aftermarket, and final delivery. With our nationwide network, specialised expertise, and integrated technology suite LogiOne, you get the control, visibility, and performance you need to stay ahead."
+          "text": "Whether you are a legacy automotive brand or a fast-growing EV startup, your supply chain needs to move faster, leaner, and smarter. That’s where we come in.\n\nAt Mahindra Logistics, we deliver end-to-end and tech-enabled automotive logistics solutions tailored for the automotive supply chains, from inbound supply and in-plant operations to warehousing, aftermarket, and final delivery. With our nationwide network, specialised expertise, and integrated technology suite LogiOne, you get the control, visibility, and performance you need to stay ahead.",
+          "gap": 31
         },
         {
           "type": "iconGrid",
@@ -5879,7 +6206,9 @@
               "icon": "https://mahindralogistics.com/wp-content/uploads/2026/02/Auto-Component-Auto-Spare-manufacturers.svg",
               "label": "Auto Component & Auto Spare manufacturers."
             }
-          ]
+          ],
+          "padTop": 25,
+          "padBottom": 35
         },
         {
           "type": "mediaRows",
@@ -6033,8 +6362,8 @@
         },
         {
           "type": "mediaRows",
-          "accent": "",
-          "heading": "End-to-End Logistics Designed for Engineering Excellence",
+          "accent": "End-to-End Logistics Designed for Engineering Excellence",
+          "heading": "",
           "lined": true,
           "background": "https://mahindralogistics.com/wp-content/uploads/2023/09/flipbook-bg.jpg",
           "items": [
@@ -6135,12 +6464,14 @@
       "blocks": [
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "From Essentials to Electronics, We Power the FMCD & FMCG Supply Chains with Precision",
+          "accent": "We Power the FMCD & FMCG Supply Chains with Precision",
+          "heading": "From Essentials to Electronics,",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "India’s consumer landscape is dynamic, diverse, and constantly evolving. Whether you operate in fast moving consumer goods or fast moving consumer durables from quick-selling personal care products and high-SKU apparel lines to heavy and bulky household items your supply chain needs to keep pace with shifting demand and diversity of channels.\nAt Mahindra Logistics, we provide end-to-end technology enabled consumer goods logistics and omnichannel distribution solutions designed for fast moving consumer goods companies across General Trade, Modern Trade, and Direct-to-Consumer formats. From factories and fulfilment centres to kiranas, malls, and homes, we ensure your products are always on time, on shelf, and in perfect condition."
+          "text": "India’s consumer landscape is dynamic, diverse, and constantly evolving. Whether you operate in fast moving consumer goods or fast moving consumer durables from quick-selling personal care products and high-SKU apparel lines to heavy and bulky household items your supply chain needs to keep pace with shifting demand and diversity of channels.\nAt Mahindra Logistics, we provide end-to-end technology enabled consumer goods logistics and omnichannel distribution solutions designed for fast moving consumer goods companies across General Trade, Modern Trade, and Direct-to-Consumer formats. From factories and fulfilment centres to kiranas, malls, and homes, we ensure your products are always on time, on shelf, and in perfect condition.",
+          "accentLast": true,
+          "gap": 30
         },
         {
           "type": "mediaRows",
@@ -6304,7 +6635,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "The pharma industry in India is one of the most dynamic sectors of the economy, with the Indian pharma market driving global demand for affordable and quality healthcare. As a trusted pharma logistics company, we understand that pharmaceutical logistics demands more than just speed, it requires accuracy, visibility, compliance, and complete control. With stringent quality norms, shelf-life constraints, and SKU complexity, every movement in the pharma supply chain must be seamless, secure, and regulatory-ready.\n\nWe provide tech-enabled, GDP-compliant healthcare logistics tailored to the unique needs of the supply chain in the pharmaceutical industry. From inbound raw material handling and in-plant logistics to regulated warehousing, express movement, and last-mile delivery, we provide integrated solutions that deliver safety, compliance, and performance, every day, everywhere."
+          "text": "The pharma industry in India is one of the most dynamic sectors of the economy, with the Indian pharma market driving global demand for affordable and quality healthcare. As a trusted pharma logistics company, we understand that pharmaceutical logistics demands more than just speed, it requires accuracy, visibility, compliance, and complete control. With stringent quality norms, shelf-life constraints, and SKU complexity, every movement in the pharma supply chain must be seamless, secure, and regulatory-ready.\n\nWe provide tech-enabled, GDP-compliant healthcare logistics tailored to the unique needs of the supply chain in the pharmaceutical industry. From inbound raw material handling and in-plant logistics to regulated warehousing, express movement, and last-mile delivery, we provide integrated solutions that deliver safety, compliance, and performance, every day, everywhere.",
+          "gap": 30
         },
         {
           "type": "iconGrid",
@@ -6482,7 +6814,8 @@
           "align": "center",
           "lined": false,
           "stacked": true,
-          "text": "Speed, precision, and adaptability define success in today’s ecommerce logistics ecosystem. Whether you’re delivering groceries to a doorstep in hours, a refrigerator across cities, or high-SKU fashion in peak season, logistics must match the scale of ambition and customer expectation.\nAt Mahindra Logistics, we provide ecommerce logistics solutions that enable high-performance, tech-driven supply chains for India’s top e-commerce and D2C brands. Our ecommerce fulfilment solutions are built for speed, designed for scale, and engineered to flex with your business needs from storage and fulfilment to sortation, last mile, and reverse logistics."
+          "text": "Speed, precision, and adaptability define success in today’s ecommerce logistics ecosystem. Whether you’re delivering groceries to a doorstep in hours, a refrigerator across cities, or high-SKU fashion in peak season, logistics must match the scale of ambition and customer expectation.\nAt Mahindra Logistics, we provide ecommerce logistics solutions that enable high-performance, tech-driven supply chains for India’s top e-commerce and D2C brands. Our ecommerce fulfilment solutions are built for speed, designed for scale, and engineered to flex with your business needs from storage and fulfilment to sortation, last mile, and reverse logistics.",
+          "gap": 10
         },
         {
           "type": "iconGrid",
@@ -6649,7 +6982,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "India’s telecom landscape is expanding rapidly with increasing infrastructure rollouts and evolving service demands. From delivering high-value network equipment to ensuring time-sensitive support at remote sites, telecom logistics must be precise, agile, and dependable.\nAt Mahindra Logistics, we provide integrated logistics solutions tailored for telecommunications supply chains, helping OEMs, network providers, and infrastructure enablers achieve scale and efficiency. Our capabilities span pan-India transportation, warehousing, express delivery, project logistics, and cross-border movement. Backed by our integrated technology suite, LogiOne – we ensure seamless visibility, real-time tracking, and optimized execution across the telecom supply chain.\nWhether you’re upgrading existing networks, maintaining large-scale infrastructure, or ensuring urgent service restorations, we move your assets safely, on time, and with zero compromise."
+          "text": "India’s telecom landscape is expanding rapidly with increasing infrastructure rollouts and evolving service demands. From delivering high-value network equipment to ensuring time-sensitive support at remote sites, telecom logistics must be precise, agile, and dependable.\nAt Mahindra Logistics, we provide integrated logistics solutions tailored for telecommunications supply chains, helping OEMs, network providers, and infrastructure enablers achieve scale and efficiency. Our capabilities span pan-India transportation, warehousing, express delivery, project logistics, and cross-border movement. Backed by our integrated technology suite, LogiOne – we ensure seamless visibility, real-time tracking, and optimized execution across the telecom supply chain.\nWhether you’re upgrading existing networks, maintaining large-scale infrastructure, or ensuring urgent service restorations, we move your assets safely, on time, and with zero compromise.",
+          "gap": 29
         },
         {
           "type": "iconGrid",
@@ -6774,7 +7108,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "We believe that technology will lead and revolutionise logistics. With this belief, we integrate technology as a part of our holistic supply chain solutions. We also have an incubator program where we co-create future-ready tech-powered solutions with the Indian start-up ecosystem."
+          "text": "We believe that technology will lead and revolutionise logistics. With this belief, we integrate technology as a part of our holistic supply chain solutions. We also have an incubator program where we co-create future-ready tech-powered solutions with the Indian start-up ecosystem.",
+          "gap": 0
         },
         {
           "type": "logoCards",
@@ -6862,12 +7197,13 @@
           "align": "center",
           "lined": false,
           "stacked": true,
-          "text": "LOGIONE is our unified, AI-powered technology ecosystem designed to deliver end-to-end visibility, control, and optimisation across the supply chain operations. As an AI-powered supply chain platform, it seamlessly connects warehouses, transportation networks, partners and customers on a single digital platform, enabling businesses to orchestrate their operations with greater efficiency, agility and precision.\nMore than an end-to-end supply chain visibility software, LOGIONE combines real-time data, advanced analytics and AI-driven intelligence to empower businesses to make faster, more informed decisions, optimise resources, proactively manage risks and continuously improve operational performance.\nAt the heart of LOGIONE is our AI Assistant, a conversational intelligence engine that transforms the way users interact with supply chain data. Through a simple natural language interface, users can access insights, identify trends, analyse exceptions, and make data- driven decisions in real time without requiring technical expertise.\nThe platform is built on two powerful layers. The Service Layer comprises applications such as LOGISHIP, LOGIFREIGHT, LOGIXPS, LOGIPICK, and LOGIWHIZ, each designed to address specific logistics and supply chain use cases. Complementing this is the Optimisation Layer, powered by LOGIOPT and LOGIPULSE, which leverages data, AI, and analytics to enhance productivity, improve resource utilisation, and drive operational excellence across the network. Together, these layers create a comprehensive supply chain management technology suite that supports end-to-end logistics operations.\n\nBuilt to create measurable business value, LOGIONE serves as a strategic tool for enabling predictive and adaptive supply chains. By combining logistics applications, optimisation capabilities, and AI-powered intelligence within one integrated ecosystem, it helps drive operational excellence, improve business performance, and unlock bottom-line value. As an umbrella technology brand and logistics technology platform, LOGIONE creates a seamless digital thread across warehousing, transportation and supply chain operations.\n[Discover how LOGIONE’s AI-driven insights enabled predictive supply chain management for an American multinational conglomerate, delivering 99.61% delivery performance.](https://mahindralogistics.com/driving-99-61-delivery-performance-with-logiones-ai-powered-technology-ecosystem/)"
+          "text": "LOGIONE is our unified, AI-powered technology ecosystem designed to deliver end-to-end visibility, control, and optimisation across the supply chain operations. As an AI-powered supply chain platform, it seamlessly connects warehouses, transportation networks, partners and customers on a single digital platform, enabling businesses to orchestrate their operations with greater efficiency, agility and precision.\nMore than an end-to-end supply chain visibility software, LOGIONE combines real-time data, advanced analytics and AI-driven intelligence to empower businesses to make faster, more informed decisions, optimise resources, proactively manage risks and continuously improve operational performance.\nAt the heart of LOGIONE is our AI Assistant, a conversational intelligence engine that transforms the way users interact with supply chain data. Through a simple natural language interface, users can access insights, identify trends, analyse exceptions, and make data- driven decisions in real time without requiring technical expertise.\nThe platform is built on two powerful layers. The Service Layer comprises applications such as LOGISHIP, LOGIFREIGHT, LOGIXPS, LOGIPICK, and LOGIWHIZ, each designed to address specific logistics and supply chain use cases. Complementing this is the Optimisation Layer, powered by LOGIOPT and LOGIPULSE, which leverages data, AI, and analytics to enhance productivity, improve resource utilisation, and drive operational excellence across the network. Together, these layers create a comprehensive supply chain management technology suite that supports end-to-end logistics operations.\n\nBuilt to create measurable business value, LOGIONE serves as a strategic tool for enabling predictive and adaptive supply chains. By combining logistics applications, optimisation capabilities, and AI-powered intelligence within one integrated ecosystem, it helps drive operational excellence, improve business performance, and unlock bottom-line value. As an umbrella technology brand and logistics technology platform, LOGIONE creates a seamless digital thread across warehousing, transportation and supply chain operations.\n[Discover how LOGIONE’s AI-driven insights enabled predictive supply chain management for an American multinational conglomerate, delivering 99.61% delivery performance.](https://mahindralogistics.com/driving-99-61-delivery-performance-with-logiones-ai-powered-technology-ecosystem/)",
+          "gap": 10
         },
         {
           "type": "iconCards",
-          "accent": "",
-          "heading": "Key Features:",
+          "accent": "Key Features:",
+          "heading": "",
           "lined": false,
           "intro": "",
           "columns": 3,
@@ -6903,7 +7239,8 @@
               "title": "Exception Management & KPI Dashboards",
               "text": "Spot, analyse, and act on deviations instantly."
             }
-          ]
+          ],
+          "size": "xs"
         },
         {
           "type": "mediaRows",
@@ -7021,7 +7358,8 @@
           "align": "center",
           "lined": false,
           "stacked": true,
-          "text": "Innovation and technology play a key role in redefining growth and fostering competitive advantage. We have always believed in using design thinking approach and smart automation to drive transformation through product, process, and business model innovations. Being one of India’s leading integrated logistics solutions companies, extending this culture of innovation to stakeholders within the industry was the next logical step. We decided to harness the potential of the Indian start-up ecosystem to drive technology and innovations in the Indian logistics industry.\nCatapult, our incubator program, offers a unique world-class platform that supports, enables, accelerates, and empowers the logistics start-up community to Rise. The program catapults innovative solutions to market maturity, by refining proof of concepts to industry-ready solutions and provides access to the Mahindra’s leadership and its partner ecosystem. The technology start-ups are integrated as a part of our ‘Smart Automation Program’. These collaborations aid in enhancing operational efficiencies through real-time deployment and in strengthening this platform for future innovators in the logistics industry."
+          "text": "Innovation and technology play a key role in redefining growth and fostering competitive advantage. We have always believed in using design thinking approach and smart automation to drive transformation through product, process, and business model innovations. Being one of India’s leading integrated logistics solutions companies, extending this culture of innovation to stakeholders within the industry was the next logical step. We decided to harness the potential of the Indian start-up ecosystem to drive technology and innovations in the Indian logistics industry.\nCatapult, our incubator program, offers a unique world-class platform that supports, enables, accelerates, and empowers the logistics start-up community to Rise. The program catapults innovative solutions to market maturity, by refining proof of concepts to industry-ready solutions and provides access to the Mahindra’s leadership and its partner ecosystem. The technology start-ups are integrated as a part of our ‘Smart Automation Program’. These collaborations aid in enhancing operational efficiencies through real-time deployment and in strengthening this platform for future innovators in the logistics industry.",
+          "gap": 9
         },
         {
           "type": "iconCards",
@@ -7091,8 +7429,8 @@
         },
         {
           "type": "iconCards",
-          "accent": "",
-          "heading": "Eligibility",
+          "accent": "Eligibility",
+          "heading": "",
           "lined": true,
           "intro": "",
           "columns": 3,
@@ -7413,7 +7751,8 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "Innovation and technology play a key role in redefining growth and fostering competitive advantage. We have always believed in using design thinking approach and next gen digital solutions to drive transformation through product, process, and business model innovations. Being one of India’s leading integrated logistics solutions companies, having world class digital product and solutions to transform the day-to-day operations, is of prime most importance to us. To foster this, we decided to harness the potential of young and bright minds to create future ready, next-gen technology and innovations to boost the efficiency of Indian logistics industry.\n\nCatapult’s Techathon aims to provide engineering students and geeks with real world Digital product development experience. In the quest of developing new-age digital solutions, this Techathon will help in taking MLLs technology capabilities to next level. An exposure to work with talented industry mentors as well as connecting with MLL’s leadership for guidance."
+          "text": "Innovation and technology play a key role in redefining growth and fostering competitive advantage. We have always believed in using design thinking approach and next gen digital solutions to drive transformation through product, process, and business model innovations. Being one of India’s leading integrated logistics solutions companies, having world class digital product and solutions to transform the day-to-day operations, is of prime most importance to us. To foster this, we decided to harness the potential of young and bright minds to create future ready, next-gen technology and innovations to boost the efficiency of Indian logistics industry.\n\nCatapult’s Techathon aims to provide engineering students and geeks with real world Digital product development experience. In the quest of developing new-age digital solutions, this Techathon will help in taking MLLs technology capabilities to next level. An exposure to work with talented industry mentors as well as connecting with MLL’s leadership for guidance.",
+          "gap": 15
         },
         {
           "type": "gallery",
@@ -7432,8 +7771,8 @@
         },
         {
           "type": "iconCards",
-          "accent": "",
-          "heading": "Eligibility",
+          "accent": "Eligibility",
+          "heading": "",
           "lined": true,
           "intro": "",
           "columns": 3,
@@ -7458,8 +7797,8 @@
         },
         {
           "type": "iconCards",
-          "accent": "",
-          "heading": "What they get",
+          "accent": "What they get",
+          "heading": "",
           "lined": true,
           "intro": "",
           "columns": 3,
@@ -7496,10 +7835,12 @@
           "type": "textBlock",
           "accent": "",
           "heading": "Guidelines to be adhered during Product Development",
-          "align": "center",
+          "align": "left",
           "lined": false,
           "stacked": false,
-          "text": "- NDA to be signed by every individual before the start of Product Development Phase\n- MLL to provide Coding standards and instruction manuals to be followed\n- Frequent connects with hack-mentors & hack-champions to ensure desired products are developed\n- Wireframes and technical specification documents given by MLL should be strictly followed\n- Compulsory attendance for Reviews is mandatory (EWR)"
+          "text": "- NDA to be signed by every individual before the start of Product Development Phase\n- MLL to provide Coding standards and instruction manuals to be followed\n- Frequent connects with hack-mentors & hack-champions to ensure desired products are developed\n- Wireframes and technical specification documents given by MLL should be strictly followed\n- Compulsory attendance for Reviews is mandatory (EWR)",
+          "gap": 15,
+          "size": "xxs"
         },
         {
           "type": "serviceTabs",
@@ -7544,12 +7885,13 @@
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "As an employer, we focus not only on building a work culture that nurtures, rewards and retains talent but work on bringing out the best in our people and helping them unlock their true potential. We are a people-driven company with over 30,000+ workforce who come to work every day to ensure that our deliveries and services meet the highest standards in efficiency and speed.\n\nWe work to ensure that the employer-employee relationship is always characterised as fair, just, trusting and empathetic. Strengthened by continual reinforcement via communication platforms and the celebration of success, the employee-employer dynamic is embedded into the employee life cycle."
+          "text": "As an employer, we focus not only on building a work culture that nurtures, rewards and retains talent but work on bringing out the best in our people and helping them unlock their true potential. We are a people-driven company with over 30,000+ workforce who come to work every day to ensure that our deliveries and services meet the highest standards in efficiency and speed.\n\nWe work to ensure that the employer-employee relationship is always characterised as fair, just, trusting and empathetic. Strengthened by continual reinforcement via communication platforms and the celebration of success, the employee-employer dynamic is embedded into the employee life cycle.",
+          "gap": 32
         },
         {
           "type": "serviceTabs",
-          "accent": "",
-          "heading": "What We Do Beyond Work",
+          "accent": "Beyond Work",
+          "heading": "What We Do",
           "lined": true,
           "active": 0,
           "tabs": [
@@ -7574,7 +7916,8 @@
               "heading": "Triumph Awards",
               "text": "Triumph Awards is our platform for recognising and celebrating our employees’ achievements. It has two modules: one is nomination-based, where reporting managers can nominate their reports for awards on a monthly, quarterly, half-yearly or yearly basis; the second is the Spot Recognition program, which aims to recognize employees’ exceptional efforts beyond their regular duties on the spot.\nThe recognitions earned by employees are published on Vibe, our engagement and communication platform. This allows employees to comment on appreciate their colleagues’ work. Employees receive points for the recognitions they earn, which can be claimed instantly through a gifting website.\nOur reward system recognises employees’ contributions and encourages them to continue delivering exceptional work. By embracing digital technology and promoting employee engagement, we are setting a new standard for recognition and rewarding excellence."
             }
-          ]
+          ],
+          "accentLast": true
         },
         {
           "type": "cardSlider",
@@ -7604,7 +7947,9 @@
           "image": "https://mahindralogistics.com/wp-content/uploads/2023/02/joinus-img1.jpg",
           "imageAlt": "",
           "linkLabel": "Join Us",
-          "linkHref": "https://nectar.darwinbox.in/ms/candidate/careers"
+          "linkHref": "https://nectar.darwinbox.in/ms/candidate/careers",
+          "extraLabel": "Current Openings",
+          "extraHref": "/work-with-us"
         }
       ]
     },
@@ -7637,12 +7982,14 @@
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Igniting business growth & success through our core value system",
+          "accent": "success through our core value system",
+          "heading": "Igniting business growth &",
           "align": "center",
           "lined": false,
           "stacked": true,
-          "text": "Our core values are the guiding principles that influence every aspect of our organisation. They shape our decision-making processes, guide our interactions with clients and partners and drive our commitment to delivering exceptional service and quality in all that we do. We believe that living by these values allows us to create a positive impact on our business, our stakeholders and the communities we serve."
+          "text": "Our core values are the guiding principles that influence every aspect of our organisation. They shape our decision-making processes, guide our interactions with clients and partners and drive our commitment to delivering exceptional service and quality in all that we do. We believe that living by these values allows us to create a positive impact on our business, our stakeholders and the communities we serve.",
+          "accentLast": true,
+          "gap": 30
         },
         {
           "type": "serviceTabs",
@@ -7758,16 +8105,32 @@
               "value": "5500+",
               "label": "Passenger Vehicles"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 14,
+            "cols": [
+              24.58,
+              25.5,
+              21.83
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 40,
+          "labelLineHeight": 22.4,
+          "labelGap": 4,
+          "padTop": 20,
+          "padBottom": 55
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Igniting Success through Diversity & Equality",
+          "accent": "Diversity & Equality",
+          "heading": "Igniting Success through",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "We are focused on promoting gender, generation and social diversity. We have developed action plans that aim to provide equal opportunities and facilitate career growth for all, as we firmly believe that talent is gender neutral. We are also signatories of UN Women’s Empowerment Principles, as our commitment to promote gender equality and women’s empowerment."
+          "text": "We are focused on promoting gender, generation and social diversity. We have developed action plans that aim to provide equal opportunities and facilitate career growth for all, as we firmly believe that talent is gender neutral. We are also signatories of UN Women’s Empowerment Principles, as our commitment to promote gender equality and women’s empowerment.",
+          "accentLast": true
         },
         {
           "type": "serviceTabs",
@@ -7866,12 +8229,14 @@
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Fostering a people oriented culture",
+          "accent": "oriented culture",
+          "heading": "Fostering a people",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "We believe that it is our people that make us what we are. We truly consider our people to be the biggest asset of our company. We believe that the growth and success of our company is directly proportional to the growth and development of our people. Our employees represent an integral part of the process of driving change in the organisation. We, therefore, endeavour to build and uphold their trust through a wide range of platforms and initiatives. As a company that’s rapidly expanding its horizons, we are very much invested in nurturing the capability of our people and consistently strive to create future leaders. We have a strong talent management framework that focuses on the progress of our employees at different levels."
+          "text": "We believe that it is our people that make us what we are. We truly consider our people to be the biggest asset of our company. We believe that the growth and success of our company is directly proportional to the growth and development of our people. Our employees represent an integral part of the process of driving change in the organisation. We, therefore, endeavour to build and uphold their trust through a wide range of platforms and initiatives. As a company that’s rapidly expanding its horizons, we are very much invested in nurturing the capability of our people and consistently strive to create future leaders. We have a strong talent management framework that focuses on the progress of our employees at different levels.",
+          "accentLast": true,
+          "gap": 30
         },
         {
           "type": "serviceTabs",
@@ -7984,7 +8349,8 @@
           "stacked": false,
           "text": "As a leading integrated logistics provider in the industry, we are constantly seeking talented individuals who are passionate about what they do and eager to make a difference. Whether you are a seasoned professional or just starting your career, we have a diverse range of job opportunities available. Join us and be part of a collaborative and inclusive work environment where your skills and talents will be nurtured, and your contributions will be recognised and rewarded.\n[Click here](https://forms.office.com/r/bjpdzYZuwC) to apply for our Second Career Program.",
           "buttonLabel": "Explore Opportunities",
-          "buttonHref": "https://nectar.darwinbox.in/ms/candidate/careers"
+          "buttonHref": "https://nectar.darwinbox.in/ms/candidate/careers",
+          "gap": 30
         },
         {
           "type": "cardSlider",
@@ -8019,7 +8385,8 @@
           "image": "https://mahindralogistics.com/wp-content/uploads/2023/02/joinus-img1.jpg",
           "imageAlt": "",
           "linkLabel": "Join Us",
-          "linkHref": "https://nectar.darwinbox.in/ms/candidate/careers"
+          "linkHref": "https://nectar.darwinbox.in/ms/candidate/careers",
+          "divider": false
         }
       ]
     },
@@ -8057,7 +8424,23 @@
               "value": "61+ million",
               "label": "Green Kms Covered (Since Inception)"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 12.5,
+            "cols": [
+              29.17,
+              29.17,
+              29.17
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 19.6,
+          "labelGap": 5,
+          "padTop": 20,
+          "padBottom": 30,
+          "valueColor": "#137000"
         },
         {
           "type": "textBlock",
@@ -8070,17 +8453,18 @@
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "eDeL: A Green Logistics Ecosystem for a Sustainable Future",
+          "accent": "eDeL: A Green Logistics Ecosystem",
+          "heading": "for a Sustainable Future",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "From its inception as a green last mile cargo delivery service, eDeL has evolved into a comprehensive green logistics ecosystem. Today, eDeL is our sustainable suite of green logistics solutions that enables our customers to mitigate emissions across their supply chains while realising our goal to become carbon neutral by 2040. Addressing the growing urgency to operate in a carbon neutral way, eDeL – our portfolio of green logistics solutions assists our customers from understanding their carbon emissions to reducing them through a range of green logistics strategies.\nOur green logistics solutions are centred around our core sustainability pillars: decarbonising supply chains, green infrastructure, and operational circularity. These pillars guide us in our goal to become carbon neutral by 2040. Our decarbonisation strategy includes sustainable transportation practices, afforestation initiatives, last mile electrification, energy efficiency measures, and piloting LNG fuel. We also offer an advanced emissions analytics report that provides our customers with real-time visibility and reporting of their carbon footprint, enabling them to make informed decisions towards reducing emissions. Our commitment to sustainable logistics practices extends to our infrastructure, encompassing energy-efficient warehouses and offices, large-scale solar projects, EV charging infrastructure, and effective water management systems. Pioneering circularity, we prioritise the use of recycled materials, reusable packaging, rainwater harvesting, and wastewater recycling.\nOur green logistics solutions are designed to foster sustainable growth, helping our customers achieve their sustainability goals while maintaining operational efficiency in their green supply chain."
+          "text": "From its inception as a green last mile cargo delivery service, eDeL has evolved into a comprehensive green logistics ecosystem. Today, eDeL is our sustainable suite of green logistics solutions that enables our customers to mitigate emissions across their supply chains while realising our goal to become carbon neutral by 2040. Addressing the growing urgency to operate in a carbon neutral way, eDeL – our portfolio of green logistics solutions assists our customers from understanding their carbon emissions to reducing them through a range of green logistics strategies.\nOur green logistics solutions are centred around our core sustainability pillars: decarbonising supply chains, green infrastructure, and operational circularity. These pillars guide us in our goal to become carbon neutral by 2040. Our decarbonisation strategy includes sustainable transportation practices, afforestation initiatives, last mile electrification, energy efficiency measures, and piloting LNG fuel. We also offer an advanced emissions analytics report that provides our customers with real-time visibility and reporting of their carbon footprint, enabling them to make informed decisions towards reducing emissions. Our commitment to sustainable logistics practices extends to our infrastructure, encompassing energy-efficient warehouses and offices, large-scale solar projects, EV charging infrastructure, and effective water management systems. Pioneering circularity, we prioritise the use of recycled materials, reusable packaging, rainwater harvesting, and wastewater recycling.\nOur green logistics solutions are designed to foster sustainable growth, helping our customers achieve their sustainability goals while maintaining operational efficiency in their green supply chain.",
+          "accentColor": "#137000"
         },
         {
           "type": "cardSlider",
-          "accent": "",
-          "heading": "Our Green Logistics Solutions",
+          "accent": "Our Green Logistics",
+          "heading": "Solutions",
           "lined": true,
           "background": "",
           "linkLabel": "Read More",
@@ -8095,14 +8479,16 @@
               "title": "Sustainable Warehousing Solutions",
               "href": "https://mahindralogistics.com/green-logistics/solar-powered-warehousing-solutions/"
             }
-          ]
+          ],
+          "accentColor": "#137000"
         },
         {
           "type": "contactForm",
           "accent": "Connect",
           "heading": "With Us",
           "image": "https://mahindralogistics.com/wp-content/uploads/2023/02/X1B6633-3.png",
-          "email": ""
+          "email": "",
+          "accentColor": "#137000"
         }
       ]
     },
@@ -8144,21 +8530,38 @@
               "value": "1400+",
               "label": "Electric Vehicles"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 0,
+            "cols": [
+              33.33,
+              33.33,
+              33.33
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 19.6,
+          "labelGap": 5,
+          "padTop": 20,
+          "padBottom": 30,
+          "valueColor": "#137000"
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Sustainable Warehousing Solutions | Mahindra Logistics",
+          "accent": "Sustainable Warehousing Solutions |",
+          "heading": "Mahindra Logistics",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "As part of [eDeL](/green-logistics), our green logistics solutions, our strategically located [multi-client warehousing](https://mahindralogistics.com/blogs/multi-client-warehousing-cost-effective-way-to-scale-business/) and distribution network across India features Sustainable Warehouses that are fully compliant Grade A facilities with IGBC Platinum and LEED certification. These green warehouses are designed with high sustainability standards encompassing the utilization of renewable energy, use of recycled construction materials, efficient liquid discharge management, and adherence to waste management requirements. With on-site solar power generation capabilities, these green warehouses can fulfil all the energy needs and are equipped for solar charging for both cargo vehicles and personal mobility.\nFor our customers, this translates into significant reductions in operational costs and energy expenses. With the objective of achieving a green supply chain and zero carbon emissions, we use green cement flooring avoiding the usage of traditional cement in our sustainable warehouses. Our green warehouses also have a sustainability room called ‘Green Hive’ which stations a sustainability dashboard to measure and track all sustainability initiatives inside the warehouse."
+          "text": "As part of [eDeL](/green-logistics), our green logistics solutions, our strategically located [multi-client warehousing](https://mahindralogistics.com/blogs/multi-client-warehousing-cost-effective-way-to-scale-business/) and distribution network across India features Sustainable Warehouses that are fully compliant Grade A facilities with IGBC Platinum and LEED certification. These green warehouses are designed with high sustainability standards encompassing the utilization of renewable energy, use of recycled construction materials, efficient liquid discharge management, and adherence to waste management requirements. With on-site solar power generation capabilities, these green warehouses can fulfil all the energy needs and are equipped for solar charging for both cargo vehicles and personal mobility.\nFor our customers, this translates into significant reductions in operational costs and energy expenses. With the objective of achieving a green supply chain and zero carbon emissions, we use green cement flooring avoiding the usage of traditional cement in our sustainable warehouses. Our green warehouses also have a sustainability room called ‘Green Hive’ which stations a sustainability dashboard to measure and track all sustainability initiatives inside the warehouse.",
+          "accentColor": "#137000"
         },
         {
           "type": "iconCards",
-          "accent": "",
-          "heading": "Why choose our Sustainable Warehouses?",
+          "accent": "Why choose our Sustainable Warehouses?",
+          "heading": "",
           "lined": true,
           "intro": "",
           "columns": 3,
@@ -8189,14 +8592,16 @@
               "title": "Scalable Solution",
               "text": "- Capability for handling sales peak and spill overs\n- Flexibility to handle future hub expansion"
             }
-          ]
+          ],
+          "accentColor": "#137000"
         },
         {
           "type": "contactForm",
           "accent": "Connect",
           "heading": "With Us",
           "image": "https://mahindralogistics.com/wp-content/uploads/2023/02/X1B6633-3.png",
-          "email": ""
+          "email": "",
+          "accentColor": "#137000"
         }
       ]
     },
@@ -8238,21 +8643,38 @@
               "value": "4000+",
               "label": "Pin Codes Covered"
             }
-          ]
+          ],
+          "layout": {
+            "offset": 25.62,
+            "cols": [
+              24.38,
+              24.38,
+              24.38
+            ],
+            "wide": true
+          },
+          "align": "left",
+          "valueSize": 30,
+          "labelLineHeight": 19.6,
+          "labelGap": 5,
+          "padTop": 40,
+          "padBottom": 55,
+          "valueColor": "#137000"
         },
         {
           "type": "textBlock",
-          "accent": "",
-          "heading": "Green Last-Mile Delivery Solutions with Electric Vehicles (EVs)",
+          "accent": "Green Last-Mile Delivery Solutions",
+          "heading": "with Electric Vehicles (EVs)",
           "align": "center",
           "lined": false,
           "stacked": false,
-          "text": "In India, we were among the first to enter the EV cargo space. As part of [eDeL](/green-logistics) – our green logistics solutions, our green last-mile cargo delivery service is India’s largest electric ecosystem of tech-enabled and compliant electric fleet, Igniting Success for customers with hassle-free last-mile deliveries.\nOur EV last-mile delivery service is more than about delivering packages, it’s about delivering value to our customers. With its diverse fleet and range options, it is transforming last-mile delivery operations across industries including [e-commerce](/e-commerce-d2c), quick commerce, apparel, food & beverage, [pharmaceuticals](/pharmaceutical), [fast moving consumer goods](/consumer-goods) & durables (FMCG & FMCD), and industrial spares.\nWith a state-of-the-art IoT-enabled tech platform for asset management and real-time tracking, we offer flexible operating and commercial models to our customers, providing a competitive advantage in terms of cost efficiency and sustainable operations."
+          "text": "In India, we were among the first to enter the EV cargo space. As part of [eDeL](/green-logistics) – our green logistics solutions, our green last-mile cargo delivery service is India’s largest electric ecosystem of tech-enabled and compliant electric fleet, Igniting Success for customers with hassle-free last-mile deliveries.\nOur EV last-mile delivery service is more than about delivering packages, it’s about delivering value to our customers. With its diverse fleet and range options, it is transforming last-mile delivery operations across industries including [e-commerce](/e-commerce-d2c), quick commerce, apparel, food & beverage, [pharmaceuticals](/pharmaceutical), [fast moving consumer goods](/consumer-goods) & durables (FMCG & FMCD), and industrial spares.\nWith a state-of-the-art IoT-enabled tech platform for asset management and real-time tracking, we offer flexible operating and commercial models to our customers, providing a competitive advantage in terms of cost efficiency and sustainable operations.",
+          "accentColor": "#137000"
         },
         {
           "type": "iconCards",
-          "accent": "",
-          "heading": "Why choose our Green Last-Mile Delivery service?",
+          "accent": "Why choose our Green Last-Mile Delivery service?",
+          "heading": "",
           "lined": true,
           "intro": "",
           "columns": 3,
@@ -8273,7 +8695,8 @@
               "title": "Compliance & Ease of Deployment",
               "text": "- 3-days deployment in 30+ cities\n- Simplified contracts with no lock-ins\n- 100% vahan compliant vehicles\n- Verified drivers"
             }
-          ]
+          ],
+          "accentColor": "#137000"
         },
         {
           "type": "iconGrid",
@@ -8309,7 +8732,8 @@
           "accent": "Connect",
           "heading": "With Us",
           "image": "https://mahindralogistics.com/wp-content/uploads/2023/02/X1B6633-3.png",
-          "email": ""
+          "email": "",
+          "accentColor": "#137000"
         }
       ]
     },
@@ -8337,7 +8761,7 @@
           "heading": "Igniting Success",
           "lined": false,
           "columns": 3,
-          "pageSize": 12,
+          "pageSize": 0,
           "linkLabel": "Read More",
           "items": [
             {
@@ -8606,139 +9030,156 @@
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2025/11/Madhumita_Mukherjee.jpg",
-              "title": "",
+              "title": "Madhumita Mukherjee",
               "href": "https://mahindralogistics.com/madhumita-mukherjee",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Business Human Resources"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2025/09/Dibya.jpg",
-              "title": "",
+              "title": "Dibya Chakraborty",
               "href": "https://mahindralogistics.com/dibya-chakraborty/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Ecommerce"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Amit-Inamdar_600-x-500.jpg",
-              "title": "",
+              "title": "Amit Inamdar",
               "href": "https://mahindralogistics.com/amit-inamdar",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Administration"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Dhanshree-Pagare_600-x-500.jpg",
-              "title": "",
+              "title": "Dhanshree Pagare",
               "href": "https://mahindralogistics.com/dhanshree-pagare",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Auto"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Muna-Das_600-x-500.jpg",
-              "title": "",
+              "title": "Muna Das",
               "href": "https://mahindralogistics.com/muna-das",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "E-commerce"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2025/08/Navdeep-Momi_600-x-500.jpg",
-              "title": "",
+              "title": "Navdeep Momi",
               "href": "https://mahindralogistics.com/navdeep-momi/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "E-commerce"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Saurav-Rakshit.jpg",
-              "title": "",
+              "title": "Saurav Rakshit",
               "href": "https://mahindralogistics.com/progressing-towards-a-better-future/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Centre Of Excellence"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Sayantika-Bag.jpg",
-              "title": "",
+              "title": "Sayantika Bag",
               "href": "https://mahindralogistics.com/journey-from-acceptance-to-independence/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "E-Commerce"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Shama-Parvin-Khan.jpg",
-              "title": "",
+              "title": "Shama Parvin Khan",
               "href": "https://mahindralogistics.com/with-responsibilities-we-rise/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Express Service"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Vikrant-Panchawatkar.jpg",
-              "title": "",
+              "title": "Vikrant Panchawatkar",
               "href": "https://mahindralogistics.com/creating-innovation-creating-experience/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Operations Excellence"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Ramkrishna-Dalvi.jpg",
-              "title": "",
+              "title": "Ramkrishna Dalvi",
               "href": "https://mahindralogistics.com/create-aspirations-inspire-possibilities/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Auto Outbound"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Justin-Joseph.jpg",
-              "title": "",
+              "title": "Justin Joseph",
               "href": "https://mahindralogistics.com/delivering-a-healthier-tomorrow/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Freight Forwarding"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2024/03/Yogita-Shetye.jpg",
-              "title": "",
+              "title": "Yogita Shetye",
               "href": "https://mahindralogistics.com/yogita-shetye/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Business Associate Life Cycle Management"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2023/03/Sachita-MV.jpg",
-              "title": "",
+              "title": "Sachita MV",
               "href": "https://mahindralogistics.com/sachitha/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Air Freight"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2023/09/Angel-Priya.png",
-              "title": "",
+              "title": "Angel Priya",
               "href": "https://mahindralogistics.com/empowered-choices-lead-to-success/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Krish Enterprises, Business Associate"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2024/03/Shivangi-Singh.jpg",
-              "title": "",
+              "title": "Shivangi Singh",
               "href": "https://mahindralogistics.com/shivangi-singh",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "E-commerce"
             },
             {
               "image": "https://mahindralogistics.com/wp-content/uploads/2023/07/Satheesh-Revula.jpg",
-              "title": "",
+              "title": "Satheesh Revula",
               "href": "https://mahindralogistics.com/determined-to-achieve-determined-to-lead/",
               "tags": [
                 "Employees"
-              ]
+              ],
+              "subtitle": "Consumer & Pharma"
             }
           ]
         },
@@ -8800,7 +9241,7 @@
           "heading": "We think future",
           "lined": false,
           "columns": 3,
-          "pageSize": 12,
+          "pageSize": 0,
           "linkLabel": "Read More",
           "items": [
             {

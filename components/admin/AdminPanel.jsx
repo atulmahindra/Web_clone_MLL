@@ -28,7 +28,7 @@ const NAV_BG = "#1d2327";
 const NAV_KEY = "admin-nav-collapsed";
 // The block type menu, in groups.
 const BLOCK_GROUPS = [
-  { label: "Inner page sections", types: ["textBlock", "stats", "serviceTabs", "iconCards", "iconGrid", "mediaRows", "cardSlider", "cardGrid", "faq", "gallery", "profiles", "video", "contactForm", "ctaBanner"] },
+  { label: "Inner page sections", types: ["textBlock", "stats", "serviceTabs", "iconCards", "iconGrid", "mediaRows", "cardSlider", "hoverCarousel", "cardGrid", "faq", "gallery", "profiles", "video", "contactForm", "ctaBanner"] },
   { label: "Home page sections", types: ["carousel", "feature", "stories", "solutions", "intro", "logoCards", "insights", "people", "investor", "join", "connect"] },
   { label: "Basic", types: ["heading", "paragraph", "image", "documents", "cards"] },
 ];
@@ -57,6 +57,7 @@ const BLOCK_LABELS = {
   iconGrid: "Icon list",
   mediaRows: "Photo & text rows",
   cardSlider: "Card slider (Stories…)",
+  hoverCarousel: "Photo cards, moving (Investor outlook)",
   cardGrid: "Card grid with filters",
   faq: "FAQs",
   gallery: "Pictures",
@@ -73,7 +74,8 @@ const BLOCK_DEFAULTS = {
   iconGrid: { accent: "", heading: "", lined: true, title: "", intro: "", columns: 3, background: "", items: [] },
   mediaRows: { accent: "", heading: "", lined: true, background: "", items: [] },
   cardSlider: { accent: "Stories of", heading: "Igniting Success", lined: false, background: "", linkLabel: "Read More", items: [] },
-  cardGrid: { accent: "", heading: "", columns: 3, pageSize: 12, linkLabel: "Read More", items: [] },
+  hoverCarousel: { accent: "", heading: "", lined: true, linkLabel: "Read More", items: [] },
+  cardGrid: { accent: "", heading: "", columns: 3, pageSize: 0, linkLabel: "Read More", items: [] },
   faq: { accent: "", heading: "FAQs", lined: true, items: [] },
   gallery: { accent: "", heading: "", lined: true, title: "", columns: 1, items: [] },
   profiles: { accent: "", heading: "", columns: 3, items: [] },
@@ -616,10 +618,28 @@ function InsightsEditor({ block, onChange }) {
 
 // ---- Inner-page blocks: each one is described as a list of fields, and one editor draws them all. ----
 const RICH_HELP = "Blank line = new paragraph · start a line with “- ” for a bullet or “### ” for a small heading · **bold** · [link text](/page)";
+const HEADING_SIZES = [
+  { value: "md", label: "Normal (20px)" },
+  { value: "sm", label: "Smaller (18px)" },
+  { value: "xs", label: "Small (16px, page intros)" },
+  { value: "xxs", label: "Smallest (14px, sub-headings)" },
+];
+const ACCENT_COLOURS = [
+  { value: "", label: "Red (usual)" },
+  { value: "#137000", label: "Green (sustainability pages)" },
+  { value: "#0ba0dc", label: "Blue (mobility pages)" },
+];
 const headFields = (linedDefault) => [
   { key: "accent", label: "Heading, red part", half: true },
-  { key: "heading", label: "Heading, dark part", half: true },
+  { key: "heading", label: "Heading, dark part", half: true, help: "Leave one part empty for an all-red or all-dark heading." },
   { key: "lined", label: "Grey lines either side of the heading", type: "bool", default: linedDefault },
+  { key: "accentLast", label: "Put the red part after the dark part", type: "bool" },
+  { key: "size", label: "Heading size", type: "select", default: "md", options: HEADING_SIZES, half: true },
+  { key: "accentColor", label: "Colour of the red part", type: "select", default: "", options: ACCENT_COLOURS, half: true },
+];
+const spacingFields = [
+  { key: "padTop", label: "Space above, px (optional)", type: "number", half: true },
+  { key: "padBottom", label: "Space below, px (optional)", type: "number", half: true },
 ];
 const columnsField = (max, def) => ({
   key: "columns",
@@ -634,8 +654,9 @@ const BLOCK_SCHEMAS = {
   textBlock: [
     ...headFields(false),
     { key: "stacked", label: "Put the dark part of the heading on its own line", type: "bool" },
-    { key: "align", label: "Heading alignment", type: "select", default: "center", half: true, options: [{ value: "center", label: "Centre" }, { value: "left", label: "Left" }] },
-    { key: "anchor", label: "Anchor (for /page#anchor links, optional)", half: true },
+    { key: "align", label: "Heading alignment", type: "select", default: "center", options: [{ value: "center", label: "Centre" }, { value: "left", label: "Left" }], half: true },
+    { key: "gap", label: "Space under the heading, px", type: "number", half: true, help: "Leave empty for 20." },
+    { key: "anchor", label: "Anchor (for /page#anchor links, optional)" },
     { key: "text", label: "Text", type: "rich", rows: 5 },
     { key: "buttonLabel", label: "Button text (optional)", half: true },
     { key: "buttonHref", label: "Button link", half: true },
@@ -643,6 +664,7 @@ const BLOCK_SCHEMAS = {
   ],
   stats: [
     ...headFields(false),
+    { key: "valueColor", label: "Colour of the figures", type: "select", default: "", options: ACCENT_COLOURS },
     bgField,
     { key: "items", label: "Figures", type: "list", noun: "figure", summary: (it) => [it.value, it.label].filter(Boolean).join(" "), fields: [
       { key: "value", label: "Figure (e.g. 1,200+ or ₹6999 Crores)", half: true },
@@ -690,6 +712,7 @@ const BLOCK_SCHEMAS = {
     { key: "intro", label: "Intro text (optional)", type: "rich", rows: 2 },
     columnsField(6, 3),
     bgField,
+    ...spacingFields,
     { key: "items", label: "Items", type: "list", noun: "item", fields: [
       { key: "icon", label: "Icon", type: "image" },
       { key: "label", label: "Label", help: "Wrap words in **double asterisks** to make them bold." },
@@ -699,6 +722,7 @@ const BLOCK_SCHEMAS = {
   ],
   mediaRows: [
     ...headFields(true),
+    { key: "plain", label: "Plain: white, wide picture, no divider (e.g. a single map row)", type: "bool" },
     { key: "background", label: "Background for the tinted rows (optional)", type: "image" },
     { key: "items", label: "Rows (picture side alternates)", type: "list", noun: "row", fields: [
       { key: "image", label: "Picture", type: "image" },
@@ -708,6 +732,16 @@ const BLOCK_SCHEMAS = {
       { key: "linkLabel", label: "Link text (optional)", half: true },
       { key: "linkHref", label: "Link", half: true },
       { key: "anchor", label: "Anchor (for /page#anchor links, optional)" },
+    ] },
+  ],
+  hoverCarousel: [
+    ...headFields(true),
+    { key: "linkLabel", label: "Text shown on hover", default: "Read More" },
+    { key: "items", label: "Cards", type: "list", noun: "card", fields: [
+      { key: "image", label: "Photo (280×340)", type: "image" },
+      { key: "icon", label: "Icon shown on hover", type: "image" },
+      { key: "label", label: "Title", type: "textarea", rows: 2, help: "Press Enter to break the title onto two lines." },
+      { key: "href", label: "Link" },
     ] },
   ],
   cardSlider: [
@@ -724,13 +758,15 @@ const BLOCK_SCHEMAS = {
   ],
   cardGrid: [
     ...headFields(false),
+    { key: "variant", label: "Card style", type: "select", default: "", options: [{ value: "", label: "Story cards (grey, share button)" }, { value: "tiles", label: "Tiles with a Read More link" }] },
     columnsField(4, 3),
-    { key: "pageSize", label: "Cards before “Load more”", type: "number", default: 12, half: true },
-    { key: "linkLabel", label: "Link text on every card", default: "Read More", half: true },
+    { key: "pageSize", label: "Cards before “Load more”", type: "number", default: 0, half: true, help: "0 shows every card." },
+    { key: "linkLabel", label: "Link text on tiles", default: "Read More", half: true },
     { key: "allLabel", label: "Name of the “show all” filter", default: "All", half: true },
     { key: "items", label: "Cards", type: "list", noun: "card", fields: [
       { key: "image", label: "Picture", type: "image" },
-      { key: "title", label: "Title" },
+      { key: "title", label: "Title (or a person's name)" },
+      { key: "subtitle", label: "Small line under the title (optional, e.g. department)" },
       { key: "text", label: "Text (optional)", type: "textarea", rows: 2 },
       { key: "date", label: "Date (optional)", half: true },
       { key: "tags", label: "Filters this card belongs to", type: "tags", half: true, help: "Separate with commas, e.g. Customers, Employees" },
@@ -761,7 +797,7 @@ const BLOCK_SCHEMAS = {
     ...headFields(false),
     columnsField(4, 3),
     { key: "items", label: "People", type: "list", noun: "person", fields: [
-      { key: "image", label: "Portrait (square)", type: "image" },
+      { key: "image", label: "Portrait (370×350)", type: "image" },
       { key: "name", label: "Name", half: true },
       { key: "role", label: "Role", half: true },
       { key: "href", label: "Link to profile (optional)" },
@@ -770,6 +806,7 @@ const BLOCK_SCHEMAS = {
   video: [
     ...headFields(true),
     { key: "src", label: "Video link", help: "A YouTube or Vimeo page link, or a link to an .mp4 file." },
+    { key: "wide", label: "Full content width (otherwise 802px, centred)", type: "bool" },
     { key: "title", label: "Video name (for screen readers)" },
     { key: "poster", label: "Cover picture for .mp4 videos (optional)", type: "image" },
   ],
@@ -972,6 +1009,8 @@ function blockSummary(b) {
     }
     case "iconGrid":
       return withTitle(count(b.items, "item"));
+    case "hoverCarousel":
+      return withTitle(count(b.items, "card"));
     case "mediaRows":
       return withTitle(count(b.items, "row"));
     case "faq":
@@ -1060,8 +1099,9 @@ function BlockEditor({ block, index, total, list, onChange }) {
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField size="small" fullWidth label="Heading text" value={block.text} onChange={(e) => onChange({ ...block, text: e.target.value })} />
             <TextField select size="small" label="Size" value={block.level} onChange={(e) => onChange({ ...block, level: Number(e.target.value) })} sx={{ minWidth: 140 }}>
-              <MenuItem value={2}>Large</MenuItem>
-              <MenuItem value={3}>Medium</MenuItem>
+              <MenuItem value={2}>Large (36px)</MenuItem>
+              <MenuItem value={3}>Medium (20px)</MenuItem>
+              <MenuItem value={4}>Small (18px)</MenuItem>
             </TextField>
             <TextField select size="small" label="Align" value={block.align} onChange={(e) => onChange({ ...block, align: e.target.value })} sx={{ minWidth: 140 }}>
               <MenuItem value="left">Left</MenuItem>
@@ -1071,13 +1111,16 @@ function BlockEditor({ block, index, total, list, onChange }) {
         )}
 
         {block.type === "paragraph" && (
-          <TextField multiline minRows={3} fullWidth label="Paragraph" value={block.text} onChange={(e) => onChange({ ...block, text: e.target.value })} />
+          <TextField multiline minRows={3} fullWidth label="Paragraph" value={block.text} onChange={(e) => onChange({ ...block, text: e.target.value })} helperText="Wrap words in **double asterisks** to make them bold." />
         )}
 
         {block.type === "image" && (
           <>
             <ImageField label="Image" value={block.src} onChange={(src) => onChange({ ...block, src })} />
-            <TextField size="small" type="number" label="Height (px)" value={block.height} onChange={(e) => onChange({ ...block, height: Number(e.target.value) })} sx={{ maxWidth: 180 }} />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" type="number" label="Height (px)" value={block.height} onChange={(e) => onChange({ ...block, height: Number(e.target.value) })} sx={{ maxWidth: 180 }} />
+              <TextField size="small" fullWidth label="Description (for screen readers; empty if decorative)" value={block.alt || ""} onChange={(e) => onChange({ ...block, alt: e.target.value })} />
+            </Stack>
           </>
         )}
 
@@ -1094,7 +1137,7 @@ function BlockEditor({ block, index, total, list, onChange }) {
           <ListEditor
             items={block.items}
             onChange={(items) => onChange({ ...block, items })}
-            fields={[{ key: "title", label: "Card title" }, { key: "text", label: "Card text" }]}
+            fields={[{ key: "title", label: "Card title" }, { key: "text", label: "Card text" }, { key: "icon", label: "Icon picture link (40×40, optional)" }]}
             addLabel="card"
           />
         )}
@@ -1132,6 +1175,15 @@ function BlockEditor({ block, index, total, list, onChange }) {
             <TextField multiline minRows={2} fullWidth label="Text" value={block.text || ""} onChange={(e) => onChange({ ...block, text: e.target.value })} />
             <ImageField label="Photo (1000×560)" value={block.image} onChange={(image) => onChange({ ...block, image })} />
             <TextField size="small" fullWidth label="Photo description (for screen readers)" value={block.imageAlt || ""} onChange={(e) => onChange({ ...block, imageAlt: e.target.value })} />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+              <TextField size="small" fullWidth label="Extra link with arrow (optional, e.g. Current Openings)" value={block.extraLabel || ""} onChange={(e) => onChange({ ...block, extraLabel: e.target.value })} />
+              <TextField size="small" fullWidth label="Extra link" value={block.extraHref || ""} onChange={(e) => onChange({ ...block, extraHref: e.target.value })} />
+            </Stack>
+            <FormControlLabel
+              sx={{ alignSelf: "flex-start", mr: 0 }}
+              control={<Switch checked={block.divider !== false} onChange={(e) => onChange({ ...block, divider: e.target.checked })} />}
+              label="Thin line above the link"
+            />
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
               <TextField size="small" fullWidth label="Link text" value={block.linkLabel || ""} onChange={(e) => onChange({ ...block, linkLabel: e.target.value })} />
               <TextField size="small" fullWidth label="Link" value={block.linkHref || ""} onChange={(e) => onChange({ ...block, linkHref: e.target.value })} />

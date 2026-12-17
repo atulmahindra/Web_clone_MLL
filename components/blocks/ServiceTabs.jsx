@@ -20,10 +20,15 @@ export default function ServiceTabs({ block }) {
   const { accent, heading, tabs = [], active = 0 } = block;
   const uid = useId();
   const firstWithContent = Math.max(0, tabs.findIndex(hasContent));
-  const [current, setCurrent] = useState(hasContent(tabs[active]) ? active : firstWithContent);
+  const [current, setCurrentRaw] = useState(hasContent(tabs[active]) ? active : firstWithContent);
+  // As on the live site, the open tab is only highlighted once a visitor has picked one.
+  const [picked, setPicked] = useState(false);
+  const setCurrent = (i) => {
+    setCurrentRaw(i);
+    setPicked(true);
+  };
   const stripRef = useRef(null);
   const tabRefs = useRef([]);
-  const [edges, setEdges] = useState({ start: true, end: true });
 
   // Open the tab named in the address (#air-express) and scroll to it.
   useEffect(() => {
@@ -34,6 +39,7 @@ export default function ServiceTabs({ block }) {
       setCurrent(i);
       requestAnimationFrame(() => document.getElementById(`${uid}-strip`)?.scrollIntoView({ block: "start" }));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabs, uid]);
 
   // Keep the active tab in view in the strip.
@@ -46,17 +52,6 @@ export default function ServiceTabs({ block }) {
       strip.scrollTo({ left: Math.max(0, l - 24), behavior: "smooth" });
     }
   }, [current]);
-
-  function updateEdges() {
-    const s = stripRef.current;
-    if (!s) return;
-    setEdges({ start: s.scrollLeft <= 2, end: s.scrollLeft + s.clientWidth >= s.scrollWidth - 2 });
-  }
-  useEffect(() => {
-    updateEdges();
-    window.addEventListener("resize", updateEdges);
-    return () => window.removeEventListener("resize", updateEdges);
-  }, []);
 
   function scrollStrip(dir) {
     const s = stripRef.current;
@@ -84,16 +79,16 @@ export default function ServiceTabs({ block }) {
     <section className="tabs-block">
       {accent || heading ? (
         <div className="blk-wrap head">
-          <SectionHeading accent={accent} heading={heading} lined={block.lined !== false} />
+          <SectionHeading accent={accent} heading={heading} accentLast={block.accentLast} accentColor={block.accentColor} size={block.size} lined={block.lined !== false} />
         </div>
       ) : null}
 
       <div className="blk-wrap wide">
         <div className="strip-wrap" id={`${uid}-strip`}>
-          <button type="button" className="arrow prev" aria-label="Scroll tabs left" onClick={() => scrollStrip(-1)} disabled={edges.start}>
+          <button type="button" className="arrow prev" aria-label="Scroll tabs left" onClick={() => scrollStrip(-1)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" /><path d="M13.5 8l-4 4 4 4" /></svg>
           </button>
-          <div className="strip" ref={stripRef} onScroll={updateEdges} role="tablist" aria-label={heading || "Services"}>
+          <div className="strip" ref={stripRef} role="tablist" aria-label={heading || "Services"}>
             {tabs.map((t, i) => {
               const own = hasContent(t);
               const selected = i === current;
@@ -114,7 +109,7 @@ export default function ServiceTabs({ block }) {
                   aria-selected={selected}
                   aria-controls={`${uid}-panel`}
                   tabIndex={selected ? 0 : -1}
-                  className={`tab ${selected ? "is-active" : ""}`}
+                  className={`tab ${selected && picked ? "is-active" : ""}`}
                   onClick={() => setCurrent(i)}
                   onKeyDown={(e) => onKey(e, i)}
                 >
@@ -123,7 +118,7 @@ export default function ServiceTabs({ block }) {
               );
             })}
           </div>
-          <button type="button" className="arrow next" aria-label="Scroll tabs right" onClick={() => scrollStrip(1)} disabled={edges.end}>
+          <button type="button" className="arrow next" aria-label="Scroll tabs right" onClick={() => scrollStrip(1)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" /><path d="M10.5 8l4 4-4 4" /></svg>
           </button>
         </div>
@@ -168,22 +163,21 @@ export default function ServiceTabs({ block }) {
 
       <style jsx>{`
         .tabs-block {
-          padding: 0 0 1.875rem;
+          padding: 0 0 0.9375rem;
         }
-        .head {
-          padding-top: 1.25rem;
-          padding-bottom: 1.6rem;
+        .tabs-block .head {
+          padding-top: 2.875rem;
+          padding-bottom: 1.625rem;
         }
         .strip-wrap {
           position: relative;
-          display: flex;
-          align-items: stretch;
           background: #f6f6f6;
+          border-bottom: 1px solid #ccc;
         }
         .strip {
           display: flex;
-          flex: 1;
           min-width: 0;
+          margin-bottom: -1px;
           overflow-x: auto;
           scroll-behavior: smooth;
           scrollbar-width: none;
@@ -194,19 +188,19 @@ export default function ServiceTabs({ block }) {
         .strip :global(.tab) {
           flex: 0 0 auto;
           margin: 0;
-          padding: 1rem 2.5rem 1.06rem;
+          padding: 1rem 2.5rem 1.0625rem;
           border: 0;
-          border-bottom: 2px solid transparent;
-          background: none;
+          border-bottom: 1px solid transparent;
+          background: #f6f6f6;
           font: inherit;
-          font-size: 1rem;
-          font-weight: 600;
-          line-height: 1.5;
+          font-size: 0.875rem;
+          font-weight: 700;
+          line-height: 1.3125rem;
           color: #231f20;
           text-decoration: none;
           white-space: nowrap;
           cursor: pointer;
-          transition: color 0.2s ease, border-color 0.2s ease;
+          transition: all 0.4s;
         }
         .strip :global(.tab:hover) {
           color: #e8002f;
@@ -220,28 +214,32 @@ export default function ServiceTabs({ block }) {
           outline-offset: -2px;
         }
         .arrow {
-          flex: 0 0 auto;
+          position: absolute;
+          top: 0.625rem;
+          z-index: 1;
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 2.25rem;
+          width: 2rem;
+          height: 2rem;
           padding: 0;
           border: 0;
           background: #f6f6f6;
           cursor: pointer;
+          transition: all 0.4s;
+        }
+        .arrow.prev {
+          left: 0;
+        }
+        .arrow.next {
+          right: 0;
         }
         .arrow svg {
-          width: 1.35rem;
-          height: 1.35rem;
+          width: 1.375rem;
+          height: 1.375rem;
           fill: none;
           stroke: #231f20;
-          stroke-width: 1.4;
-        }
-        .arrow:disabled {
-          cursor: default;
-        }
-        .arrow:disabled svg {
-          stroke: #bbb;
+          stroke-width: 1.5;
         }
         .arrow:focus-visible {
           outline: 2px solid #e8002f;
@@ -269,17 +267,17 @@ export default function ServiceTabs({ block }) {
         .tab-card {
           position: relative;
           margin: -3.125rem 3.125rem 0;
-          padding: 2.5rem 2.8rem 0.95rem;
+          padding: 2.5rem 2.8125rem 1rem;
           background: #fff;
         }
         .tab-card.no-img {
           margin-top: 0;
         }
         .tab-card-title {
-          margin: 0 0 0.5rem;
+          margin: 0 0 0.25rem;
           font-size: 1.125rem;
-          font-weight: 600;
-          line-height: 1.33;
+          font-weight: 700;
+          line-height: 1.5rem;
           color: #202020;
         }
         .tab-card-text {

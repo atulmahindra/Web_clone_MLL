@@ -12,8 +12,8 @@ function linkProps(href) {
 
 function Chevron({ dir }) {
   return (
-    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-      <path d={dir < 0 ? "M7.5 2 3.5 6l4 4" : "M4.5 2l4 4-4 4"} fill="none" stroke="currentColor" strokeWidth="1.4" />
+    <svg width="8" height="10" viewBox="0 0 8 10" aria-hidden="true">
+      <path d={dir < 0 ? "M5.5 1 1.5 5l4 4" : "M2.5 1l4 4-4 4"} fill="none" stroke="currentColor" strokeWidth="0.9" />
     </svg>
   );
 }
@@ -175,9 +175,11 @@ export default function StoriesSection({ block }) {
       </div>
 
       <style jsx>{`
+        /* Measured on live at 1401px: a 366px panel (468px photo + 38px "View All" bar), tabs 30px
+           from the top, three 305px cards 32px apart. */
         .stories {
           display: grid;
-          grid-template-columns: 26.4% minmax(0, 1fr);
+          grid-template-columns: 26.125% minmax(0, 1fr);
           background-color: #f3f3f3;
           background-position: center;
           background-repeat: no-repeat;
@@ -187,64 +189,72 @@ export default function StoriesSection({ block }) {
         }
 
         .panel {
+          position: relative;
+          z-index: 1;
           display: flex;
           flex-direction: column;
           color: #fff;
           text-decoration: none;
+          background: #e8002f;
         }
         .panel img,
         .panel-fill {
           display: block;
-          /* natural height sets the section height; grows (cropping) if the cards column is taller */
+          /* the photo's shape sets the section height; it grows (cropping) if the cards column is taller */
           flex: 1 0 auto;
           width: 100%;
+          aspect-ratio: 366 / 468;
           object-fit: cover;
           object-position: top;
           background: #222;
+          box-shadow: 11px 10px 38px rgba(46, 63, 99, 0.15);
         }
         .bar {
-          padding: 0.7rem 1rem;
-          font-size: 0.9375rem;
+          padding: 0.625rem 1rem;
+          font-size: 0.875rem;
+          font-weight: 700;
+          line-height: 1.1375rem;
           text-align: center;
-          background: #d7262e;
-          transition: background 0.2s ease;
+          transition: background 0.4s ease;
         }
         .panel:hover .bar {
-          background: #b81e25;
-          text-decoration: underline;
+          background: #c8022a;
         }
 
         .main {
           display: flex;
           flex-direction: column;
           min-width: 0;
-          padding: 3.25rem 0 3rem 2rem;
+          padding: 1.875rem 0 1.5rem 1.25rem;
         }
 
         .tabs {
           position: relative;
           display: flex;
-          margin-right: 1.5rem;
-          border-bottom: 1px solid #c8c8c8;
+          gap: 0.625rem;
+          margin: 0 0.25rem 0 0.625rem;
+          border-bottom: 1px solid #464646;
         }
         .tab {
           margin-bottom: -1px;
-          padding: 0.9rem 1.25rem;
+          padding: 1rem 1.25rem 0.9375rem;
           font: inherit;
-          font-size: 0.9375rem;
+          font-size: 0.875rem;
+          font-weight: 700;
+          line-height: 1.3125rem;
           color: #231f20;
           background: none;
           border: 0;
-          border-bottom: 2px solid transparent;
+          border-bottom: 1px solid transparent;
           cursor: pointer;
-          transition: color 0.3s ease;
+          transition: color 0.4s ease;
         }
         .tab:hover {
-          color: #d7262e;
+          color: #e8002f;
         }
         .tab.is-active {
-          color: #d7262e;
-          border-bottom-color: #d7262e;
+          color: #e8002f;
+          border-bottom-color: #e8002f;
         }
         /* once measured, the sliding indicator replaces the per-tab underline */
         .tabs.has-indicator .tab.is-active {
@@ -255,8 +265,8 @@ export default function StoriesSection({ block }) {
           left: 0;
           bottom: -1px;
           width: 0;
-          height: 2px;
-          background: #d7262e;
+          height: 1px;
+          background: #e8002f;
           opacity: 0;
           transition: transform 0.35s ease, width 0.35s ease;
         }
@@ -265,32 +275,33 @@ export default function StoriesSection({ block }) {
         }
         .tab:focus-visible,
         .arrow:focus-visible {
-          outline: 2px solid #d7262e;
+          outline: 2px solid #e8002f;
           outline-offset: 2px;
         }
 
+        /* Small grey outline arrows above the cards' top right corner. */
         .arrows {
           display: flex;
           justify-content: flex-end;
-          gap: 0.6rem;
-          margin: 2rem 0.75rem 1.25rem 0;
+          gap: 0.75rem;
+          margin: 1.4375rem 1.625rem 0.5625rem 0;
         }
         .arrow {
           display: grid;
           place-items: center;
-          width: 30px;
-          height: 30px;
+          width: 1.125rem;
+          height: 1.125rem;
           padding: 0;
-          color: #231f20;
+          color: #6f6f6f;
           background: transparent;
-          border: 1px solid #231f20;
+          border: 1px solid #6f6f6f;
           border-radius: 50%;
           cursor: pointer;
           transition: color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
         }
         .arrow:hover:not(:disabled) {
-          color: #d7262e;
-          border-color: #d7262e;
+          color: #e8002f;
+          border-color: #e8002f;
         }
         .arrow:disabled {
           opacity: 0.3;
@@ -316,7 +327,8 @@ export default function StoriesSection({ block }) {
         .track {
           display: flex;
           gap: 2rem;
-          padding: 0 0.75rem 0.25rem 0;
+          margin: 0 1.25rem 0 1rem;
+          padding: 0 0 0.25rem;
           overflow-x: auto;
           scroll-snap-type: x mandatory;
           scrollbar-width: none;
@@ -340,34 +352,36 @@ export default function StoriesSection({ block }) {
         .img-fill {
           display: block;
           width: 100%;
-          aspect-ratio: 465 / 320;
+          aspect-ratio: 305 / 203;
           object-fit: cover;
           object-position: center top;
           background: #ddd;
         }
         .story-title {
-          margin: 0.9rem 0 0;
-          font-size: 0.875rem;
-          line-height: 1.4;
-          color: #444;
+          margin: 0.9375rem 0 0;
+          font-size: 0.8125rem;
+          line-height: 1.5;
+          color: #464646;
           text-align: justify;
         }
         .story-name {
           margin: 0.5rem 0 0;
-          font-size: 0.875rem;
+          font-size: 0.8125rem;
           font-weight: 600;
+          line-height: 1.5;
           color: #231f20;
         }
         .story-role {
-          margin: 0.1rem 0 0;
+          margin: 0;
           font-size: 0.75rem;
+          line-height: 1.5;
           color: #777;
         }
         .story-link {
           display: inline-block;
-          margin-top: 0.35rem;
-          font-size: 0.875rem;
-          color: #d7262e;
+          font-size: 0.8125rem;
+          line-height: 1.5;
+          color: #e8002f;
           text-decoration: none;
         }
         .story-link:hover {

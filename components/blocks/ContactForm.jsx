@@ -74,7 +74,7 @@ export default function ContactForm({ block }) {
       <div className="photo" style={image ? { backgroundImage: `url("${image}")` } : undefined} />
       <div className="form-side">
         <div id={`${uid}-h`} className="head">
-          <SectionHeading accent={accent} heading={heading} align="left" />
+          <SectionHeading accent={accent} heading={heading} accentLast={block.accentLast} accentColor={block.accentColor} size={block.size} align="left" />
         </div>
         {sent ? (
           <p className="thanks" role="status">
@@ -130,20 +130,21 @@ export default function ContactForm({ block }) {
                 </p>
               ) : null}
             </div>
-            <div className="field">
-              <label className="sr" htmlFor={`${uid}-remarks`}>
-                Remarks (required)
-              </label>
+            {/* "Remarks" is a floating label, as on live: it shrinks to the top edge once the box is in use. */}
+            <div className={`field floating ${values.remarks ? "filled" : ""}`}>
               <textarea
                 id={`${uid}-remarks`}
                 rows={3}
                 maxLength={LIMIT}
-                placeholder="Remarks*"
                 value={values.remarks || ""}
                 onChange={set("remarks")}
                 aria-invalid={errors.remarks ? true : undefined}
                 aria-describedby={`${uid}-count${errors.remarks ? ` ${uid}-remarks-err` : ""}`}
               />
+              <label className="float-label" htmlFor={`${uid}-remarks`}>
+                Remarks<span aria-hidden="true">*</span>
+                <span className="sr"> (required)</span>
+              </label>
               <p className="count" id={`${uid}-count`}>
                 {left} characters left
               </p>
@@ -166,22 +167,24 @@ export default function ContactForm({ block }) {
           grid-template-columns: 1fr 1fr;
           background: #fff;
         }
+        /* Measured on live /contract-logistics (its form is Bootstrap-styled, inside an iframe). */
         .photo {
-          min-height: 32rem;
+          min-height: 39.9375rem;
           background-color: #4b5d70;
           background-size: cover;
           background-position: center;
         }
         .form-side {
-          padding: 2.2rem 5.1rem 3rem 4.9rem;
+          padding: 2.1875rem 4.375rem 1.3125rem;
         }
         .head {
-          margin-bottom: 0.5rem;
+          margin: 0 0 0.375rem 0.625rem;
         }
         form {
-          max-width: 33.5rem;
+          padding: 0 0.75rem;
         }
         .field {
+          position: relative;
           margin-bottom: 1rem;
         }
         input,
@@ -191,15 +194,16 @@ export default function ContactForm({ block }) {
           box-sizing: border-box;
           width: 100%;
           margin: 0;
-          padding: 0 0.8rem;
-          border: 1px solid #c8c8c8;
+          padding: 0.375rem 0.75rem;
+          border: 1px solid #ced4da;
           border-radius: 0;
           background: #fff;
           font: inherit;
-          font-size: 0.8125rem;
-          color: #231f20;
+          font-size: 0.75rem;
+          line-height: 1.5;
+          color: #212529;
           outline: none;
-          transition: border-color 0.2s ease;
+          transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
         }
         input,
         select {
@@ -207,31 +211,54 @@ export default function ContactForm({ block }) {
         }
         select {
           appearance: none;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23231f20' stroke-width='1.5'/%3E%3C/svg%3E");
+          border-radius: 4px;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
           background-repeat: no-repeat;
-          background-position: right 0.9rem center;
+          background-position: right 0.75rem center;
+          background-size: 16px 12px;
           padding-right: 2.25rem;
         }
         textarea {
           height: 3.75rem;
-          padding-top: 1rem;
+          padding: 1rem 0.75rem;
           resize: vertical;
         }
-        input::placeholder,
-        textarea::placeholder {
-          color: #6b6b6b;
+        input::placeholder {
+          color: #6c757d;
         }
         input:focus,
         select:focus,
         textarea:focus {
-          border-color: #231f20;
+          border-color: #86b7fe;
+          box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.25);
         }
         [aria-invalid="true"] {
           border-color: #e8002f;
         }
+        .float-label {
+          position: absolute;
+          top: 1rem;
+          left: 0.75rem;
+          font-size: 0.8125rem;
+          line-height: 1;
+          color: #6c757d;
+          pointer-events: none;
+          transform-origin: 0 0;
+          transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+        }
+        .floating:focus-within textarea,
+        .floating.filled textarea {
+          padding: 1.625rem 0.75rem 0.625rem;
+        }
+        .floating:focus-within .float-label,
+        .floating.filled .float-label {
+          opacity: 0.65;
+          transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+        }
         .count {
-          margin: 0.3rem 0 0;
-          font-size: 0.875rem;
+          margin: 0;
+          font-size: 0.8125rem;
+          line-height: 1.5;
           color: #231f20;
         }
         .err {
@@ -240,19 +267,22 @@ export default function ContactForm({ block }) {
           color: #c00027;
         }
         .submit {
-          margin-top: 0.4rem;
-          padding: 0.5rem 1.3rem;
-          border: 0;
+          margin: 0;
+          padding: 0.375rem 1.25rem;
+          border: 1px solid #e8002f;
           background: #e8002f;
           font: inherit;
-          font-size: 0.8125rem;
+          font-size: 0.75rem;
           font-weight: 600;
+          line-height: 1.5;
           color: #fff;
           text-transform: uppercase;
           cursor: pointer;
+          transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
         }
         .submit:hover {
-          background: #c00027;
+          background: #970421;
+          border-color: #970421;
         }
         .submit:focus-visible {
           outline: 2px solid #231f20;
@@ -276,15 +306,20 @@ export default function ContactForm({ block }) {
           clip: rect(0 0 0 0);
           white-space: nowrap;
         }
-        @media (max-width: 900px) {
+        /* Live stacks the photo above the form from tablet width down. */
+        @media (max-width: 1024px) {
+          .contact {
+            grid-template-columns: 1fr;
+          }
+          .photo {
+            min-height: 21.875rem;
+            background-position: center top;
+          }
           .form-side {
             padding: 2rem 1.5rem 2.5rem;
           }
         }
         @media (max-width: 767px) {
-          .contact {
-            grid-template-columns: 1fr;
-          }
           .photo {
             min-height: 14rem;
           }

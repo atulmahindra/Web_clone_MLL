@@ -88,10 +88,12 @@ function ScrollList({ children }) {
         .scroll-wrap {
           position: relative;
           height: 22.5rem;
+          margin-right: 0.375rem;
         }
         .scroll-list {
+          box-sizing: border-box;
           height: 100%;
-          padding-right: 1.75rem;
+          padding: 0 1.5625rem 0 0.9375rem;
           overflow-y: auto;
           scrollbar-width: none;
         }
@@ -126,7 +128,7 @@ function ScrollList({ children }) {
           position: absolute;
           left: 0;
           right: 0;
-          background: #d7262e;
+          background: #e8002f;
           border-radius: 4px;
           cursor: grab;
         }
@@ -136,6 +138,7 @@ function ScrollList({ children }) {
         @media (max-width: 900px) {
           .scroll-wrap {
             height: 20rem;
+            margin-right: 0;
           }
         }
       `}</style>
@@ -268,49 +271,55 @@ export default function InsightsSection({ block }) {
           font-family: "Georama", Arial, Helvetica, sans-serif;
           font-stretch: semi-expanded;
         }
+        /* 1200px row with 15px gutters; 41px of white under the closing line */
         .inner {
           box-sizing: border-box;
-          max-width: 1200px;
+          max-width: 75rem;
           margin: 0 auto;
-          padding: 2.5rem 1.25rem 0;
+          padding: 2.5rem 0.9375rem 2.5625rem;
         }
         .insights-heading {
-          margin: 0 0 1.5rem;
+          margin: 0 0 0.625rem;
           font-size: 1.25rem;
-          font-weight: 400;
-          line-height: 1.2;
+          font-weight: 700;
+          line-height: 1.3333;
           text-align: center;
-          color: #231f20;
+          color: #202020;
         }
         .accent {
-          color: #d7262e;
+          color: #e8002f;
         }
 
+        /* Live: bold 14px titles, a 1px red line under the open tab, a light grey rule. */
         .tabs {
           position: relative;
           display: flex;
-          gap: 2rem;
-          margin: 0 0 1rem 0.75rem;
-          border-bottom: 1px solid #c8c8c8;
+          margin: 0 0 0.9375rem 0.625rem;
+          border-bottom: 1px solid #ccc;
         }
         .tab {
-          margin-bottom: -1px;
-          padding: 0.9rem 1.25rem;
+          padding: 1rem 2.25rem 1rem 0.1875rem;
           font: inherit;
           font-size: 0.875rem;
+          font-weight: 700;
+          line-height: 1.3125rem;
+          text-align: left;
           color: #231f20;
           background: none;
           border: 0;
-          border-bottom: 2px solid transparent;
+          border-bottom: 1px solid transparent;
           cursor: pointer;
-          transition: color 0.3s ease;
+          transition: color 0.4s ease;
+        }
+        .tab:not(:last-child) {
+          margin-right: 3.125rem;
         }
         .tab:hover,
         .tab.is-active {
-          color: #d7262e;
+          color: #e8002f;
         }
         .tab.is-active {
-          border-bottom-color: #d7262e;
+          border-bottom-color: #e8002f;
         }
         .tabs.has-indicator .tab.is-active {
           border-bottom-color: transparent;
@@ -318,31 +327,37 @@ export default function InsightsSection({ block }) {
         .indicator {
           position: absolute;
           left: 0;
-          bottom: -1px;
+          bottom: 0;
           width: 0;
-          height: 2px;
-          background: #d7262e;
+          height: 1px;
+          background: #e8002f;
           opacity: 0;
-          transition: transform 0.35s ease, width 0.35s ease;
+          transition: transform 0.4s ease-in-out, width 0.4s ease-in-out;
         }
         .tabs.has-indicator .indicator {
           opacity: 1;
         }
         .tab:focus-visible {
-          outline: 2px solid #d7262e;
+          outline: 2px solid #e8002f;
           outline-offset: 2px;
         }
 
+        /* 5px wider than the text column on each side, like the live inner section */
         .panels {
           display: grid;
-          padding: 0 0 2.5rem 0.75rem;
-          border-bottom: 1px solid #c8c8c8;
+          margin: 0 -0.3125rem;
+        }
+        /* closing line 15px under the columns, as wide as the text column */
+        .panels::after {
+          content: "";
+          grid-area: 2 / 1;
+          margin: 0.9375rem 0.3125rem 0;
+          border-top: 1px solid #b7b7b7;
         }
         .tabpanel {
           grid-area: 1 / 1;
           display: grid;
-          grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-          gap: 2rem;
+          grid-template-columns: 58.1356% minmax(0, 1fr);
           align-items: start;
           min-width: 0;
           visibility: hidden;
@@ -357,37 +372,48 @@ export default function InsightsSection({ block }) {
           transition: opacity 0.45s ease 0.05s, transform 0.45s ease 0.05s;
         }
 
+        .featured {
+          min-width: 0;
+          padding: 0 0.9375rem;
+        }
         .featured-link {
           display: block;
-          color: #231f20;
+          color: #000;
           text-decoration: none;
         }
         .featured img,
         .img-fill {
           display: block;
           width: 100%;
+          max-width: 40.625rem;
+          margin: 0 auto;
           aspect-ratio: 650 / 321;
           object-fit: cover;
           background: #eee;
         }
         .featured-title {
           display: block;
-          margin-top: 0.9rem;
-          font-size: 0.875rem;
-          line-height: 1.4;
+          margin-top: 0.625rem;
+          font-size: 0.75rem;
+          font-weight: 800;
+          line-height: 1.5;
+          transition: color 0.3s;
         }
         .featured-link:hover .featured-title {
-          color: #d7262e;
+          color: #e8002f;
         }
         .more {
           display: inline-block;
-          margin-top: 0.5rem;
+          padding: 0.625rem 0;
           font-size: 0.875rem;
-          color: #d7262e;
+          font-weight: 500;
+          line-height: 1;
+          color: #e8002f;
           text-decoration: none;
+          transition: color 0.3s;
         }
         .more:hover {
-          text-decoration: underline;
+          color: #c8022a;
         }
 
         /* Divider line after every item, as on the live site (Elementor divider:
@@ -407,10 +433,10 @@ export default function InsightsSection({ block }) {
         }
         .item {
           display: grid;
-          grid-template-columns: 6.25rem minmax(0, 1fr);
-          gap: 0.75rem;
-          align-items: start;
-          color: #231f20;
+          grid-template-columns: 6.3125rem minmax(0, 1fr);
+          gap: 0.625rem;
+          align-items: center;
+          color: #000;
           text-decoration: none;
         }
         .item img,
@@ -422,17 +448,19 @@ export default function InsightsSection({ block }) {
           background: #eee;
         }
         .item-title {
-          font-size: 0.8125rem;
-          line-height: 1.35;
+          font-size: 0.75rem;
+          font-weight: 800;
+          line-height: 1.5;
           text-align: justify;
+          transition: color 0.3s;
         }
         .item:hover .item-title {
-          color: #d7262e;
+          color: #e8002f;
         }
         .featured-link:focus-visible,
         .item:focus-visible,
         .more:focus-visible {
-          outline: 2px solid #d7262e;
+          outline: 2px solid #e8002f;
           outline-offset: 2px;
         }
 
@@ -452,11 +480,13 @@ export default function InsightsSection({ block }) {
             font-size: 1.125rem;
           }
           .tabs {
-            gap: 0.5rem;
             margin-left: 0;
           }
-          .panels {
-            padding-left: 0;
+          .tab {
+            padding-right: 1.25rem;
+          }
+          .tab:not(:last-child) {
+            margin-right: 1rem;
           }
           .item {
             grid-template-columns: 5rem minmax(0, 1fr);

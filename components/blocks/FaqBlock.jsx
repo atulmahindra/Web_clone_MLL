@@ -14,7 +14,7 @@ export default function FaqBlock({ block }) {
     <section className="faq">
       <div className="blk-wrap">
         <div className="head">
-          <SectionHeading accent={accent} heading={heading} lined={block.lined !== false} />
+          <SectionHeading accent={accent} heading={heading} accentLast={block.accentLast} accentColor={block.accentColor} size={block.size} lined={block.lined !== false} />
         </div>
         <div className="list">
           {items.map((it, i) => {
@@ -30,12 +30,18 @@ export default function FaqBlock({ block }) {
                     aria-controls={`${uid}-a${i}`}
                     onClick={() => setOpen(isOpen ? -1 : i)}
                   >
-                    <span>{it.q}</span>
                     <span className="sign" aria-hidden="true" />
+                    <span>{it.q}</span>
                   </button>
                 </h3>
-                <div className="a" id={`${uid}-a${i}`} role="region" aria-labelledby={`${uid}-q${i}`} hidden={!isOpen}>
-                  <RichText text={it.a} />
+                {/* Slides open and shut (live: jQuery slideDown/Up, about 0.4s); hidden from screen readers
+                    and the tab order while shut. */}
+                <div className="a-wrap" id={`${uid}-a${i}`} role="region" aria-labelledby={`${uid}-q${i}`}>
+                  <div className="a-clip">
+                    <div className="a">
+                      <RichText text={it.a} />
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -44,17 +50,21 @@ export default function FaqBlock({ block }) {
       </div>
 
       <style jsx>{`
+        /* Measured on the live pharmaceutical and b2b-express pages. */
         .faq {
-          padding: 0.75rem 0 2.5rem;
+          padding: 1.3125rem 0 1.25rem;
         }
         .head {
-          margin-bottom: 1.5rem;
+          margin-bottom: 1.625rem;
+        }
+        .list {
+          margin-left: 5rem;
         }
         .item {
-          border-bottom: 1px solid #ddd;
+          border: 1px solid #d5d8dc;
         }
-        .item:first-child {
-          border-top: 1px solid #ddd;
+        .item + .item {
+          border-top: 0;
         }
         .q-wrap {
           margin: 0;
@@ -62,33 +72,28 @@ export default function FaqBlock({ block }) {
         .q {
           display: flex;
           align-items: center;
-          justify-content: space-between;
-          gap: 1rem;
           width: 100%;
-          padding: 0.95rem 0.25rem;
+          padding: 0.9375rem 1.25rem;
           border: 0;
           background: none;
           font: inherit;
-          font-size: 0.9375rem;
-          font-weight: 600;
-          line-height: 1.4;
-          color: #231f20;
+          font-size: 0.8125rem;
+          font-weight: 700;
+          line-height: 1;
+          color: #e8002f;
           text-align: left;
           cursor: pointer;
-        }
-        .q:hover,
-        .item.open .q {
-          color: #e8002f;
+          transition: all 0.4s;
         }
         .q:focus-visible {
           outline: 2px solid #e8002f;
-          outline-offset: 2px;
+          outline-offset: -2px;
         }
+        /* Plus / minus with round ends, swapped instantly as on live. */
         .sign {
           position: relative;
-          flex: 0 0 auto;
-          width: 0.8rem;
-          height: 0.8rem;
+          flex: 0 0 1.21875rem;
+          height: 0.6875rem;
         }
         .sign::before,
         .sign::after {
@@ -96,22 +101,60 @@ export default function FaqBlock({ block }) {
           position: absolute;
           left: 0;
           top: 50%;
-          width: 100%;
-          border-top: 2px solid currentColor;
-          transform: translateY(-50%);
-          transition: transform 0.2s ease;
+          width: 0.6875rem;
+          height: 0.1875rem;
+          margin-top: -0.09375rem;
+          border-radius: 0.1rem;
+          background: currentColor;
         }
         .sign::after {
-          transform: translateY(-50%) rotate(90deg);
+          transform: rotate(90deg);
         }
         .item.open .sign::after {
-          transform: translateY(-50%) rotate(0deg);
+          display: none;
+        }
+        .a-wrap {
+          display: grid;
+          grid-template-rows: 0fr;
+          visibility: hidden;
+          transition: grid-template-rows 0.4s cubic-bezier(0.445, 0.05, 0.55, 0.95), visibility 0s 0.4s;
+        }
+        .item.open .a-wrap {
+          grid-template-rows: 1fr;
+          visibility: visible;
+          transition: grid-template-rows 0.4s cubic-bezier(0.445, 0.05, 0.55, 0.95), visibility 0s;
+        }
+        .a-clip {
+          min-height: 0;
+          overflow: hidden;
         }
         .a {
-          padding: 0 0.25rem 1.1rem;
+          padding: 0.9375rem 1.25rem;
+          border-top: 1px solid #d5d8dc;
           font-size: 0.8125rem;
-          line-height: 1.6;
+          line-height: 1.5;
           color: #464646;
+        }
+        .faq .a :global(p) {
+          text-align: justify;
+        }
+        @media (max-width: 767px) {
+          .list {
+            margin-left: 0;
+          }
+          .q {
+            padding: 0.75rem 0.9375rem;
+            line-height: 1.3;
+          }
+          .a {
+            padding: 0.4375rem 0.9375rem;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .a-wrap,
+          .item.open .a-wrap {
+            transition: none;
+          }
         }
       `}</style>
     </section>

@@ -101,37 +101,30 @@ export default function RichText({ text = "", bullets = "disc", className = "" }
         .rt :global(a:hover) {
           text-decoration: underline;
         }
-        /* Check-circle bullets, as in the "Why choose …" cards */
+        /* Check-circle bullets, as in the "Why choose …" cards: the live site's tick image,
+           spacing as measured there (3.2px above/below each item, 8px between, none after the last). */
         .rt.check ul {
           list-style: none;
           padding-left: 0;
         }
         .rt.check li {
           position: relative;
-          padding-left: 1.6em;
-          margin-bottom: 0.85em;
+          padding: 0.2rem 0 0.2rem 1.4625rem;
+          margin-bottom: 0.5rem;
+        }
+        .rt.check li:last-child {
+          margin-bottom: 0;
+          padding-bottom: 0;
         }
         .rt.check li::before {
           content: "";
           position: absolute;
           left: 0;
-          top: 0.15em;
-          width: 1.05em;
-          height: 1.05em;
-          border: 1.5px solid #333;
-          border-radius: 50%;
-          box-sizing: border-box;
-        }
-        .rt.check li::after {
-          content: "";
-          position: absolute;
-          left: 0.33em;
-          top: 0.38em;
-          width: 0.28em;
-          height: 0.5em;
-          border: solid #333;
-          border-width: 0 1.5px 1.5px 0;
-          transform: rotate(45deg);
+          top: 0.3875rem;
+          /* a 17.6px tick inside 2.4px of padding, as on live */
+          width: 1.4rem;
+          height: 1.4rem;
+          background: url("https://mahindralogistics.com/wp-content/uploads/2023/03/tick.png") center / 1.1rem 1.1rem no-repeat;
         }
       `}</style>
     </div>

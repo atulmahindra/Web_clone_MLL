@@ -10,7 +10,7 @@ export default function IconCards({ block }) {
       <div className="blk-wrap">
         {accent || heading ? (
           <div className="head">
-            <SectionHeading accent={accent} heading={heading} lined={block.lined !== false} />
+            <SectionHeading accent={accent} heading={heading} accentLast={block.accentLast} accentColor={block.accentColor} size={block.size} lined={block.lined !== false} />
           </div>
         ) : null}
         {intro ? (
@@ -45,18 +45,22 @@ export default function IconCards({ block }) {
       </div>
 
       <style jsx>{`
+        /* Measured on live protrucking (with texture) and ocean-freight (plain). */
         .icon-cards {
-          padding: 1.25rem 0 2.5rem;
-          background-size: cover;
-          background-position: center;
+          padding: 1.875rem 0 0.625rem;
+          /* The live texture is tiled at its own size, with no colour behind it. */
+          background-repeat: repeat;
+          background-position: 0 0;
         }
         .icon-cards.has-bg {
           padding-top: 2.5rem;
-          padding-bottom: 3.1rem;
-          background-color: #ececec;
+          padding-bottom: 3.125rem;
         }
         .head {
-          margin-bottom: 0.9rem;
+          margin-bottom: 1.3125rem;
+        }
+        .has-bg .head {
+          margin-bottom: 0.625rem;
         }
         .ic-intro {
           margin: 0 0 1.25rem;
@@ -74,16 +78,15 @@ export default function IconCards({ block }) {
           list-style: none;
         }
         .ic-card {
-          min-height: 12.9rem;
           padding: 0.625rem 0.94rem 1.25rem;
-          border: 1px solid #8f8f8f;
-          background: rgba(255, 255, 255, 0.55);
+          border: 1px solid #7a7979;
+          background: #fff;
         }
         .ic-head {
           display: flex;
           align-items: center;
           gap: 0.5rem;
-          margin-bottom: 0.9rem;
+          margin-bottom: 0.625rem;
         }
         .icon {
           flex: 0 0 auto;
@@ -105,8 +108,8 @@ export default function IconCards({ block }) {
           color: #464646;
         }
         .text {
-          font-size: 0.8125rem;
-          line-height: 1.45;
+          font-size: 0.75rem;
+          line-height: 1.5;
           color: #464646;
         }
         .more {
@@ -120,18 +123,11 @@ export default function IconCards({ block }) {
         .more:hover {
           text-decoration: underline;
         }
-        @media (max-width: 1000px) {
-          .grid {
-            grid-template-columns: repeat(min(var(--cols), 2), minmax(0, 1fr));
-          }
-        }
+        /* Live keeps the set number of columns down to 768px, then stacks. */
         @media (max-width: 767px) {
           .grid {
             grid-template-columns: 1fr;
             padding: 0;
-          }
-          .ic-card {
-            min-height: 0;
           }
         }
       `}</style>

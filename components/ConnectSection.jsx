@@ -44,32 +44,33 @@ export default function ConnectSection({ block }) {
       </div>
 
       <style jsx>{`
+        /* Measured on live (home and investor relations use the same widget). */
         .connect {
-          padding: 3.125rem 0 3.75rem;
-          background-color: #f1f1f1;
+          padding: 3.125rem 0 4.375rem;
+          /* the pattern is a see-through PNG laid over the white page, as on live */
+          background-color: #fff;
           background-position: top center;
           background-repeat: no-repeat;
           background-size: cover;
           color: #231f20;
           font-family: "Georama", Arial, Helvetica, sans-serif;
-          font-stretch: semi-expanded;
         }
         .inner {
           box-sizing: border-box;
-          max-width: 1200px;
+          max-width: 1300px;
           margin: 0 auto;
-          padding: 0 1.25rem;
+          padding: 0 1.5625rem;
         }
         .connect-heading {
-          margin: 0 0 1.25rem;
+          margin: 0 0 0.5625rem;
           font-size: 1.25rem;
-          font-weight: 400;
-          line-height: 1.25;
+          font-weight: 700;
+          line-height: 1.3333;
           text-align: center;
-          color: #231f20;
+          color: #202020;
         }
         .accent {
-          color: #d7262e;
+          color: #e8002f;
         }
 
         .contact-list {
@@ -84,7 +85,7 @@ export default function ConnectSection({ block }) {
           display: flex;
           flex-direction: column;
           align-items: center;
-          padding: 1.875rem 1rem 1.5rem;
+          padding: 1.875rem 0 1.25rem;
           text-align: center;
           background: #fff;
           transition: box-shadow 0.3s ease;
@@ -95,9 +96,8 @@ export default function ConnectSection({ block }) {
         }
         .contact-icon {
           display: block;
-          width: 2.875rem;
-          height: 2.875rem;
-          margin-bottom: 0.625rem;
+          width: 3.125rem;
+          height: 3.125rem;
         }
         /* a line break typed in the title is kept */
         .contact-title {
@@ -109,28 +109,33 @@ export default function ConnectSection({ block }) {
           color: #231f20;
         }
         .contact-email {
-          margin-top: 0.75rem;
+          margin: 0.625rem 0 1rem;
+          padding: 0 0.625rem;
           font-size: 0.8125rem;
-          font-weight: 300;
+          line-height: 1.5;
           color: #e8002f;
           text-decoration: none;
           overflow-wrap: anywhere;
+          transition: color 0.3s;
         }
         .contact-email:hover {
-          text-decoration: underline;
+          color: #202020;
+          font-weight: 700;
+          text-decoration: none;
         }
         .contact-button {
-          margin-top: 0.375rem;
+          margin-top: 1px;
           padding: 0.75rem 1.25rem 0.6875rem 1rem;
           font-size: 0.75rem;
           line-height: 1;
           color: #fff;
-          background: #d7262e;
+          background: #e8002f;
           text-decoration: none;
-          transition: background 0.2s ease;
+          transition: all 0.3s;
         }
         .contact-button:hover {
-          background: #b81e25;
+          background: #c8022a;
+          font-weight: 700;
           text-decoration: none;
         }
         .contact-email:focus-visible,

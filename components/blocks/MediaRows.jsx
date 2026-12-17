@@ -2,23 +2,24 @@ import RichText, { linkProps } from "./RichText";
 import SectionHeading from "./SectionHeading";
 
 // Photo and text side by side, swapping sides on every row; odd rows sit on the grey texture.
+// "plain": one white row, wide photo + narrow text, no divider (the regional-distribution map).
 export default function MediaRows({ block }) {
-  const { accent, heading, items = [], background } = block;
+  const { accent, heading, items = [], background, plain } = block;
   return (
-    <section className="media-rows">
+    <section className={`media-rows ${plain ? "is-plain" : ""}`}>
       {accent || heading ? (
         <div className="blk-wrap head">
-          <SectionHeading accent={accent} heading={heading} lined={block.lined !== false} />
+          <SectionHeading accent={accent} heading={heading} accentLast={block.accentLast} accentColor={block.accentColor} size={block.size} lined={block.lined !== false} />
         </div>
       ) : null}
       {items.map((it, i) => {
-        const flip = i % 2 === 1;
+        const flip = !plain && i % 2 === 1;
         return (
           <div
             key={i}
             id={it.anchor || undefined}
-            className={`row ${flip ? "flip" : "tinted"}`}
-            style={!flip && background ? { backgroundImage: `url("${background}")` } : undefined}
+            className={`row ${plain ? "plain" : flip ? "flip" : "tinted"}`}
+            style={!plain && !flip && background ? { backgroundImage: `url("${background}")` } : undefined}
           >
             <div className="blk-wrap row-inner">
               <div className="media">{it.image ? <img src={it.image} alt={it.imageAlt || ""} loading="lazy" /> : null}</div>
@@ -39,66 +40,87 @@ export default function MediaRows({ block }) {
       })}
 
       <style jsx>{`
-        .head {
+        /* Measured on the live industry pages (automobile, pharmaceutical, b2b-express). */
+        .media-rows .head {
           padding-top: 1.25rem;
-          padding-bottom: 1.85rem;
+          padding-bottom: 1.625rem;
         }
         .row {
           padding: 1.875rem 0;
-          background-size: cover;
-          background-position: center;
-        }
-        .row.tinted {
-          background-color: #ececec;
+          /* The live texture is an 80px tile, repeated at its own size. */
+          background-repeat: repeat;
+          background-position: 0 0;
         }
         .row.flip {
-          border-top: 1px dashed #8a8a8a;
-          border-bottom: 1px dashed #8a8a8a;
+          border: 1px dashed #464646;
         }
         .row-inner {
           display: grid;
           grid-template-columns: 1fr 1fr;
           align-items: stretch;
         }
+        /* The divider belongs to the photo column, so it runs the full height of the row. */
+        .media {
+          display: flex;
+          align-items: center;
+          padding-right: 1.625rem;
+          border-right: 2px solid #7a7979;
+        }
         .media img {
           display: block;
           width: 100%;
-          height: 100%;
-          min-height: 18rem;
-          max-height: 22rem;
-          object-fit: cover;
+          height: auto;
         }
         .body {
-          margin-left: 0.75rem;
-          padding: 0 0 0 1.25rem;
-          border-left: 2px solid #8a8a8a;
+          padding-left: 1.25rem;
         }
         .row.flip .media {
           order: 2;
+          padding: 0 0.6875rem 0 0.9375rem;
+          border-right: 0;
+          border-left: 2px solid #7a7979;
         }
         .row.flip .body {
-          margin: 0 1rem 0 0;
-          padding: 0 1.25rem 0 0.3rem;
-          border-left: 0;
-          border-right: 2px solid #8a8a8a;
+          padding: 0 0.9375rem 0 0.3125rem;
+        }
+        .media-rows .row.plain {
+          padding: 0;
+        }
+        .media-rows .row.plain .row-inner {
+          padding: 0;
+          grid-template-columns: 58.75% 41.25%;
+          align-items: start;
+        }
+        .row.plain .media,
+        .row.plain .body {
+          padding: 0 0.9375rem;
+          border: 0;
         }
         .title {
-          margin: 0 0 0.6rem;
-          font-size: 1.75rem;
-          font-weight: 600;
-          line-height: 1.2;
-          color: #111;
+          margin: 0 0 0.625rem;
+          font-size: 1.625rem;
+          font-weight: 700;
+          line-height: 1;
+          color: #000;
         }
         .text {
           font-size: 0.8125rem;
-          line-height: 1.6;
+          line-height: 1.5;
           color: #464646;
         }
-        .text :global(p:first-child) {
-          margin-bottom: 1.75em;
+        /* Prefixed with .media-rows so these beat RichText's own scoped defaults. */
+        .media-rows .text :global(p),
+        .media-rows .text :global(li) {
+          text-align: justify;
         }
-        .text :global(li) {
-          margin-bottom: 0.55em;
+        .media-rows .text :global(p + ul) {
+          margin-top: 2.1875rem;
+        }
+        .media-rows .text :global(ul) {
+          padding-bottom: 1.25rem;
+        }
+        .media-rows .text :global(li) {
+          margin-bottom: 0.5rem;
         }
         .more {
           display: inline-block;
@@ -112,24 +134,24 @@ export default function MediaRows({ block }) {
           text-decoration: underline;
         }
         @media (max-width: 767px) {
-          .row-inner {
+          .row-inner,
+          .media-rows .row.plain .row-inner {
             grid-template-columns: 1fr;
             gap: 1.25rem;
           }
+          .media,
           .row.flip .media {
             order: 0;
-          }
-          .media img {
-            min-height: 0;
-            height: auto;
-            aspect-ratio: 16 / 10;
+            padding: 0;
+            border: 0;
           }
           .body,
           .row.flip .body {
-            margin: 0;
             padding: 1rem 0 0;
-            border: 0;
-            border-top: 2px solid #8a8a8a;
+            border-top: 2px solid #7a7979;
+          }
+          .row.plain .body {
+            border-top: 0;
           }
           .title {
             font-size: 1.375rem;

@@ -47,15 +47,16 @@ export default function InvestorSection({ block }) {
         .investor {
           padding: 1.25rem 0 3.125rem;
           background: #fff;
-          color: #231f20;
+          color: #464646;
           font-family: "Georama", Arial, Helvetica, sans-serif;
           font-stretch: semi-expanded;
         }
+        /* the box is 1200px wide on desktop, with 15px gutters below that */
         .inner {
           box-sizing: border-box;
-          max-width: 1200px;
+          max-width: 76.875rem;
           margin: 0 auto;
-          padding: 0 1.25rem;
+          padding: 0 0.9375rem;
         }
 
         /* photo spans the left column; heading + figures are centred in the right one */
@@ -86,59 +87,66 @@ export default function InvestorSection({ block }) {
         .investor-heading {
           grid-area: heading;
           margin: 0;
-          padding: 1.5rem 1.25rem 0.5rem 2.1875rem;
+          padding: 0 1.25rem 0 2.1875rem;
           font-size: 1.25rem;
-          font-weight: 400;
-          line-height: 1.25;
-          color: #231f20;
+          font-weight: 700;
+          line-height: 1.3333;
+          color: #202020;
         }
         .accent {
-          color: #d7262e;
+          color: #e8002f;
         }
         .details {
           grid-area: details;
-          padding: 0 1.25rem 1.5rem 2.1875rem;
+          padding: 0 1.25rem 0 2.1875rem;
         }
 
+        /* Live spacing: label 16px under the heading, figure tucked 4px into the
+           label's line, note and the next block 35px apart. */
+        .stat {
+          margin-top: 1rem;
+        }
         .stat + .stat {
-          margin-top: 2.25rem;
+          margin-top: 2.1875rem;
         }
         .stat-label {
-          margin: 0.75rem 0 0;
+          margin: 0;
           font-size: 0.8125rem;
-          font-weight: 300;
-          line-height: 1.4;
-          color: #333;
+          line-height: 1.5;
+          text-align: justify;
+          color: #464646;
         }
         .stat-value {
-          margin: 0.125rem 0 0;
-          font-size: 1.125rem;
-          font-weight: 400;
-          line-height: 1.2;
+          margin: -0.28125rem 0 -0.25rem;
+          font-size: 1.25rem;
+          font-weight: 700;
+          line-height: 1.3333;
+          color: #202020;
         }
         .value {
-          color: #d7262e;
+          color: #e8002f;
         }
         .unit {
-          color: #231f20;
+          color: #202020;
         }
         .stat-note {
-          margin: 0.25rem 0 0;
-          font-size: 0.6875rem;
-          font-weight: 300;
-          color: #333;
+          margin: 0;
+          font-size: 0.65rem;
+          line-height: 1.21875rem;
+          color: #464646;
         }
         .more {
           display: inline-block;
-          margin-top: 0.5rem;
-          padding: 0.25rem 0;
-          font-size: 0.8125rem;
+          padding: 0.625rem 0;
+          font-size: 0.875rem;
           font-weight: 500;
+          line-height: 1;
           color: #e8002f;
           text-decoration: none;
+          transition: color 0.3s;
         }
         .more:hover {
-          text-decoration: underline;
+          color: #c8022a;
         }
         .more:focus-visible {
           outline: 2px solid #e8002f;
@@ -160,6 +168,7 @@ export default function InvestorSection({ block }) {
           .investor-heading {
             padding: 0.875rem 0.875rem 0.625rem;
             font-size: 1.125rem;
+            text-align: center;
           }
           .media img,
           .img-fill {

@@ -3,16 +3,21 @@ import SectionHeading from "./SectionHeading";
 
 // A heading (red lead-in + dark text) with paragraphs, bullets and an optional button.
 export default function TextBlock({ block }) {
-  const { accent, heading, align = "center", lined, stacked, text, buttonLabel, buttonHref, background, anchor } = block;
+  const { accent, heading, align = "center", lined, stacked, size = "md", text, buttonLabel, buttonHref, background, anchor, gap } = block;
+  // gap: px between the heading and the text; live varies it from page to page (20 by default).
+  const hasGap = gap !== undefined && gap !== null && gap !== "" && !Number.isNaN(Number(gap));
   const hasText = Boolean(text && text.trim());
   return (
     <section
       id={anchor || undefined}
       className={`text-block ${hasText ? "" : "heading-only"} ${background ? "has-bg" : ""}`}
-      style={background ? { backgroundImage: `url("${background}")` } : undefined}
+      style={{
+        backgroundImage: background ? `url("${background}")` : undefined,
+        "--head-gap": hasGap ? `${Number(gap) / 16}rem` : undefined,
+      }}
     >
       <div className="blk-wrap">
-        <SectionHeading accent={accent} heading={heading} align={align} lined={lined} stacked={stacked} />
+        <SectionHeading accent={accent} heading={heading} accentLast={block.accentLast} accentColor={block.accentColor} align={align} lined={lined} stacked={stacked} size={size} />
         {hasText ? (
           <div className="body">
             <RichText text={text} />
@@ -29,7 +34,7 @@ export default function TextBlock({ block }) {
 
       <style jsx>{`
         .text-block {
-          padding: 1.875rem 0;
+          padding: 1.875rem 0 1.25rem;
           background-size: cover;
           background-position: center;
         }
@@ -40,7 +45,7 @@ export default function TextBlock({ block }) {
           padding: 2.5rem 0;
         }
         .body {
-          margin-top: 1.25rem;
+          margin-top: var(--head-gap, 1.25rem);
           font-size: 0.8125rem;
           line-height: 1.5;
           color: #464646;
