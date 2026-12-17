@@ -28,6 +28,9 @@ export default function LoginPage() {
   return (
     <Box sx={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", p: 2 }}>
       <Card sx={{ width: "100%", maxWidth: 380 }} elevation={2}>
+        <Box sx={{ bgcolor: "#1d2327", display: "flex", justifyContent: "center", py: 1 }}>
+          <Box component="img" src="/logo1.png" alt="Mahindra Logistics" sx={{ display: "block", height: 72, width: "auto" }} />
+        </Box>
         <CardContent component="form" onSubmit={submit} sx={{ p: 4, display: "flex", flexDirection: "column", gap: 2 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: "primary.main" }}>
             <LockIcon />

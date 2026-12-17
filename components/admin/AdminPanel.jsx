@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import {
   Alert, AppBar, Box, Button, Card, CardActionArea, CardContent, CardHeader, Chip, Divider, Drawer,
   IconButton, InputAdornment, Link, List, ListItemButton, ListItemIcon, ListItemText, Snackbar,
-  Stack, TextField, Toolbar, Typography, MenuItem, useMediaQuery,
+  Stack, TextField, Toolbar, Tooltip, Typography, MenuItem, useMediaQuery,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
+import MenuOpenIcon from "@mui/icons-material/MenuOpen";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import ArticleIcon from "@mui/icons-material/Article";
 import ViewHeadlineIcon from "@mui/icons-material/ViewHeadline";
@@ -21,6 +22,9 @@ import FileUploadIcon from "@mui/icons-material/FileUpload";
 import SaveIcon from "@mui/icons-material/Save";
 
 const DRAWER_WIDTH = 240;
+const MINI_WIDTH = 68;
+const NAV_BG = "#1d2327";
+const NAV_KEY = "admin-nav-collapsed";
 const BLOCK_TYPES = ["heading", "paragraph", "image", "documents", "cards", "carousel", "feature", "stories", "solutions", "intro", "logoCards", "insights", "people", "investor", "join", "connect"];
 const BLOCK_DEFAULTS = {
   heading: { text: "", level: 2, align: "left" },
@@ -1004,12 +1008,133 @@ function DashboardTab({ data, setTab }) {
   );
 }
 
+// Small square logo mark, used when the full logo does not fit.
+function BrandMark({ size = 36 }) {
+  return (
+    <Box sx={{ width: size, height: size, flexShrink: 0, display: "grid", placeItems: "center", borderRadius: 1.5, bgcolor: "#fff" }}>
+      <Box component="img" src="/mahindra-favicon.png" alt="" sx={{ width: Math.round(size * 0.62), height: "auto", display: "block" }} />
+    </Box>
+  );
+}
+
+const NAV_ITEM_SX = {
+  minHeight: 44,
+  mb: 0.5,
+  px: 1.5,
+  borderRadius: 1.5,
+  color: "rgba(240,240,241,0.82)",
+  "&:hover": { bgcolor: "rgba(255,255,255,0.08)", color: "#fff" },
+  "&.Mui-selected": { bgcolor: "primary.main", color: "#fff" },
+  "&.Mui-selected:hover": { bgcolor: "#135e96" },
+  "&.Mui-focusVisible": { outline: "2px solid #72aee6", outlineOffset: -2 },
+};
+
+function NavGroupLabel({ collapsed, children }) {
+  // Keeps its height when collapsed so the icons do not jump up and down.
+  return (
+    <Typography
+      variant="overline"
+      component="div"
+      aria-hidden={collapsed || undefined}
+      sx={{ height: 28, px: 1.5, lineHeight: "28px", color: "rgba(240,240,241,0.45)", letterSpacing: "0.08em", opacity: collapsed ? 0 : 1, transition: "opacity .2s" }}
+    >
+      {children}
+    </Typography>
+  );
+}
+
+function NavItem({ collapsed, icon, label, ...props }) {
+  return (
+    <Tooltip title={collapsed ? label : ""} placement="right" arrow disableInteractive>
+      <ListItemButton {...props} aria-label={collapsed ? label : undefined} sx={{ ...NAV_ITEM_SX, justifyContent: collapsed ? "center" : "flex-start" }}>
+        <ListItemIcon sx={{ minWidth: 0, mr: collapsed ? 0 : 1.75, color: "inherit", justifyContent: "center" }}>{icon}</ListItemIcon>
+        {!collapsed && <ListItemText primary={label} primaryTypographyProps={{ noWrap: true, fontSize: "0.875rem" }} sx={{ m: 0 }} />}
+      </ListItemButton>
+    </Tooltip>
+  );
+}
+
+function SideNav({ collapsed, tab, onSelect, onLogout }) {
+  return (
+    <Box component="nav" aria-label="Admin" sx={{ display: "flex", flexDirection: "column", height: "100%", overflowX: "hidden" }}>
+      <Box
+        sx={{
+          height: 64,
+          flexShrink: 0,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: collapsed ? "center" : "flex-start",
+          px: collapsed ? 0 : 2.5,
+          borderBottom: "1px solid rgba(255,255,255,0.08)",
+        }}
+      >
+        {collapsed ? (
+          <BrandMark size={36} />
+        ) : (
+          <Box component="img" src="/logo1.png" alt="Mahindra Logistics" sx={{ display: "block", height: 60, width: "auto", ml: "-6px" }} />
+        )}
+      </Box>
+
+      <List disablePadding sx={{ px: 1.25, pt: 1.5 }}>
+        <NavGroupLabel collapsed={collapsed}>Menu</NavGroupLabel>
+        {MENU.map((m) => (
+          <NavItem
+            key={m.key}
+            collapsed={collapsed}
+            icon={m.icon}
+            label={m.label}
+            selected={tab === m.key}
+            aria-current={tab === m.key ? "page" : undefined}
+            onClick={() => onSelect(m.key)}
+          />
+        ))}
+      </List>
+
+      <List disablePadding sx={{ px: 1.25, pt: 1, pb: 1.5, mt: "auto", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+        <NavGroupLabel collapsed={collapsed}>Site</NavGroupLabel>
+        <NavItem collapsed={collapsed} icon={<OpenInNewIcon />} label="Visit site" component="a" href="/" target="_blank" rel="noreferrer" />
+        <NavItem collapsed={collapsed} icon={<LogoutIcon />} label="Log out" onClick={onLogout} />
+      </List>
+    </Box>
+  );
+}
+
 export default function AdminPanel({ initial }) {
   const [data, setData] = useState(initial);
   const [tab, setTab] = useState("dashboard");
   const [toast, setToast] = useState(null);
   const [navOpen, setNavOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [animate, setAnimate] = useState(false);
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
+
+  // Restore the last sidebar state before the first paint, then turn on the slide animation.
+  useLayoutEffect(() => {
+    try {
+      if (localStorage.getItem(NAV_KEY) === "1") setCollapsed(true);
+    } catch {}
+  }, []);
+  useEffect(() => {
+    const t = setTimeout(() => setAnimate(true), 100);
+    return () => clearTimeout(t);
+  }, []);
+
+  function toggleNav() {
+    if (isMobile) {
+      setNavOpen(true);
+      return;
+    }
+    const next = !collapsed;
+    setCollapsed(next);
+    try {
+      localStorage.setItem(NAV_KEY, next ? "1" : "0");
+    } catch {}
+  }
+
+  function selectTab(key) {
+    setTab(key);
+    setNavOpen(false);
+  }
 
   async function save() {
     const res = await fetch("/api/admin/content", {
@@ -1027,72 +1152,74 @@ export default function AdminPanel({ initial }) {
   }
 
   const title = MENU.find((m) => m.key === tab)?.label;
+  const mini = !isMobile && collapsed;
+  const navWidth = mini ? MINI_WIDTH : DRAWER_WIDTH;
+  const slide = (t) =>
+    animate
+      ? t.transitions.create("width", {
+          easing: t.transitions.easing.sharp,
+          duration: mini ? t.transitions.duration.leavingScreen : t.transitions.duration.enteringScreen,
+        })
+      : "none";
+  const paperSx = { boxSizing: "border-box", bgcolor: NAV_BG, color: "#f0f0f1", borderRight: 0, overflowX: "hidden" };
 
   return (
     <Box sx={{ display: "flex", minHeight: "100vh" }}>
-      <AppBar position="fixed" sx={{ zIndex: (t) => t.zIndex.drawer + 1, bgcolor: "#1d2327" }} elevation={0}>
-        <Toolbar>
-          {isMobile && (
-            <IconButton color="inherit" aria-label="Open menu" onClick={() => setNavOpen(true)} sx={{ mr: 1 }}>
-              <MenuIcon />
-            </IconButton>
-          )}
-          <Typography variant="h6" noWrap sx={{ fontWeight: 600, mr: { xs: 1, md: 3 } }}>Site admin</Typography>
-          <Link href="/" target="_blank" rel="noreferrer" color="inherit" underline="hover" sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", gap: 0.5 }}>
-            Visit site <OpenInNewIcon fontSize="inherit" />
-          </Link>
-          <Box sx={{ flexGrow: 1 }} />
-          <Button color="inherit" onClick={logout} sx={{ mr: 1, minWidth: 0 }} startIcon={<LogoutIcon />}>
-            <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>Log out</Box>
-          </Button>
-          <Button variant="contained" onClick={save} startIcon={<SaveIcon />} sx={{ minWidth: 0 }}>
-            <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>Save changes</Box>
-            <Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>Save</Box>
-          </Button>
-        </Toolbar>
-      </AppBar>
+      {isMobile ? (
+        <Drawer
+          id="admin-sidenav"
+          variant="temporary"
+          open={navOpen}
+          onClose={() => setNavOpen(false)}
+          ModalProps={{ keepMounted: true }}
+          sx={{ "& .MuiDrawer-paper": { ...paperSx, width: DRAWER_WIDTH } }}
+        >
+          <SideNav collapsed={false} tab={tab} onSelect={selectTab} onLogout={logout} />
+        </Drawer>
+      ) : (
+        <Drawer
+          id="admin-sidenav"
+          variant="permanent"
+          sx={{
+            width: navWidth,
+            flexShrink: 0,
+            whiteSpace: "nowrap",
+            transition: slide,
+            "& .MuiDrawer-paper": { ...paperSx, width: navWidth, transition: slide },
+          }}
+        >
+          <SideNav collapsed={mini} tab={tab} onSelect={selectTab} onLogout={logout} />
+        </Drawer>
+      )}
 
-      <Drawer
-        variant={isMobile ? "temporary" : "permanent"}
-        open={isMobile ? navOpen : true}
-        onClose={() => setNavOpen(false)}
-        ModalProps={{ keepMounted: true }}
-        sx={{
-          width: DRAWER_WIDTH,
-          flexShrink: 0,
-          "& .MuiDrawer-paper": { width: DRAWER_WIDTH, boxSizing: "border-box", bgcolor: "#1d2327", color: "#f0f0f1", borderRight: 0 },
-        }}
-      >
-        <Toolbar />
-        <List>
-          {MENU.map((m) => (
-            <ListItemButton
-              key={m.key}
-              selected={tab === m.key}
-              onClick={() => {
-                setTab(m.key);
-                setNavOpen(false);
-              }}
-              sx={{
-                color: "#f0f0f1",
-                "&.Mui-selected": { bgcolor: "#2271b1", color: "#fff" },
-                "&.Mui-selected:hover": { bgcolor: "#135e96" },
-                "&:hover": { color: "#72aee6", bgcolor: "rgba(255,255,255,0.06)" },
-              }}
+      <Box sx={{ flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
+        <AppBar position="sticky" elevation={0} color="inherit" sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider" }}>
+          <Toolbar sx={{ minHeight: { xs: 56, md: 64 }, gap: 1.5, px: { xs: 1.5, md: 2.5 } }}>
+            <IconButton
+              edge="start"
+              onClick={toggleNav}
+              aria-label={isMobile ? "Open menu" : collapsed ? "Expand menu" : "Collapse menu"}
+              aria-controls="admin-sidenav"
+              aria-expanded={isMobile ? navOpen : !collapsed}
             >
-              <ListItemIcon sx={{ color: "inherit", minWidth: 36 }}>{m.icon}</ListItemIcon>
-              <ListItemText primary={m.label} />
-            </ListItemButton>
-          ))}
-        </List>
-      </Drawer>
+              {mini || isMobile ? <MenuIcon /> : <MenuOpenIcon />}
+            </IconButton>
+            {isMobile && <BrandMark size={32} />}
+            <Typography variant="h6" component="h1" noWrap sx={{ fontWeight: 500, fontSize: "1.125rem", minWidth: 0 }}>{title}</Typography>
+            <Box sx={{ flexGrow: 1 }} />
+            <Button variant="contained" onClick={save} startIcon={<SaveIcon />} sx={{ minWidth: 0, flexShrink: 0 }}>
+              <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>Save changes</Box>
+              <Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>Save</Box>
+            </Button>
+          </Toolbar>
+        </AppBar>
 
-      <Box component="main" sx={{ flexGrow: 1, p: { xs: 2, md: 3 }, mt: 8, minWidth: 0, bgcolor: "background.default" }}>
-        <Typography variant="h5" component="h1" sx={{ mb: 3, fontWeight: 400 }}>{title}</Typography>
-        {tab === "dashboard" && <DashboardTab data={data} setTab={setTab} />}
-        {tab === "pages" && <PagesTab data={data} setData={setData} />}
-        {tab === "site" && <SiteTab data={data} setData={setData} />}
-        {tab === "images" && <ImagesTab />}
+        <Box component="main" sx={{ flexGrow: 1, p: { xs: 2, md: 3 }, minWidth: 0, bgcolor: "background.default" }}>
+          {tab === "dashboard" && <DashboardTab data={data} setTab={setTab} />}
+          {tab === "pages" && <PagesTab data={data} setData={setData} />}
+          {tab === "site" && <SiteTab data={data} setData={setData} />}
+          {tab === "images" && <ImagesTab />}
+        </Box>
       </Box>
 
       <Snackbar open={Boolean(toast)} autoHideDuration={4000} onClose={() => setToast(null)} anchorOrigin={{ vertical: "bottom", horizontal: "center" }}>
