@@ -83,7 +83,7 @@ const BLOCK_DEFAULTS = {
   gallery: { accent: "", heading: "", lined: true, title: "", columns: 1, items: [] },
   profiles: { accent: "", heading: "", columns: 3, items: [] },
   video: { accent: "", heading: "", lined: true, src: "", title: "" },
-  contactForm: { accent: "Connect", heading: "With Us", image: "", email: "", interests: [] },
+  contactForm: { accent: "Connect", heading: "With Us", image: "", formUrl: "" },
   ctaBanner: { accent: "", heading: "", lined: true, background: "", title: "", text: "", buttonLabel: "", buttonHref: "" },
   heading: { text: "", level: 2, align: "left" },
   paragraph: { text: "" },
@@ -821,8 +821,7 @@ const BLOCK_SCHEMAS = {
     { key: "accent", label: "Heading, red part", half: true },
     { key: "heading", label: "Heading, dark part", half: true },
     { key: "image", label: "Picture on the left", type: "image" },
-    { key: "email", label: "Send answers to this e-mail", help: "The form opens the visitor's e-mail app addressed here. Leave empty to only show a thank-you message." },
-    { key: "interests", label: "Choices for “Interested In”", type: "tags", help: "Separate with commas. Leave empty for the standard list of services." },
+    { key: "formUrl", label: "Form page shown on the right (optional)", help: "Leave empty for the standard enquiry form, https://mahindralogistics.com/logione.php. Paste another form page's link to show that one instead." },
   ],
   ctaBanner: [
     ...headFields(true),
@@ -1061,7 +1060,7 @@ function blockSummary(b) {
     case "video":
       return withTitle(b.src);
     case "contactForm":
-      return withTitle(b.email ? `sends to ${b.email}` : "");
+      return withTitle(b.formUrl ? `shows ${b.formUrl}` : "");
     case "ctaBanner":
       return title || plain(b.title);
     case "heading":
