@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const DESKTOP = "(min-width: 1001px)";
 const hasKids = (item) => Array.isArray(item.children) && item.children.length > 0;
@@ -9,12 +10,26 @@ const matches = (query) => typeof window !== "undefined" && window.matchMedia(qu
 // Desktop with a mouse: menus open on hover. Touch screens open them with a first tap instead.
 const canHover = () => matches(`(hover: hover) and ${DESKTOP}`);
 
+const cleanPath = (p) => (p || "/").replace(/\/+$/, "").toLowerCase() || "/";
+// The page a menu link points at (path and #tab); null for links to other sites.
+function linkTarget(href) {
+  if (!isLink(href)) return null;
+  try {
+    const u = new URL(href, "http://site.local");
+    return u.origin === "http://site.local" ? { path: cleanPath(u.pathname), hash: u.hash } : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function SiteHeader({ nav, logoTop, logoScrolled }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [openTop, setOpenTop] = useState(null);
   const [openSub, setOpenSub] = useState(null);
   const navRef = useRef(null);
+  const here = cleanPath(usePathname());
+  const [hash, setHash] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -22,6 +37,28 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Tab links (/b2b-express#air-express) count as the current page only while their tab is in the address.
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash);
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [here]);
+
+  // Current page, as on live (current-menu-item): the link's own page, or a page below it (/blogs/…).
+  function isCurrent(item) {
+    const t = linkTarget(item.href);
+    if (!t) return false;
+    if (t.hash) return t.path === here && t.hash === hash;
+    return t.path === here || (t.path !== "/" && here.startsWith(`${t.path}/`));
+  }
+  // Highlighted in the menu: the current page and every menu above it (live's current-menu-ancestor).
+  const isActive = (item) => isCurrent(item) || (hasKids(item) && item.children.some(isActive));
+  const ariaCurrent = (item) => {
+    const t = linkTarget(item.href);
+    return t && t.path === here && (!t.hash || t.hash === hash) ? "page" : undefined;
+  };
 
   // Close an open desktop dropdown when the user taps or clicks elsewhere on the page.
   useEffect(() => {
@@ -70,6 +107,7 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
         <a
           className={className}
           href={item.href}
+          aria-current={ariaCurrent(item)}
           aria-expanded={kids ? isOpen : undefined}
           onClick={(e) => {
             // On a touch screen the first tap shows the sub-menu, the second follows the link.
@@ -135,7 +173,7 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
               return (
                 <li
                   key={item.label}
-                  className={`top${topOpen ? " is-open" : ""}`}
+                  className={`top${topOpen ? " is-open" : ""}${isActive(item) ? " is-current" : ""}`}
                   onMouseEnter={() => {
                     if (!canHover()) return;
                     setOpenTop(i);
@@ -160,7 +198,7 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
                         return (
                           <li
                             key={child.label}
-                            className={`sub-item${subOpen ? " is-open" : ""}${hasKids(child) ? " has-kids" : ""}`}
+                            className={`sub-item${subOpen ? " is-open" : ""}${hasKids(child) ? " has-kids" : ""}${isActive(child) ? " is-current" : ""}`}
                             onMouseEnter={() => canHover() && setOpenSub(j)}
                             onMouseLeave={() => canHover() && setOpenSub(null)}
                             onFocus={focusOpen(() => setOpenSub(hasKids(child) ? j : null))}
@@ -173,8 +211,8 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
                             {hasKids(child) && (
                               <ul className="sub sub-2">
                                 {child.children.map((leaf) => (
-                                  <li key={leaf.label} className="sub-item">
-                                    <a className="sub-link" href={leaf.href || "#"} onClick={navigate}>{leaf.label}</a>
+                                  <li key={leaf.label} className={`sub-item${isCurrent(leaf) ? " is-current" : ""}`}>
+                                    <a className="sub-link" href={leaf.href || "#"} aria-current={ariaCurrent(leaf)} onClick={navigate}>{leaf.label}</a>
                                   </li>
                                 ))}
                               </ul>
@@ -299,6 +337,10 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
           color: #fff;
           text-decoration-color: #ccc;
         }
+        /* The menu holding the current page (live: current-menu-ancestor / current-menu-item). */
+        .top.is-current > .row :global(.top-link) {
+          color: #fff;
+        }
         .nav :global(.top-link:focus-visible),
         .nav :global(.sub-link:focus-visible),
         .nav :global(.expand:focus-visible) {
@@ -351,6 +393,13 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
         .nav :global(.sub-link:hover) {
           background: #2c2c2c;
           color: #fff;
+        }
+        /* The current page in a dropdown, as on live: bold white on the hover grey. */
+        .sub-item.is-current > .row :global(.sub-link),
+        .sub-item.is-current > :global(.sub-link) {
+          background: #2c2c2c;
+          color: #fff;
+          font-weight: 700;
         }
         .sub-2 {
           top: 0;
@@ -495,7 +544,9 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
           .nav :global(.sub-link) { padding: 10px 4px; line-height: 1.4; }
           .sub-item:hover > .row :global(.sub-link),
           .sub-item.is-open > .row :global(.sub-link),
-          .nav :global(.sub-link:hover) { background: none; }
+          .nav :global(.sub-link:hover),
+          .sub-item.is-current > .row :global(.sub-link),
+          .sub-item.is-current > :global(.sub-link) { background: none; }
           .sub-2 { border-left: 1px solid rgba(255, 255, 255, 0.12); margin-left: 4px; }
         }
       `}</style>
