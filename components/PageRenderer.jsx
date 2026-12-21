@@ -24,6 +24,8 @@ import Profiles from "./blocks/Profiles";
 import VideoBlock from "./blocks/VideoBlock";
 import ContactForm from "./blocks/ContactForm";
 import CtaBanner from "./blocks/CtaBanner";
+import Article from "./blocks/Article";
+import DocLibrary from "./blocks/DocLibrary";
 
 // Page sections built from the shared components in ./blocks (one per block type).
 const SECTION_BLOCKS = {
@@ -42,6 +44,8 @@ const SECTION_BLOCKS = {
   video: VideoBlock,
   contactForm: ContactForm,
   ctaBanner: CtaBanner,
+  article: Article,
+  docLibrary: DocLibrary,
 };
 
 // Blocks that span the full page width (or manage their own container) instead of sitting in the content column.
@@ -56,6 +60,8 @@ export default function PageRenderer({ page }) {
   const { banner, blocks = [] } = page;
   const crumbs = banner?.crumbs || [];
   const showBanner = Boolean(banner && (banner.image || banner.title));
+  // Plain pages (legal pages, newsletter) start with text: keep it clear of the logo that hangs below the header.
+  const clearLogo = !showBanner && blocks.length > 0 && !["carousel", "article"].includes(blocks[0].type);
 
   // Group consecutive regular blocks into one content column; full-width blocks stand alone.
   const sections = [];
@@ -220,7 +226,7 @@ export default function PageRenderer({ page }) {
   }
 
   return (
-    <div className="page">
+    <div className={`page${clearLogo ? " clear-logo" : ""}`}>
       {showBanner && (
         <section
           className="banner"
@@ -279,6 +285,8 @@ export default function PageRenderer({ page }) {
         }
         .page a { color: inherit; text-decoration: none; }
         .page a:hover { text-decoration: underline; }
+        .page.clear-logo { padding-top: 5.5rem; }
+        @media (max-width: 1200px) { .page.clear-logo { padding-top: 3rem; } }
 
         /* Shared content width for the section blocks: 1170px of content (1200px for wide ones). */
         .page .blk-wrap {

@@ -29,6 +29,7 @@ const NAV_KEY = "admin-nav-collapsed";
 // The block type menu, in groups.
 const BLOCK_GROUPS = [
   { label: "Inner page sections", types: ["textBlock", "stats", "serviceTabs", "iconCards", "iconGrid", "mediaRows", "cardSlider", "hoverCarousel", "cardGrid", "faq", "gallery", "profiles", "video", "contactForm", "ctaBanner"] },
+  { label: "Detail pages", types: ["article", "docLibrary"] },
   { label: "Home page sections", types: ["carousel", "feature", "stories", "solutions", "intro", "logoCards", "insights", "people", "investor", "join", "connect"] },
   { label: "Basic", types: ["heading", "paragraph", "image", "documents", "cards"] },
 ];
@@ -65,6 +66,8 @@ const BLOCK_LABELS = {
   video: "Video",
   contactForm: "Connect With Us form",
   ctaBanner: "Photo band with button",
+  article: "Article (story, blog, profile)",
+  docLibrary: "Document library (investor & media)",
 };
 const BLOCK_DEFAULTS = {
   textBlock: { accent: "", heading: "", align: "center", lined: false, stacked: false, text: "", buttonLabel: "", buttonHref: "" },
@@ -98,6 +101,8 @@ const BLOCK_DEFAULTS = {
   investor: { headingAccent: "", heading: "", image: "", imageAlt: "", stats: [], linkLabel: "Know More", linkHref: "" },
   join: { headingAccent: "", heading: "", text: "", image: "", imageAlt: "", linkLabel: "Join Us", linkHref: "" },
   connect: { headingAccent: "", heading: "", background: "", items: [] },
+  article: { variant: "story", backLabel: "< Back", backHref: "", image: "", imageAlt: "", title: "", subtitle: "", heading: "", text: "" },
+  docLibrary: { sections: [], menu: [], heading: "", groups: [], text: "", emptyText: "" },
 };
 const EMPTY_CONTACT = { icon: "", title: "", email: "", buttonLabel: "", buttonHref: "" };
 const EMPTY_PERSON = { image: "", quote: "", name: "", role: "", href: "" };
@@ -827,6 +832,38 @@ const BLOCK_SCHEMAS = {
     { key: "buttonLabel", label: "Button text", half: true },
     { key: "buttonHref", label: "Button link", half: true },
   ],
+  article: [
+    { key: "variant", label: "Layout", type: "select", default: "story", options: [{ value: "story", label: "Story or blog (wide picture on top)" }, { value: "profile", label: "Profile (portrait beside the text)" }] },
+    { key: "backLabel", label: "Back link text", half: true },
+    { key: "backHref", label: "Back link goes to", half: true, help: "For example /stories, /blogs or /leadership-team. Leave empty for no back link." },
+    { key: "image", label: "Picture (wide for stories, portrait for profiles)", type: "image" },
+    { key: "imageAlt", label: "Picture description (for screen readers)" },
+    { key: "title", label: "Title (stories) or name (profiles)" },
+    { key: "subtitle", label: "Role or department, under the name (profiles)", half: true },
+    { key: "heading", label: "Story title, under the line (profiles, optional)", half: true },
+    { key: "text", label: "Text", type: "rich", rows: 14, help: "Blank line = new paragraph · “- ” bullet · “### ” heading · **bold** · [link text](/page) · a picture on its own line: ![description](picture link)" },
+  ],
+  docLibrary: [
+    { key: "sections", label: "Section links across the top (optional)", type: "list", noun: "section", summary: (it) => it.label, fields: [
+      { key: "label", label: "Name", half: true },
+      { key: "href", label: "Link", half: true, help: "The section of the page being viewed is highlighted." },
+    ] },
+    { key: "menu", label: "Pages in this section, on the left (optional)", type: "list", noun: "page", summary: (it) => it.label, fields: [
+      { key: "label", label: "Name", half: true },
+      { key: "href", label: "Link", half: true, help: "The page being viewed is highlighted." },
+    ] },
+    { key: "heading", label: "Heading above the documents" },
+    { key: "groups", label: "Years (shown in the Year filter, newest first)", type: "list", noun: "year", summary: (g) => `${g.label || "No year"} · ${(g.items || []).length} documents`, fields: [
+      { key: "label", label: "Year (e.g. 2026 - 2027); leave empty for a list without a filter" },
+      { key: "items", label: "Documents", type: "list", noun: "document", summary: (d) => [d.date, d.title].filter(Boolean).join(" · "), fields: [
+        { key: "title", label: "Title" },
+        { key: "date", label: "Published on (e.g. 21 December 2026)", half: true },
+        { key: "href", label: "Link to the file (PDF or video)", half: true },
+      ] },
+    ] },
+    { key: "text", label: "Text under the documents (optional)", type: "rich", rows: 4 },
+    { key: "emptyText", label: "Message for a year with no documents", help: "Leave empty for “No documents for this year.”" },
+  ],
 };
 
 const plain = (s) => String(s || "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
@@ -1053,6 +1090,10 @@ function blockSummary(b) {
       return withTitle(count(b.stats, "figure"));
     case "connect":
       return withTitle(count(b.items, "card"));
+    case "article":
+      return [b.title, b.subtitle].filter(Boolean).join(" · ");
+    case "docLibrary":
+      return [b.heading, `${(b.groups || []).reduce((n, g) => n + (g.items || []).length, 0)} documents`].filter(Boolean).join(" · ");
     default:
       return title;
   }

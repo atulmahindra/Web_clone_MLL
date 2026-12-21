@@ -31,14 +31,20 @@ export default function ServiceTabs({ block }) {
   const tabRefs = useRef([]);
 
   // Open the tab named in the address (#air-express) and scroll to it.
+  // Also when only the #part changes (a footer link to another tab of the page being viewed).
   useEffect(() => {
-    const hash = decodeURIComponent((location.hash || "").slice(1));
-    if (!hash) return;
-    const i = tabs.findIndex((t) => slugify(t.label) === hash && hasContent(t));
-    if (i >= 0) {
-      setCurrent(i);
-      requestAnimationFrame(() => document.getElementById(`${uid}-strip`)?.scrollIntoView({ block: "start" }));
-    }
+    const open = () => {
+      const hash = decodeURIComponent((location.hash || "").slice(1));
+      if (!hash) return;
+      const i = tabs.findIndex((t) => slugify(t.label) === hash && hasContent(t));
+      if (i >= 0) {
+        setCurrent(i);
+        requestAnimationFrame(() => document.getElementById(`${uid}-strip`)?.scrollIntoView({ block: "start" }));
+      }
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabs, uid]);
 

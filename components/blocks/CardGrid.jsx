@@ -14,7 +14,16 @@ const SHARE = [
 ];
 
 function SharePop({ url, title, open, onToggle, id }) {
-  const u = encodeURIComponent(url);
+  // Card links are usually local ("/blogs/…"): share the full address, worked out in the browser.
+  const [full, setFull] = useState(url);
+  useEffect(() => {
+    try {
+      setFull(new URL(url, window.location.href).href);
+    } catch {
+      setFull(url);
+    }
+  }, [url]);
+  const u = encodeURIComponent(full);
   const t = encodeURIComponent(title || "");
   return (
     <div className={`share ${open ? "open" : ""}`} data-share>
@@ -126,7 +135,7 @@ export default function CardGrid({ block }) {
         <ul className="grid" style={{ "--cols": cols }}>
           {visible.map((it, i) => {
             const label = it.linkLabel || linkLabel;
-            const canShare = !tiles && /^https?:\/\//i.test(it.href || "");
+            const canShare = !tiles && /^(https?:\/\/|\/)/i.test(it.href || "");
             return (
               <li key={`${filter}-${i}`} className={`cg-card ${it.subtitle ? "has-sub" : ""}`}>
                 {it.image ? (
