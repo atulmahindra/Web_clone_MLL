@@ -116,11 +116,13 @@ const MENU = [
 ];
 
 async function uploadFile(file) {
+  // Checked here too: Vercel answers a body over 4.5 MB with a plain-text error, not our JSON one.
+  if (file.size > 4 * 1024 * 1024) throw new Error("File is larger than 4 MB");
   const fd = new FormData();
   fd.append("file", file);
   const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-  const json = await res.json();
-  if (!res.ok) throw new Error(json.error || "Upload failed");
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || `Upload failed (${res.status})`);
   return json.src;
 }
 
@@ -1683,8 +1685,8 @@ export default function AdminPanel({ initial }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-    const json = await res.json();
-    setToast(res.ok ? { severity: "success", msg: "Changes saved" } : { severity: "error", msg: json.error });
+    const json = await res.json().catch(() => ({}));
+    setToast(res.ok ? { severity: "success", msg: "Changes saved" } : { severity: "error", msg: json.error || `Save failed (${res.status})` });
   }
 
   async function logout() {
