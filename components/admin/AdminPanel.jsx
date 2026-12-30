@@ -123,18 +123,155 @@ const MENU = [
   { key: "images", label: "Media", icon: <PhotoLibraryIcon /> },
 ];
 
+// Upload limits, as the API and the site's own upload route apply them: PDFs (annual reports run to
+// tens of MB) get more room than images.
+const IMAGE_MAX_MB = 4;
+const PDF_MAX_MB = 50;
+const isPdf = (s) => /\.pdf(?:$|[?#])/i.test(s || "");
+
 async function uploadFile(file) {
-  // Checked here too: Vercel answers a body over 4.5 MB with a plain-text error, not our JSON one.
-  if (file.size > 4 * 1024 * 1024) throw new Error("File is larger than 4 MB");
+  const pdf = file.type === "application/pdf";
+  const maxMb = pdf ? PDF_MAX_MB : IMAGE_MAX_MB;
+  // Checked here too, for a clear message before a long upload (and Vercel answers an oversized body
+  // with a plain-text error, not our JSON one).
+  if (file.size > maxMb * 1024 * 1024) throw new Error(`File is larger than ${maxMb} MB`);
   const fd = new FormData();
   fd.append("file", file);
-  // With MLL_WEB_API the image goes straight to it and comes back as { src } with the API's full URL.
+  // With MLL_WEB_API the file goes straight to it and comes back as { src } with the API's full URL.
   const res = apiEnabled()
-    ? await apiFetch("/admin/uploads", { method: "POST", token: readToken(), body: fd, timeout: 60000 })
+    ? await apiFetch("/admin/uploads", { method: "POST", token: readToken(), body: fd, timeout: pdf ? 300000 : 60000 })
     : await fetch("/api/admin/upload", { method: "POST", body: fd });
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error || `Upload failed (${res.status})`);
   return json.src;
+}
+
+// Picks and uploads one PDF; onDone(src, file) gets the uploaded file's link.
+function usePdfUpload(onDone) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  async function pick(e) {
+    const f = e.target.files?.[0];
+    e.target.value = ""; // so picking the same file again still triggers a change
+    if (!f) return;
+    if (f.type !== "application/pdf") {
+      setErr("Choose a PDF file");
+      return;
+    }
+    setBusy(true);
+    setErr("");
+    try {
+      onDone(await uploadFile(f), f);
+    } catch (x) {
+      setErr(x.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return { busy, err, pick };
+}
+
+// A link that can also point to a PDF uploaded right here: "Upload PDF", or "Replace PDF" once the
+// link is a PDF (the new file gets a new link; the page uses it after Save changes). `compact` puts
+// the buttons inside the field, for narrow spots.
+function FileLinkField({ label, value, onChange, help, compact = false }) {
+  const up = usePdfUpload((src) => onChange(src));
+  const action = up.busy ? "Uploading…" : isPdf(value) ? "Replace PDF" : "Upload PDF";
+  const picker = <input type="file" accept="application/pdf" hidden onChange={up.pick} />;
+  const open = value ? (
+    <Tooltip title="Open link">
+      <IconButton size="small" href={value} target="_blank" rel="noreferrer" aria-label="Open link">
+        <OpenInNewIcon fontSize="small" />
+      </IconButton>
+    </Tooltip>
+  ) : null;
+
+  if (compact) {
+    return (
+      <TextField
+        label={label}
+        size="small"
+        fullWidth
+        value={value || ""}
+        onChange={(e) => onChange(e.target.value)}
+        error={Boolean(up.err)}
+        helperText={up.err || help}
+        InputProps={{
+          endAdornment: (
+            <InputAdornment position="end">
+              {open}
+              {/* describeChild: the button carries the label; the wrapper span (kept so the tooltip
+                  still works while the button is disabled) must not get a second one. */}
+              <Tooltip title={action} describeChild>
+                <span>
+                  <IconButton size="small" edge="end" component="label" disabled={up.busy} aria-label={action}>
+                    <FileUploadIcon fontSize="small" />
+                    {picker}
+                  </IconButton>
+                </span>
+              </Tooltip>
+            </InputAdornment>
+          ),
+        }}
+      />
+    );
+  }
+  return (
+    <Stack spacing={1}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ xs: "stretch", sm: "flex-start" }}>
+        <TextField
+          label={label}
+          size="small"
+          fullWidth
+          value={value || ""}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="/page, https://… or upload a PDF"
+          helperText={help}
+          InputProps={open ? { endAdornment: <InputAdornment position="end">{open}</InputAdornment> } : undefined}
+        />
+        <Button variant="outlined" component="label" startIcon={<FileUploadIcon />} disabled={up.busy} sx={{ whiteSpace: "nowrap", minWidth: 150, height: 40 }}>
+          {action}
+          {picker}
+        </Button>
+      </Stack>
+      {up.err && <Alert severity="error">{up.err}</Alert>}
+    </Stack>
+  );
+}
+
+// Rich text with "Insert PDF link": uploads a PDF and puts [name](link) where the cursor was (or at the end).
+function RichTextField({ label, value, onChange, rows, help }) {
+  const cursor = useRef(null);
+  const up = usePdfUpload((src, file) => {
+    const text = value || "";
+    const name = file.name.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ").trim() || "Download PDF";
+    const link = `[${name}](${src})`;
+    const at = cursor.current ?? text.length;
+    const before = text.slice(0, at);
+    const sep = cursor.current == null && before && !before.endsWith("\n") ? "\n\n" : "";
+    onChange(before + sep + link + text.slice(at));
+  });
+  return (
+    <Stack spacing={0.5}>
+      <TextField
+        multiline
+        minRows={rows || 3}
+        fullWidth
+        label={label}
+        value={value || ""}
+        onChange={(e) => onChange(e.target.value)}
+        onSelect={(e) => (cursor.current = e.target.selectionStart)}
+        helperText={help}
+      />
+      <Box>
+        <Button size="small" component="label" startIcon={<FileUploadIcon />} disabled={up.busy}>
+          {up.busy ? "Uploading…" : "Insert PDF link"}
+          <input type="file" accept="application/pdf" hidden onChange={up.pick} />
+        </Button>
+      </Box>
+      {up.err && <Alert severity="error">{up.err}</Alert>}
+    </Stack>
+  );
 }
 
 function slugify(s) {
@@ -191,20 +328,18 @@ function ListEditor({ items, onChange, fields, addLabel }) {
     <Stack spacing={1}>
       {items.map((it, i) => (
         <Stack key={i} direction="row" spacing={1} alignItems="center">
-          {fields.map((f) => (
-            <TextField
-              key={f.key}
-              size="small"
-              fullWidth
-              label={f.label}
-              value={it[f.key] || ""}
-              onChange={(e) => {
-                const next = [...items];
-                next[i] = { ...it, [f.key]: e.target.value };
-                onChange(next);
-              }}
-            />
-          ))}
+          {fields.map((f) => {
+            const set = (v) => {
+              const next = [...items];
+              next[i] = { ...it, [f.key]: v };
+              onChange(next);
+            };
+            return f.type === "file" ? (
+              <FileLinkField key={f.key} compact label={f.label} value={it[f.key]} onChange={set} />
+            ) : (
+              <TextField key={f.key} size="small" fullWidth label={f.label} value={it[f.key] || ""} onChange={(e) => set(e.target.value)} />
+            );
+          })}
           <IconButton aria-label="Remove" color="error" onClick={() => onChange(items.filter((_, j) => j !== i))}>
             <DeleteIcon />
           </IconButton>
@@ -672,7 +807,7 @@ const BLOCK_SCHEMAS = {
     { key: "anchor", label: "Anchor (for /page#anchor links, optional)" },
     { key: "text", label: "Text", type: "rich", rows: 5 },
     { key: "buttonLabel", label: "Button text (optional)", half: true },
-    { key: "buttonHref", label: "Button link", half: true },
+    { key: "buttonHref", label: "Button link", type: "file", half: true },
     bgField,
   ],
   stats: [
@@ -802,7 +937,7 @@ const BLOCK_SCHEMAS = {
       { key: "image", label: "Picture", type: "image" },
       { key: "alt", label: "Picture description (for screen readers)" },
       { key: "title", label: "Caption above the picture (optional)" },
-      { key: "href", label: "Link (optional)", half: true },
+      { key: "href", label: "Link (optional)", type: "file", half: true },
       { key: "linkLabel", label: "Button text under the picture (optional)", half: true },
     ] },
   ],
@@ -835,7 +970,7 @@ const BLOCK_SCHEMAS = {
     { key: "title", label: "Title on the picture" },
     { key: "text", label: "Text", type: "rich", rows: 3 },
     { key: "buttonLabel", label: "Button text", half: true },
-    { key: "buttonHref", label: "Button link", half: true },
+    { key: "buttonHref", label: "Button link", type: "file", half: true },
   ],
   article: [
     { key: "variant", label: "Layout", type: "select", default: "story", options: [{ value: "story", label: "Story or blog (wide picture on top)" }, { value: "profile", label: "Profile (portrait beside the text)" }] },
@@ -863,7 +998,7 @@ const BLOCK_SCHEMAS = {
       { key: "items", label: "Documents", type: "list", noun: "document", summary: (d) => [d.date, d.title].filter(Boolean).join(" · "), fields: [
         { key: "title", label: "Title" },
         { key: "date", label: "Published on (e.g. 21 December 2026)", half: true },
-        { key: "href", label: "Link to the file (PDF or video)", half: true },
+        { key: "href", label: "Link to the file (PDF or video)", type: "file", half: true },
       ] },
     ] },
     { key: "text", label: "Text under the documents (optional)", type: "rich", rows: 4 },
@@ -940,7 +1075,10 @@ function SchemaField({ f, value, set, depth }) {
   switch (f.type) {
     case "image":
       return <ImageField label={f.label} value={v} onChange={(x) => set(f.key, x)} />;
+    case "file":
+      return <FileLinkField label={f.label} value={v} onChange={(x) => set(f.key, x)} help={f.help} compact={!!f.half} />;
     case "rich":
+      return <RichTextField label={f.label} value={v} onChange={(x) => set(f.key, x)} rows={f.rows} help={f.help || RICH_HELP} />;
     case "textarea":
       return (
         <TextField
@@ -1176,7 +1314,7 @@ function BlockEditor({ block, index, total, list, onChange }) {
           <ListEditor
             items={block.items}
             onChange={(items) => onChange({ ...block, items })}
-            fields={[{ key: "title", label: "Document name" }, { key: "href", label: "Link (optional)" }]}
+            fields={[{ key: "title", label: "Document name" }, { key: "href", label: "Link (optional)", type: "file" }]}
             addLabel="document"
           />
         )}
@@ -1599,18 +1737,35 @@ function SiteTab({ data, setData }) {
 
 function ImagesTab() {
   const [last, setLast] = useState("");
+  const [pdf, setPdf] = useState("");
   return (
-    <Card>
-      <CardHeader title="Upload an image" titleTypographyProps={{ variant: "subtitle1", fontWeight: 600 }} />
-      <Divider />
-      <CardContent>
-        <Stack spacing={2}>
-          <Typography variant="body2" color="text.secondary">Upload an image to get a path you can paste into any image field.</Typography>
-          <ImageField label="Image" value={last} onChange={setLast} />
-          {last && <Typography variant="body2">Path: <code>{last}</code></Typography>}
-        </Stack>
-      </CardContent>
-    </Card>
+    <Stack spacing={3}>
+      <Card>
+        <CardHeader title="Upload an image" titleTypographyProps={{ variant: "subtitle1", fontWeight: 600 }} />
+        <Divider />
+        <CardContent>
+          <Stack spacing={2}>
+            <Typography variant="body2" color="text.secondary">Upload an image to get a path you can paste into any image field.</Typography>
+            <ImageField label="Image" value={last} onChange={setLast} />
+            {last && <Typography variant="body2">Path: <code>{last}</code></Typography>}
+          </Stack>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader title="Upload a PDF" titleTypographyProps={{ variant: "subtitle1", fontWeight: 600 }} />
+        <Divider />
+        <CardContent>
+          <Stack spacing={2}>
+            <Typography variant="body2" color="text.secondary">
+              Upload a PDF (up to {PDF_MAX_MB} MB) to get a link you can paste into any link field or into text as [name](link).
+              Document link fields on pages also have their own Upload PDF / Replace PDF button.
+            </Typography>
+            <FileLinkField label="PDF link" value={pdf} onChange={setPdf} />
+            {pdf && <Typography variant="body2" sx={{ wordBreak: "break-all" }}>Link: <code>{pdf}</code></Typography>}
+          </Stack>
+        </CardContent>
+      </Card>
+    </Stack>
   );
 }
 
