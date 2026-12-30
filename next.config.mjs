@@ -9,8 +9,8 @@ const uploadsOrigin = (process.env.UPLOADS_ORIGIN || "").replace(/\/+$/, "");
 const nextConfig = {
   async rewrites() {
     if (!uploadsOrigin) return [];
-    // fallback: only for paths no file in public/ (or page) answers.
-    return { fallback: [{ source: "/uploads/:path*", destination: `${uploadsOrigin}/uploads/:path*` }] };
+    // afterFiles: a file in public/uploads still wins, but this runs before the catch-all page route.
+    return { afterFiles: [{ source: "/uploads/:path*", destination: `${uploadsOrigin}/uploads/:path*` }] };
   },
 };
 export default nextConfig;
