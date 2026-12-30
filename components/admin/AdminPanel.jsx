@@ -21,6 +21,7 @@ import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import FileUploadIcon from "@mui/icons-material/FileUpload";
 import SaveIcon from "@mui/icons-material/Save";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import { apiEnabled, apiFetch, readToken } from "../../lib/api";
 
 const DRAWER_WIDTH = 240;
 const MINI_WIDTH = 68;
@@ -125,7 +126,10 @@ async function uploadFile(file) {
   if (file.size > 4 * 1024 * 1024) throw new Error("File is larger than 4 MB");
   const fd = new FormData();
   fd.append("file", file);
-  const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+  // With MLL_WEB_API the image goes straight to it and comes back as { src } with the API's full URL.
+  const res = apiEnabled()
+    ? await apiFetch("/admin/uploads", { method: "POST", token: readToken(), body: fd, timeout: 60000 })
+    : await fetch("/api/admin/upload", { method: "POST", body: fd });
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error || `Upload failed (${res.status})`);
   return json.src;
@@ -1720,11 +1724,17 @@ export default function AdminPanel({ initial }) {
   }
 
   async function save() {
-    const res = await fetch("/api/admin/content", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
+    const request = { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) };
+    let res;
+    try {
+      // With MLL_WEB_API: PUT straight to it; it keeps the previous content as a restorable revision.
+      res = apiEnabled()
+        ? await apiFetch("/admin/content", { ...request, token: readToken(), timeout: 60000 })
+        : await fetch("/api/admin/content", request);
+    } catch (err) {
+      setToast({ severity: "error", msg: err.message });
+      return;
+    }
     const json = await res.json().catch(() => ({}));
     setToast(res.ok ? { severity: "success", msg: "Changes saved" } : { severity: "error", msg: json.error || `Save failed (${res.status})` });
   }

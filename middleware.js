@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
 import { COOKIE, isAuthorized } from "./lib/auth";
+import { apiEnabled } from "./lib/api";
 
 export async function middleware(req) {
   const { pathname } = req.nextUrl;
+  // With MLL_WEB_API the admin panel logs in, saves and uploads through the API itself; these routes
+  // would only edit the local files, which the site no longer reads.
+  if (apiEnabled() && pathname.startsWith("/api/admin/") && pathname !== "/api/admin/logout") {
+    return NextResponse.json({ error: "Not used with MLL_WEB_API: call the API instead" }, { status: 404 });
+  }
   if (pathname === "/admin/login" || pathname === "/api/admin/login") {
     return NextResponse.next();
   }
