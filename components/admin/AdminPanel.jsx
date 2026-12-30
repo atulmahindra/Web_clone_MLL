@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import {
   Alert, AppBar, Box, Button, ButtonBase, Card, CardActionArea, CardContent, CardHeader, Chip, Divider, Drawer,
   FormControlLabel, IconButton, InputAdornment, Link, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader, Snackbar,
@@ -21,6 +21,8 @@ import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import FileUploadIcon from "@mui/icons-material/FileUpload";
 import SaveIcon from "@mui/icons-material/Save";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import SearchIcon from "@mui/icons-material/Search";
+import ClearIcon from "@mui/icons-material/Clear";
 import { apiEnabled, apiFetch, readToken } from "../../lib/api";
 
 const DRAWER_WIDTH = 240;
@@ -1261,10 +1263,35 @@ function BlockEditor({ block, index, total, list, onChange }) {
   );
 }
 
+// Search words for the page list: a pasted full link counts as its path ("https://site/a/b" → "a/b").
+function pageQueryWords(query) {
+  return query.trim().toLowerCase().replace(/^https?:\/\/[^/]+/, "").replace(/^\/+/, "").split(/\s+/).filter(Boolean);
+}
+
 function PagesTab({ data, setData }) {
   const [sel, setSel] = useState(0);
+  const [query, setQuery] = useState("");
+  const listRef = useRef(null);
   const pages = data.pages;
   const page = pages[sel];
+
+  // Every word must appear in the page name or its URL. Keeps each page's real index for selecting it.
+  const words = pageQueryWords(query);
+  const shown = pages
+    .map((p, i) => ({ p, i }))
+    .filter(({ p }) => words.every((w) => `${p.title} /${p.slug}`.toLowerCase().includes(w)));
+
+  // Keep the selected page visible in the scrolling list: after picking one, adding one (it goes at the
+  // end), or clearing the search (the full list is back).
+  // Only the list scrolls (never the window), and only if the page is out of view: then it's centred.
+  const searching = words.length > 0;
+  useEffect(() => {
+    const list = listRef.current;
+    const item = list?.querySelector(".Mui-selected");
+    if (!item) return;
+    const hidden = item.offsetTop < list.scrollTop || item.offsetTop + item.offsetHeight > list.scrollTop + list.clientHeight;
+    if (hidden) list.scrollTop = item.offsetTop - (list.clientHeight - item.offsetHeight) / 2;
+  }, [sel, searching]);
 
   function setPage(patch) {
     const next = [...pages];
@@ -1280,6 +1307,7 @@ function PagesTab({ data, setData }) {
     blockList.closeAll();
   }
   function addPage() {
+    setQuery(""); // so the new page shows in the list
     const n = pages.length + 1;
     const next = [...pages, { slug: `new-page-${n}`, title: "New page", banner: { image: "", title: "New page", crumbs: [] }, blocks: [] }];
     setData({ ...data, pages: next });
@@ -1293,19 +1321,64 @@ function PagesTab({ data, setData }) {
 
   return (
     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "280px 1fr" }, gap: 3, alignItems: "start" }}>
-      <Card>
+      {/* On wide screens the list stays in view beside the editor (below the 64px top bar) and scrolls
+          on its own; stacked on small screens, it's capped so the editor below stays within reach. */}
+      <Card
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          position: { md: "sticky" },
+          top: { md: 88 },
+          maxHeight: { xs: "60vh", md: "calc(100vh - 112px)" },
+        }}
+      >
         <CardHeader
           title="All pages"
+          subheader={words.length ? `${shown.length} of ${pages.length}` : `${pages.length} pages`}
           titleTypographyProps={{ variant: "subtitle1", fontWeight: 600 }}
+          subheaderTypographyProps={{ variant: "caption" }}
           action={<Button size="small" startIcon={<AddIcon />} onClick={addPage}>Add new</Button>}
         />
+        <Box sx={{ px: 2, pb: 1.5 }}>
+          <TextField
+            size="small"
+            fullWidth
+            placeholder="Search by name or URL"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && shown.length) selectPage(shown[0].i);
+              if (e.key === "Escape") setQuery("");
+            }}
+            inputProps={{ "aria-label": "Search pages" }}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon fontSize="small" />
+                </InputAdornment>
+              ),
+              endAdornment: query ? (
+                <InputAdornment position="end">
+                  <IconButton size="small" edge="end" aria-label="Clear search" onClick={() => setQuery("")}>
+                    <ClearIcon fontSize="small" />
+                  </IconButton>
+                </InputAdornment>
+              ) : null,
+            }}
+          />
+        </Box>
         <Divider />
-        <List dense disablePadding>
-          {pages.map((p, i) => (
+        <List ref={listRef} dense disablePadding sx={{ overflowY: "auto", flex: 1, minHeight: 0 }}>
+          {shown.map(({ p, i }) => (
             <ListItemButton key={p.slug} selected={i === sel} onClick={() => selectPage(i)}>
               <ListItemText primary={p.title} secondary={`/${p.slug}`} />
             </ListItemButton>
           ))}
+          {shown.length === 0 && (
+            <Typography variant="body2" color="text.secondary" sx={{ p: 2 }}>
+              No page matches “{query.trim()}”.
+            </Typography>
+          )}
         </List>
       </Card>
 
